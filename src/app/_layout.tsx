@@ -6,6 +6,7 @@ import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
+import '@/lib/setupNotificationHandler';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -52,6 +53,7 @@ function RootLayoutContent() {
           <Stack.Screen name="index" />
           <Stack.Screen name="users" />
           <Stack.Screen name="dashboard" />
+          <Stack.Screen name="checkout" />
           <Stack.Screen name="login" />
           <Stack.Screen name="register" />
         </Stack>

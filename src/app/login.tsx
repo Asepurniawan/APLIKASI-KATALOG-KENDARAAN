@@ -20,6 +20,7 @@ export default function LoginScreen() {
   const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -71,12 +72,24 @@ export default function LoginScreen() {
         <TextInput
           value={password}
           onChangeText={setPassword}
-          secureTextEntry
+          secureTextEntry={!showPassword}
           autoComplete="password"
           placeholder="Minimal 6 karakter"
           placeholderTextColor="#94a3b8"
           style={styles.input}
         />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={
+            showPassword ? "Sembunyikan password" : "Tampilkan password"
+          }
+          onPress={() => setShowPassword((visible) => !visible)}
+          style={styles.linkButton}
+        >
+          <Text style={styles.linkText}>
+            {showPassword ? "Sembunyikan" : "Tampilkan"} password
+          </Text>
+        </Pressable>
 
         {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
 

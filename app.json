@@ -34,6 +34,18 @@
         }
       ],
       "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Izinkan Hantu Car menggunakan lokasi saat ini untuk menentukan alamat pengantaran kendaraan."
+        }
+      ],
       "expo-font",
       "expo-image",
       "expo-status-bar",
