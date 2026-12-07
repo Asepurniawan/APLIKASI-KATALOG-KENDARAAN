@@ -19,60 +19,60 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Length 2474 >>
+<< /Length 2536 >>
 stream
 0.975 0.985 0.998 rg
 0 0 595 842 re f
 0.100 0.390 0.780 rg
 0 830 595 12 re f
 0.100 0.390 0.780 rg
-BT /F2 11 Tf 1 0 0 1 55.0 757.0 Tm (DOKUMENTASI ALUR LOGIKA) Tj ET
+BT /F2 11 Tf 1 0 0 1 55.0 757.0 Tm (CATATAN TEKNIS & ALUR IMPLEMENTASI) Tj ET
 0.060 0.140 0.250 rg
 BT /F2 31 Tf 1 0 0 1 55.0 692.0 Tm (Katalog Kendaraan) Tj ET
 0.300 0.380 0.490 rg
-BT /F1 15 Tf 1 0 0 1 55.0 667.0 Tm (Hantu Car  |  Expo Router + Supabase) Tj ET
+BT /F1 15 Tf 1 0 0 1 55.0 667.0 Tm (Hantu Car | Expo Router + Supabase) Tj ET
 0.200 0.280 0.390 rg
-BT /F1 12 Tf 1 0 0 1 55.0 614.0 Tm (Panduan ini menjelaskan jalur autentikasi, penyimpanan sesi, pemuatan) Tj ET
+BT /F1 12 Tf 1 0 0 1 55.0 614.0 Tm (Dokumen ini berisi catatan tentang jalannya aplikasi saat ini.) Tj ET
 0.200 0.280 0.390 rg
-BT /F1 12 Tf 1 0 0 1 55.0 595.0 Tm (katalog, navigasi detail, dan akses fitur perangkat yang digunakan) Tj ET
+BT /F1 12 Tf 1 0 0 1 55.0 595.0 Tm (Tujuannya supaya tim pengembang dan penguji dapat mengikuti alur masuk,) Tj ET
 0.200 0.280 0.390 rg
-BT /F1 12 Tf 1 0 0 1 55.0 576.0 Tm (dalam aplikasi.) Tj ET
+BT /F1 12 Tf 1 0 0 1 55.0 576.0 Tm (pemuatan katalog, penggunaan detail kendaraan, pengingat, serta) Tj ET
+0.200 0.280 0.390 rg
+BT /F1 12 Tf 1 0 0 1 55.0 557.0 Tm (permintaan pengantaran dari awal sampai tersimpan.) Tj ET
 1.000 1.000 1.000 rg
 0.830 0.880 0.940 RG 55 348 485 164 re B
 0.100 0.390 0.780 rg
-BT /F2 10 Tf 1 0 0 1 75.0 482.0 Tm (PERSYARATAN DEVICE ACCESS) Tj ET
+BT /F2 10 Tf 1 0 0 1 75.0 482.0 Tm (PENGAKSESAN FITUR PERANGKAT) Tj ET
 0.100 0.160 0.250 rg
-BT /F2 13 Tf 1 0 0 1 75.0 449.0 Tm (expo-secure-store) Tj ET
+BT /F2 13 Tf 1 0 0 1 75.0 449.0 Tm (SecureStore) Tj ET
 0.100 0.160 0.250 rg
-BT /F1 10 Tf 1 0 0 1 250.0 452.0 Tm (Persistensi token sesi autentikasi) Tj ET
+BT /F1 10 Tf 1 0 0 1 250.0 452.0 Tm (Menyimpan sesi pada Android dan iOS) Tj ET
 0.100 0.160 0.250 rg
-BT /F2 13 Tf 1 0 0 1 75.0 417.0 Tm (expo-haptics) Tj ET
+BT /F2 13 Tf 1 0 0 1 75.0 417.0 Tm (Haptics) Tj ET
 0.100 0.160 0.250 rg
-BT /F1 10 Tf 1 0 0 1 250.0 420.0 Tm (Umpan balik saat filter/detail dipilih) Tj ET
+BT /F1 10 Tf 1 0 0 1 250.0 420.0 Tm (Memberi getaran ringan pada pilihan) Tj ET
 0.100 0.160 0.250 rg
-BT /F2 13 Tf 1 0 0 1 75.0 385.0 Tm (expo-notifications) Tj ET
+BT /F2 13 Tf 1 0 0 1 75.0 385.0 Tm (Notifications) Tj ET
 0.100 0.160 0.250 rg
-BT /F1 10 Tf 1 0 0 1 250.0 388.0 Tm (Pengingat lokal untuk kendaraan pilihan) Tj ET
+BT /F1 10 Tf 1 0 0 1 250.0 388.0 Tm (Menjadwalkan pengingat lokal) Tj ET
 0.100 0.160 0.250 rg
-BT /F2 13 Tf 1 0 0 1 75.0 353.0 Tm (expo-location) Tj ET
+BT /F2 13 Tf 1 0 0 1 75.0 353.0 Tm (Location) Tj ET
 0.100 0.160 0.250 rg
-BT /F1 10 Tf 1 0 0 1 250.0 356.0 Tm (Lokasi tujuan pengantaran) Tj ET
+BT /F1 10 Tf 1 0 0 1 250.0 356.0 Tm (Membaca lokasi saat tombol dipilih) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 55.0 320.0 Tm (Cakupan dokumen) Tj ET
+BT /F2 12 Tf 1 0 0 1 55.0 320.0 Tm (Yang dibahas) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 10 Tf 1 0 0 1 60.0 292.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 10 Tf 1 0 0 1 75.0 292.0 Tm (9 halaman: struktur, autentikasi, storage, katalog, pengingat, dan permintaan) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 10 Tf 1 0 0 1 75.0 277.2 Tm (pengantaran.) Tj ET
+BT /F1 10 Tf 1 0 0 1 75.0 292.0 Tm (Delapan bagian utama dari struktur aplikasi sampai proses verifikasi.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 10 Tf 1 0 0 1 60.0 263.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 10 Tf 1 0 0 1 75.0 263.0 Tm (Paket Expo mengikuti versi SDK aktif dan dipasang dengan expo install.) Tj ET
+BT /F1 10 Tf 1 0 0 1 75.0 263.0 Tm (Implementasi yang ada di src/app dan src/lib, tanpa asumsi fitur tambahan.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 10 Tf 1 0 0 1 60.0 234.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 10 Tf 1 0 0 1 75.0 234.0 Tm (Dokumen merujuk implementasi pada src/app dan src/lib.) Tj ET
+BT /F1 10 Tf 1 0 0 1 75.0 234.0 Tm (Perbedaan yang diharapkan pada web, Android, dan iOS.) Tj ET
 0.720 0.790 0.880 RG 1 w 55 57 m 540 57 l S
 0.420 0.490 0.580 rg
 BT /F1 8 Tf 1 0 0 1 55.0 36.0 Tm (Ringkasan teknis untuk pengembangan dan demonstrasi.) Tj ET
@@ -82,7 +82,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
 endobj
 9 0 obj
-<< /Length 3181 >>
+<< /Length 3811 >>
 stream
 0.100 0.390 0.780 rg
 0 834 595 8 re f
@@ -91,9 +91,9 @@ BT /F2 8 Tf 1 0 0 1 48.0 809.0 Tm (HANTU CAR  /  DOKUMENTASI IMPLEMENTASI) Tj ET
 0.060 0.140 0.250 rg
 BT /F2 21 Tf 1 0 0 1 48.0 766.0 Tm (1. Arsitektur aplikasi) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Alur utama dimulai dari root layout, memulihkan sesi pengguna, lalu menentukan halaman yang dapat) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Aplikasi dimulai dari root layout. Di situ, sesi dibaca dan status login dipakai untuk memilih) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (dibuka.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (halaman mana yang boleh dibuka pengguna.) Tj ET
 0.720 0.790 0.880 RG 1 w 48 726 m 547 726 l S
 0.720 0.790 0.880 RG 1 w 48 37 m 547 37 l S
 0.420 0.490 0.580 rg
@@ -121,44 +121,56 @@ BT /F1 8 Tf 1 0 0 1 402.0 656.0 Tm (Login, katalog, dashboard) Tj ET
 0.100 0.390 0.780 RG 2 w 198 660 m 217 660 l S
 0.100 0.390 0.780 RG 2 w 370 660 m 389 660 l S
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 593.0 Tm (Urutan dan tanggung jawab) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 593.0 Tm (Bagaimana alur berjalan) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 573.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 573.5 Tm (src/app/_layout.tsx membungkus layar dengan AuthProvider dan membaca session serta status loading.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 573.5 Tm (src/app/_layout.tsx membungkus seluruh layar dengan AuthProvider. Provider juga memantau apakah) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 559.4 Tm (proses pembacaan sesi masih berjalan.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 554.4 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 540.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 554.4 Tm (Sebelum sesi siap, layout menampilkan indikator. Setelah siap, rute login/register dibuka tanpa) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 540.4 Tm (Selama pengecekan awal, aplikasi menampilkan indikator. Setelah selesai, pengguna yang belum login) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 540.4 Tm (sesi; rute privat mengarah ke login.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 526.3 Tm (dapat membuka login atau register.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 521.3 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 507.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 521.3 Tm (src/contexts/AuthContext.tsx menyediakan signUp, signIn, signOut, user, session, dan isLoading) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 507.3 Tm (Katalog dan dashboard bersifat privat. Jika sesi tidak ada, penjaga rute mengarahkan pengguna ke) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 507.3 Tm (melalui useAuth\(\).) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 493.2 Tm (/login.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 488.2 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 474.1 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 488.2 Tm (src/lib/supabase.ts membuat klien Supabase dan menghubungkan storage autentikasi ke authStorage.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 474.1 Tm (src/contexts/AuthContext.tsx menjadi tempat tunggal untuk signUp, signIn, signOut, session, user,) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 460.1 Tm (dan isLoading.) Tj ET
+0.100 0.390 0.780 rg
+BT /F2 9.5 Tf 1 0 0 1 52.0 441.0 Tm (-) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 441.0 Tm (Klien Supabase dibuat sekali oleh src/lib/supabase.ts dan menggunakan authStorage agar sesi dapat) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 427.0 Tm (dipulihkan.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 455.6 Tm (Dampak untuk UI) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 394.4 Tm (Kenapa ditulis begitu) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 436.1 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 374.9 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 436.1 Tm (Layar tidak mengelola token secara langsung; status login dipusatkan di context.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 374.9 Tm (Layar tidak perlu mengelola token sendiri. Semua perubahan status login diterima dari konteks yang) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 360.8 Tm (sama.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 417.1 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 341.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 417.1 Tm (Rute katalog dan dashboard menggunakan state autentikasi yang sama.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 341.8 Tm (Dengan pola ini, tindakan keluar pada dashboard dan aturan akses rute tidak saling bertentangan.) Tj ET
 endstream
 endobj
 10 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
 endobj
 11 0 obj
-<< /Length 4197 >>
+<< /Length 4267 >>
 stream
 0.100 0.390 0.780 rg
 0 834 595 8 re f
@@ -167,9 +179,9 @@ BT /F2 8 Tf 1 0 0 1 48.0 809.0 Tm (HANTU CAR  /  DOKUMENTASI IMPLEMENTASI) Tj ET
 0.060 0.140 0.250 rg
 BT /F2 21 Tf 1 0 0 1 48.0 766.0 Tm (2. Login dan status sesi) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Validasi formulir dilakukan sebelum permintaan jaringan. Hasil autentikasi diteruskan melalui) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Input diperiksa lebih dulu di layar login. Baru setelah lolos, aplikasi mengirim permintaan masuk) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (listener status sesi.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (ke Supabase.) Tj ET
 0.720 0.790 0.880 RG 1 w 48 726 m 547 726 l S
 0.720 0.790 0.880 RG 1 w 48 37 m 547 37 l S
 0.420 0.490 0.580 rg
@@ -197,64 +209,66 @@ BT /F1 8 Tf 1 0 0 1 402.0 664.0 Tm (signInWithPassword) Tj ET
 0.100 0.390 0.780 RG 2 w 198 668 m 217 668 l S
 0.100 0.390 0.780 RG 2 w 370 668 m 389 668 l S
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 600.0 Tm (Jalur berhasil) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 600.0 Tm (Ketika masuk berhasil) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 580.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 580.5 Tm (src/app/login.tsx memangkas spasi email, memeriksa pola email dan minimum 6 karakter untuk) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 580.5 Tm (src/app/login.tsx menghapus spasi pada email, lalu memeriksa format email dan password minimal 6) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 566.4 Tm (password.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 566.4 Tm (karakter.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 547.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 547.4 Tm (Jika valid, layar mengaktifkan indikator loading dan memanggil signIn dari AuthContext.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 547.4 Tm (Jika lolos, tombol masuk menampilkan loading dan memanggil signIn dari AuthContext.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 528.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 528.3 Tm (AuthContext menjalankan supabase.auth.signInWithPassword; error dilempar kembali agar layar) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 528.3 Tm (AuthContext menjalankan supabase.auth.signInWithPassword. Pesan kesalahan dikembalikan ke layar) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 514.3 Tm (menampilkan pesan melalui getAuthErrorMessage.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 514.3 Tm (agar mudah dibaca.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 495.2 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 495.2 Tm (onAuthStateChange di AuthProvider memperbarui session. Penjaga rute kemudian mengarahkan pengguna) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 495.2 Tm (onAuthStateChange memperbarui session. Penjaga rute kemudian mengarahkan pengguna ke halaman) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 481.1 Tm (yang sudah login ke katalog \(/\).) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 481.1 Tm (katalog \(/\).) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 448.6 Tm (Jalur gagal dan keluar) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 448.6 Tm (Ketika masuk gagal atau pengguna keluar) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 429.1 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 429.1 Tm (Email/password tidak valid menghentikan permintaan sebelum Supabase dipanggil.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 429.1 Tm (Email atau password yang tidak memenuhi aturan dihentikan sebelum permintaan dikirim.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 410.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 410.0 Tm (Error jaringan/kredensial tetap ditampilkan di formulir; finally selalu mengakhiri status loading.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 410.0 Tm (Kredensial salah dan gangguan jaringan tetap ditampilkan di formulir. Status loading selalu) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 396.0 Tm (selesai melalui finally.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 391.0 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 376.9 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 391.0 Tm (signOut menghapus sesi melalui Supabase. Tombol keluar menampilkan status proses dan navigasi ke) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 376.9 Tm (/login setelah berhasil.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 376.9 Tm (signOut menghapus sesi melalui Supabase. Setelah berhasil, pengguna dipindahkan ke /login.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 344.3 Tm (Siklus sesi awal) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 344.3 Tm (Pada pembukaan aplikasi) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 324.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 324.8 Tm (Saat context dimuat, getSession mengambil sesi tersimpan. Listener perubahan autentikasi dipasang) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 324.8 Tm (getSession mengambil sesi yang tersimpan. Perubahan status autentikasi dipantau selama provider) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 310.8 Tm (dan dibersihkan saat unmount.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 310.8 Tm (aktif.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 291.7 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 291.7 Tm (Flag isMounted mencegah pembaruan state setelah provider dilepas.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 291.7 Tm (Listener dibersihkan saat provider dilepas. Pengecekan isMounted menghindari pembaruan state) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 277.7 Tm (setelah komponen tidak aktif.) Tj ET
 endstream
 endobj
 12 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
 endobj
 13 0 obj
-<< /Length 3707 >>
+<< /Length 3741 >>
 stream
 0.100 0.390 0.780 rg
 0 834 595 8 re f
@@ -263,9 +277,9 @@ BT /F2 8 Tf 1 0 0 1 48.0 809.0 Tm (HANTU CAR  /  DOKUMENTASI IMPLEMENTASI) Tj ET
 0.060 0.140 0.250 rg
 BT /F2 21 Tf 1 0 0 1 48.0 766.0 Tm (3. Penyimpanan aman sesi) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Supabase menggunakan authStorage sebagai adapter key-value. Implementasi memilih penyimpanan) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Supabase menyimpan dan membaca sesi lewat authStorage. Cara penyimpanannya disesuaikan dengan) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (berdasarkan platform.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (platform yang sedang menjalankan aplikasi.) Tj ET
 0.720 0.790 0.880 RG 1 w 48 726 m 547 726 l S
 0.720 0.790 0.880 RG 1 w 48 37 m 547 37 l S
 0.420 0.490 0.580 rg
@@ -286,58 +300,58 @@ BT /F2 9 Tf 1 0 0 1 335.0 678.0 Tm (Android / iOS) Tj ET
 BT /F1 8 Tf 1 0 0 1 335.0 660.0 Tm (expo-secure-store) Tj ET
 0.720 0.790 0.880 RG 1 w 270 664 m 322 664 l S
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Perilaku authStorage \(src/lib/secureStorage.ts\)) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Cara authStorage bekerja) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 577.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (getItem membaca kunci dari localStorage di web, sedangkan native menggunakan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (src/lib/secureStorage.ts memakai localStorage pada web. Pada Android dan iOS, getItem serta) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 563.4 Tm (SecureStore.getItemAsync.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 563.4 Tm (setItem memakai SecureStore.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 544.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (Nilai native yang melebihi 1.800 karakter dipecah menjadi beberapa potongan bernomor. Manifest) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (Nilai sesi yang panjang dipotong menjadi beberapa bagian agar lebih kecil. Sebuah manifest) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 530.3 Tm (menyimpan jumlah potongan.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 530.3 Tm (mencatat jumlah potongan yang dibutuhkan.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 511.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 511.3 Tm (Saat dibaca, potongan digabung sesuai urutan. Jika sebuah potongan hilang, semua entri terkait) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 511.3 Tm (Saat dibaca, potongan digabung sesuai urutannya. Jika satu bagian hilang, data yang tersisa) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 497.2 Tm (dibersihkan dan hasil dianggap tidak tersedia.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 497.2 Tm (dibersihkan agar aplikasi tidak memakai sesi setengah lengkap.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 478.1 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 478.1 Tm (setItem menghapus nilai lama terlebih dahulu; nilai kecil disimpan langsung, nilai besar ditulis) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 478.1 Tm (Nilai lama dihapus sebelum nilai baru ditulis. Nilai besar disimpan bertahap, lalu manifest) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 464.1 Tm (sebagai potongan dan diakhiri manifest.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 464.1 Tm (ditulis sebagai penanda akhir.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 445.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 445.0 Tm (Nilai native menggunakan WHEN_UNLOCKED_THIS_DEVICE_ONLY. SecureStore mengenkripsi data lewat) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 445.0 Tm (Pada native, data disimpan menggunakan WHEN_UNLOCKED_THIS_DEVICE_ONLY sehingga hanya dapat dipakai) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 431.0 Tm (Android Keystore atau iOS Keychain.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 431.0 Tm (saat perangkat terbuka.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 398.4 Tm (Catatan platform) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 398.4 Tm (Hal yang perlu diingat) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 378.9 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 378.9 Tm (Implementasi web memakai localStorage dan tidak mendapat enkripsi SecureStore. Hindari menganggap) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 378.9 Tm (Web memakai localStorage, bukan SecureStore. Jangan menganggap browser mempunyai perlindungan) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 364.8 Tm (proteksi native berlaku di browser.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 364.8 Tm (Kriptografi yang sama dengan aplikasi native.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 345.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 345.8 Tm (Batas ukuran storage native bergantung OS. Chunking mengurangi risiko nilai panjang ditolak,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 345.8 Tm (Batas dan kegagalan penyimpanan dapat bergantung pada OS. Pemecahan data membantu, tetapi tidak) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 331.7 Tm (tetapi operasi native tetap dapat gagal.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 331.7 Tm (menjamin operasi native selalu berhasil.) Tj ET
 endstream
 endobj
 14 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
 endobj
 15 0 obj
-<< /Length 4968 >>
+<< /Length 5340 >>
 stream
 0.100 0.390 0.780 rg
 0 834 595 8 re f
@@ -346,7 +360,9 @@ BT /F2 8 Tf 1 0 0 1 48.0 809.0 Tm (HANTU CAR  /  DOKUMENTASI IMPLEMENTASI) Tj ET
 0.060 0.140 0.250 rg
 BT /F2 21 Tf 1 0 0 1 48.0 766.0 Tm (4. Pemuatan katalog) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Katalog memakai pencarian tertunda, filter kategori, urutan data, dan pagination berbasis offset.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Daftar kendaraan dimuat bertahap. Pencarian ditunda sebentar, filter kategori membatasi hasil,) Tj ET
+0.360 0.430 0.530 rg
+BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (dan halaman berikutnya diminta saat pengguna menggulir.) Tj ET
 0.720 0.790 0.880 RG 1 w 48 726 m 547 726 l S
 0.720 0.790 0.880 RG 1 w 48 37 m 547 37 l S
 0.420 0.490 0.580 rg
@@ -374,80 +390,84 @@ BT /F1 8 Tf 1 0 0 1 402.0 662.0 Tm (Supabase + range) Tj ET
 0.100 0.390 0.780 RG 2 w 198 666 m 217 666 l S
 0.100 0.390 0.780 RG 2 w 370 666 m 389 666 l S
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Permintaan dan pemetaan data) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Saat pencarian atau filter berubah) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 577.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (src/app/index.tsx menjadwalkan loadVehicles dengan offset nol setelah perubahan search atau) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (src/app/index.tsx menunggu 250 ms sebelum memulai permintaan. Timer lama dibatalkan supaya ketikan) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 563.4 Tm (selectedType; cleanup membatalkan timer sebelumnya.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 563.4 Tm (cepat tidak menimbulkan banyak query.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 544.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (Permintaan memilih kolom kendaraan dan exact count, mengurutkan berdasarkan external_id, lalu) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (Setiap pencarian baru dimulai dari offset 0. Query dipilah berdasarkan nama atau merek, lalu dapat) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 530.3 Tm (meminta range offset sampai offset + 39.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 530.3 Tm (dipersempit berdasarkan kategori.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 511.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 511.3 Tm (Filter kategori hanya ditambahkan jika bukan Semua. Teks pencarian dipangkas dan mencocokkan name) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 511.3 Tm (Supabase meminta hingga 40 baris sekaligus dan mengembalikan jumlah total, sehingga aplikasi tahu) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 497.2 Tm (atau brand dengan ilike.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 497.2 Tm (kapan daftar sudah habis.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 478.1 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 478.1 Tm (Data baris dipetakan menjadi Vehicle: id, name, brand, type, harga numerik, description, dan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 478.1 Tm (Setiap baris dipetakan ke bentuk Vehicle: id, nama, merek, tipe, harga, deskripsi, dan alamat) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 464.1 Tm (imageUrl.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 464.1 Tm (gambar.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 445.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 445.0 Tm (Pemuatan pertama mengganti isi katalog; pemuatan berikutnya menambahkan baris ke daftar saat ini.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 445.0 Tm (Pemuatan pertama mengganti daftar. Pemuatan lanjutan menambahkan kendaraan baru ke daftar yang) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 431.0 Tm (sudah ada.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 412.5 Tm (Pagination, loading, dan error) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 398.4 Tm (Saat daftar dimuat atau gagal) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 393.0 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 378.9 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 393.0 Tm (FlatList meminta halaman berikut ketika mendekati akhir daftar. Offset berikutnya adalah jumlah) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 378.9 Tm (FlatList meminta halaman berikut saat pengguna mendekati bagian akhir. Offset baru dihitung dari) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 378.9 Tm (item yang sudah dimuat.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 364.8 Tm (jumlah kendaraan yang sudah masuk.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 359.8 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 345.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 359.8 Tm (Pemuatan lanjutan dihentikan jika sedang aktif atau offset telah mencapai totalVehicles. PAGE_SIZE) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 345.8 Tm (adalah 40.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 345.8 Tm (Pemuatan lanjutan tidak dijalankan dua kali bersamaan atau melewati totalVehicles.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 326.7 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 326.7 Tm (Request ID mengabaikan respons lama setelah query berubah; ref mencegah halaman ganda saat scroll.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 326.7 Tm (Respons lama diabaikan jika pengguna sudah mengubah pencarian. Ini menghindari kendaraan dari) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 312.7 Tm (pencarian lama masuk ke hasil baru.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 307.7 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 293.6 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 307.7 Tm (State isLoadingVehicles dan isLoadingMore mengatur indikator; daftar kosong menampilkan pesan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 293.6 Tm (Indikator awal dan indikator muat berikutnya dipisahkan. Jika tidak ada hasil, aplikasi) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 293.6 Tm (kosong setelah loading selesai.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 279.5 Tm (menampilkan pesan kosong setelah loading selesai.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 274.5 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 260.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 274.5 Tm (Error Supabase disampaikan sebagai pesan gagal mengambil data. finally selalu mematikan indikator) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 260.5 Tm (Jika Supabase mengembalikan error, pengguna melihat pesan gagal mengambil data. Setelah proses) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 260.5 Tm (yang sesuai.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 246.4 Tm (selesai, indikator tetap dimatikan.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 227.9 Tm (Pencarian) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 213.9 Tm (Pilihan teknis) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 208.4 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 194.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 208.4 Tm (Debounce menghindari request untuk setiap ketukan cepat. Filter atau pencarian baru memulai query) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 194.4 Tm (Debounce dipakai supaya pencarian terasa halus, bukan supaya hasil disembunyikan.) Tj ET
+0.100 0.390 0.780 rg
+BT /F2 9.5 Tf 1 0 0 1 52.0 175.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 194.4 Tm (dari offset nol.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 175.3 Tm (Ukuran 40 kendaraan per halaman menjadi keseimbangan antara respons backend dan penggunaan memori.) Tj ET
 endstream
 endobj
 16 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
 endobj
 17 0 obj
-<< /Length 4281 >>
+<< /Length 4321 >>
 stream
 0.100 0.390 0.780 rg
 0 834 595 8 re f
@@ -456,9 +476,9 @@ BT /F2 8 Tf 1 0 0 1 48.0 809.0 Tm (HANTU CAR  /  DOKUMENTASI IMPLEMENTASI) Tj ET
 0.060 0.140 0.250 rg
 BT /F2 21 Tf 1 0 0 1 48.0 766.0 Tm (5. Detail kendaraan dan haptics) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Interaksi filter/detail memberi umpan balik sentuhan melalui Expo Haptics tanpa mengubah hasil) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Pilihan filter dan pembukaan detail memberi getaran ringan pada perangkat yang mendukung. Getaran) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (navigasi.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (ini bersifat tambahan, bukan bagian dari aturan pencarian.) Tj ET
 0.720 0.790 0.880 RG 1 w 48 726 m 547 726 l S
 0.720 0.790 0.880 RG 1 w 48 37 m 547 37 l S
 0.420 0.490 0.580 rg
@@ -486,66 +506,66 @@ BT /F1 8 Tf 1 0 0 1 402.0 662.0 Tm (Query katalog) Tj ET
 0.100 0.390 0.780 RG 2 w 198 666 m 217 666 l S
 0.100 0.390 0.780 RG 2 w 370 666 m 389 666 l S
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Navigasi detail) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Cara detail dibuka) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 577.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (Tombol Lihat detail meneruskan vehicleId ke rute katalog yang sama. useLocalSearchParams membaca) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (Lihat detail mengirim vehicleId sebagai parameter rute. useLocalSearchParams membaca parameter) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 563.4 Tm (parameter tersebut.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 563.4 Tm (tersebut.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 544.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (Jika kendaraan ditemukan di data yang sudah dimuat, layar menampilkan foto, merek, tipe,) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (Jika kendaraan ada dalam daftar yang sudah dimuat, halaman menampilkan foto, merek, tipe,) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 530.3 Tm (deskripsi, harga, dan tombol kembali.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 530.3 Tm (deskripsi, harga, pengingat, dan tombol beli.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 511.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 511.3 Tm (Jika parameter tidak ada, layar menampilkan daftar katalog. Kembali menggunakan router.back\(\) atau) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 511.3 Tm (Tanpa parameter detail, halaman kembali menampilkan katalog. Tombol kembali memakai router.back\(\);) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 497.2 Tm (replace\('/'\) jika tidak ada riwayat.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 497.2 Tm (jika tidak ada riwayat, aplikasi menuju /.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 464.6 Tm (Pustaka Device Access) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 464.6 Tm (Umpan balik pada perangkat) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 445.1 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 445.1 Tm (expo-haptics \(~58.0.8\) memberi umpan balik saat filter atau detail kendaraan dipilih.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 445.1 Tm (expo-haptics dipakai untuk getaran pilihan. Fungsi playSelectionFeedback memanggil) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 431.1 Tm (Haptics.selectionAsync.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 426.1 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 412.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 426.1 Tm (playSelectionFeedback menunggu Haptics.selectionAsync dan mencatat kegagalan ke console tanpa) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 412.0 Tm (menghentikan navigasi.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 412.0 Tm (Kalau getaran gagal, kegagalannya dicatat ke console tetapi katalog dan navigasi tetap berjalan.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 393.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 393.0 Tm (expo-secure-store \(~58.0.3\) digunakan oleh adapter authStorage untuk sesi native; pluginnya) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 378.9 Tm (terdaftar di app.json.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 393.0 Tm (expo-secure-store dipakai untuk sesi native dan tercatat pada konfigurasi aplikasi.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 359.8 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 373.9 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 359.8 Tm (expo-notifications dijelaskan di halaman berikutnya untuk pengingat lokal di perangkat.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 373.9 Tm (Pengingat lokal dibahas pada halaman berikutnya.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 327.3 Tm (Perilaku perangkat) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 341.3 Tm (Perbedaan perangkat) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 307.8 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 321.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 307.8 Tm (Haptics mendukung Android, iOS, dan web; sensasi bergantung dukungan hardware/browser dan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 321.8 Tm (Getaran dapat tersedia pada Android, iOS, dan web. Jenis getaran dan kemampuannya bergantung pada) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 293.7 Tm (pengaturan pengguna.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 307.8 Tm (hardware serta pengaturan pengguna.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 274.7 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 288.7 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 274.7 Tm (Kegagalan haptics dicatat, tetapi fungsi katalog dan navigasi tetap berjalan.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 288.7 Tm (Desain tetap harus bekerja tanpa getaran. Ini alasan kegagalan Haptics tidak boleh memutus alur) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 274.7 Tm (navigasi.) Tj ET
 endstream
 endobj
 18 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
 endobj
 19 0 obj
-<< /Length 3852 >>
+<< /Length 3712 >>
 stream
 0.100 0.390 0.780 rg
 0 834 595 8 re f
@@ -554,9 +574,7 @@ BT /F2 8 Tf 1 0 0 1 48.0 809.0 Tm (HANTU CAR  /  DOKUMENTASI IMPLEMENTASI) Tj ET
 0.060 0.140 0.250 rg
 BT /F2 21 Tf 1 0 0 1 48.0 766.0 Tm (6. Pengingat kendaraan) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Pengguna dapat menjadwalkan pengingat lokal agar kembali melihat kendaraan atau menghubungi) Tj ET
-0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (dealer.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Pengguna dapat memilih satu dari tiga jeda pengingat untuk kendaraan yang sedang dibuka.) Tj ET
 0.720 0.790 0.880 RG 1 w 48 726 m 547 726 l S
 0.720 0.790 0.880 RG 1 w 48 37 m 547 37 l S
 0.420 0.490 0.580 rg
@@ -584,58 +602,56 @@ BT /F1 8 Tf 1 0 0 1 402.0 662.0 Tm (Notifikasi lokal) Tj ET
 0.100 0.390 0.780 RG 2 w 198 666 m 217 666 l S
 0.100 0.390 0.780 RG 2 w 370 666 m 389 666 l S
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Alur pengingat \(src/lib/vehicleReminders.ts\)) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Alur pada detail kendaraan) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 577.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (Pada halaman detail, pengguna memilih jeda pengingat 1 jam, besok, atau 3 hari.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (Pengguna memilih pengingat 1 jam, besok, atau 3 hari.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 558.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 558.4 Tm (Aplikasi meminta izin notifikasi saat diperlukan. Jika izin ditolak, proses berhenti dan pesan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 558.4 Tm (Aplikasi meminta izin notifikasi ketika diperlukan. Jika izin ditolak, jadwal tidak dibuat dan) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (kesalahan ditampilkan.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (layar menampilkan pesan.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 525.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 525.3 Tm (Android menyiapkan notification channel sebelum menjadwalkan notifikasi.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 525.3 Tm (Pada Android, notification channel disiapkan sebelum notifikasi dijadwalkan.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 506.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 506.3 Tm (scheduleNotificationAsync membuat notifikasi lokal sekali jalan berisi nama kendaraan; trigger) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 506.3 Tm (src/lib/vehicleReminders.ts memanggil scheduleNotificationAsync. Isi notifikasi memakai nama) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 492.2 Tm (memakai jeda waktu yang dipilih.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 492.2 Tm (kendaraan dan trigger berdasarkan jeda yang dipilih.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 473.1 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 473.1 Tm (Handler global di src/app/_layout.tsx mengizinkan notifikasi tampil sebagai banner saat aplikasi) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 473.1 Tm (Handler global di src/app/_layout.tsx mengatur notifikasi agar dapat tampil sebagai banner saat) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 459.1 Tm (sedang terbuka.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 459.1 Tm (aplikasi terbuka.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 426.5 Tm (Batasan fitur) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 426.5 Tm (Yang perlu diketahui) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 407.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 407.0 Tm (Pengingat hanya tersimpan di perangkat, tanpa push server dan tanpa permintaan booking ke dealer.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 407.0 Tm (Pengingat ini lokal dan tidak dikirim melalui server. Belum ada booking, pesan ke dealer, atau) Tj ET
+0.230 0.300 0.390 rg
+BT /F1 9.5 Tf 1 0 0 1 67.0 393.0 Tm (sinkronisasi pengingat antarperangkat.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 388.0 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 373.9 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 388.0 Tm (Fitur notifikasi tersedia pada Android dan iOS; versi web menampilkan keterangan bahwa pengingat) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 373.9 Tm (tidak didukung.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 373.9 Tm (Android dan iOS mendukung alur ini. Pada web, layar menyatakan bahwa pengingat belum didukung.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 354.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 354.8 Tm (Izin notifikasi dapat dikelola pengguna melalui pengaturan sistem. Expo Go mendukung notifikasi) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 340.8 Tm (lokal.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 354.8 Tm (Izin dapat dicabut dari pengaturan sistem. Expo Go dapat dipakai untuk pengujian notifikasi lokal.) Tj ET
 endstream
 endobj
 20 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
 endobj
 21 0 obj
-<< /Length 5004 >>
+<< /Length 4936 >>
 stream
 0.100 0.390 0.780 rg
 0 834 595 8 re f
@@ -644,7 +660,7 @@ BT /F2 8 Tf 1 0 0 1 48.0 809.0 Tm (HANTU CAR  /  DOKUMENTASI IMPLEMENTASI) Tj ET
 0.060 0.140 0.250 rg
 BT /F2 21 Tf 1 0 0 1 48.0 766.0 Tm (7. Lokasi dan pengantaran) Tj ET
 0.360 0.430 0.530 rg
-BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Pembeli memilih lokasi tujuan, memeriksa alamat hasil geocoding, lalu mengirim permintaan) Tj ET
+BT /F1 10 Tf 1 0 0 1 48.0 746.0 Tm (Pembeli memilih lokasi tujuan, dapat mengubah alamat hasil geocoding, lalu mengirim permintaan) Tj ET
 0.360 0.430 0.530 rg
 BT /F1 10 Tf 1 0 0 1 48.0 731.2 Tm (pengantaran ke Supabase.) Tj ET
 0.720 0.790 0.880 RG 1 w 48 726 m 547 726 l S
@@ -674,76 +690,76 @@ BT /F1 8 Tf 1 0 0 1 402.0 662.0 Tm (Alamat + koordinat) Tj ET
 0.100 0.390 0.780 RG 2 w 198 666 m 217 666 l S
 0.100 0.390 0.780 RG 2 w 370 666 m 389 666 l S
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Lokasi perangkat \(src/app/checkout.tsx\)) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 597.0 Tm (Saat lokasi dipilih) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 577.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (Tombol Gunakan lokasi saya meminta requestForegroundPermissionsAsync saat pembeli memilihnya;) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 577.5 Tm (Tombol Gunakan lokasi saya meminta izin foreground di saat pembeli menekan tombol. Aplikasi tidak) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 563.4 Tm (aplikasi tidak meminta akses lokasi latar belakang.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 563.4 Tm (meminta lokasi latar belakang.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 544.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (getCurrentPositionAsync mengambil koordinat dengan akurasi Balanced, lalu reverseGeocodeAsync) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 544.4 Tm (getCurrentPositionAsync mengambil koordinat dengan akurasi Balanced. reverseGeocodeAsync mencoba) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 530.3 Tm (mengubahnya menjadi alamat yang dapat dibaca.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 530.3 Tm (mengubahnya menjadi alamat yang mudah dibaca.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 511.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 511.3 Tm (Alamat dapat diedit agar pembeli melengkapi nomor rumah dan patokan. Jika izin atau geocoding) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 511.3 Tm (Alamat tetap dapat diedit untuk menambahkan nomor rumah atau patokan. Kalau izin atau geocoding) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 497.2 Tm (gagal, alamat dapat diisi manual; koordinat disimpan null jika GPS tidak tersedia.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 497.2 Tm (gagal, pembeli dapat mengetik alamat secara manual.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 478.1 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 478.1 Tm (Sebelum mengirim permintaan, pengguna wajib menyetujui pengiriman alamat dan koordinat untuk) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 478.1 Tm (Sebelum kirim ditekan, pengguna wajib mencentang persetujuan bahwa alamat dan koordinat dipakai) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 464.1 Tm (keperluan pengantaran.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 464.1 Tm (untuk pengantaran.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 431.5 Tm (Penyimpanan pesanan dan privasi) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 431.5 Tm (Data yang dikirim) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 412.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 412.0 Tm (Checkout menyimpan user_id, vehicle_id, alamat, koordinat opsional, dan status pending pada) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 412.0 Tm (Checkout menyimpan user_id, vehicle_id, alamat, koordinat yang bersifat opsional, dan status) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 398.0 Tm (public.delivery_orders.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 398.0 Tm (pending ke public.delivery_orders.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 378.9 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 378.9 Tm (RLS hanya memberi pengguna akses SELECT/INSERT untuk baris dengan user_id yang sama dengan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 378.9 Tm (RLS membatasi SELECT dan INSERT pada baris milik pengguna yang sedang login. Koordinat juga) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 364.8 Tm (auth.uid\(\). Koordinat dibatasi pada rentang lintang/bujur yang valid.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 364.8 Tm (diperiksa agar lintang dan bujur berada dalam rentang yang sah.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 345.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 345.8 Tm (Jalankan supabase/migrations/20261204201500_create_delivery_orders.sql di Supabase SQL Editor) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 345.8 Tm (Migrasi supabase/migrations/20261204201500_create_delivery_orders.sql perlu dijalankan di proyek) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 331.7 Tm (sebelum checkout digunakan.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 331.7 Tm (Supabase sebelum checkout dipakai.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 312.7 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 312.7 Tm (Ini permintaan pengantaran untuk menunggu konfirmasi dealer, bukan transaksi berbayar. Fitur) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 312.7 Tm (Catatan: ini permintaan pengantaran, bukan transaksi berbayar. Konfirmasi dealer, pelacakan, dan) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 298.6 Tm (pembayaran dan perubahan status oleh dealer belum dibuat.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 298.6 Tm (perubahan status dealer belum tersedia.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 266.0 Tm (Batasan perangkat) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 266.0 Tm (Batasan dan privasi) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 246.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 246.5 Tm (Lokasi hanya dibaca setelah tindakan pengguna dan hanya selama aplikasi digunakan.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 246.5 Tm (Lokasi dibaca setelah tindakan pengguna, bukan terus-menerus di latar belakang.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 227.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 227.5 Tm (Web memerlukan izin geolokasi browser dan secure context. Akurasi GPS bergantung perangkat dan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 227.5 Tm (Web membutuhkan izin browser dan secure context. Akurasi bergantung pada perangkat serta) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 213.4 Tm (layanan lokasi.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 213.4 Tm (ketersediaan layanan lokasi.) Tj ET
 endstream
 endobj
 22 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 23 0 R >>
 endobj
 23 0 obj
-<< /Length 5054 >>
+<< /Length 4217 >>
 stream
 0.100 0.390 0.780 rg
 0 834 595 8 re f
@@ -760,89 +776,73 @@ BT /F1 8 Tf 1 0 0 1 48.0 20.0 Tm (ALUR LOGIKA KODE  |  EXPO DEVICE ACCESS) Tj ET
 0.420 0.490 0.580 rg
 BT /F1 8 Tf 1 0 0 1 511.0 20.0 Tm (9 / 9) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 693.0 Tm (Skenario demonstrasi) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 693.0 Tm (Urutan demo yang disarankan) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 673.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 673.5 Tm (Konfigurasikan EXPO_PUBLIC_SUPABASE_URL dan EXPO_PUBLIC_SUPABASE_ANON_KEY; mulai aplikasi dengan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 673.5 Tm (Konfigurasi EXPO_PUBLIC_SUPABASE_URL dan EXPO_PUBLIC_SUPABASE_ANON_KEY, lalu jalankan npx expo) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 659.4 Tm (npx expo start.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 659.4 Tm (start.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 640.4 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 640.4 Tm (Masuk dengan kredensial valid. Pastikan indikator berakhir dan katalog terbuka; keluar lalu) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 640.4 Tm (Masuk memakai akun yang valid. Periksa apakah indikator berhenti dan katalog terbuka. Keluar, lalu) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 626.3 Tm (pastikan kembali ke login.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 626.3 Tm (pastikan aplikasi kembali ke login.) Tj ET
 0.100 0.390 0.780 rg
 BT /F2 9.5 Tf 1 0 0 1 52.0 607.3 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 607.3 Tm (Di katalog, ubah pencarian dan kategori. Pastikan loading, hitungan hasil, kartu kendaraan, dan) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 593.2 Tm (pesan kosong mengikuti respons backend.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 607.3 Tm (Ubah pencarian dan kategori. Cermati loading, jumlah hasil, kartu kendaraan, dan pesan kosong.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 574.1 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 588.2 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 574.1 Tm (Tekan Lihat detail lalu Kembali. Pada perangkat yang mendukungnya, pilih filter dan rasakan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 588.2 Tm (Tekan Lihat detail lalu kembali. Pada perangkat yang mendukung, coba getaran saat memilih filter) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 560.1 Tm (feedback haptic.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 574.1 Tm (atau detail.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 541.0 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 555.1 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 541.0 Tm (Di Android/iOS, pilih waktu pengingat di detail kendaraan, izinkan notifikasi, lalu verifikasi) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 527.0 Tm (notifikasi terjadwal di sistem.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 555.1 Tm (Di Android atau iOS, pilih waktu pengingat, izinkan notifikasi, lalu periksa jadwal pada sistem.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 507.9 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 536.0 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 507.9 Tm (Di detail kendaraan, buka Beli dan pilih lokasi antar. Izinkan lokasi, koreksi alamat, setujui) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 536.0 Tm (Buka Beli pada detail kendaraan. Izinkan lokasi, koreksi alamat bila perlu, setujui penggunaan) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 493.8 Tm (penggunaan data, lalu pastikan permintaan tersimpan dengan status pending.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 522.0 Tm (data, lalu kirim permintaan.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 474.8 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 502.9 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 474.8 Tm (Muat lebih banyak baris dengan scroll. Periksa kondisi daftar berakhir dan pesan error saat) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 460.7 Tm (backend tidak tersedia.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 502.9 Tm (Gulir daftar untuk memuat baris berikutnya. Coba juga kondisi backend tidak tersedia.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 428.2 Tm (Pemeriksaan teknis) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 470.3 Tm (Pemeriksaan sebelum presentasi) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 408.7 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 450.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 408.7 Tm (npm run lint memeriksa aturan kode yang sudah dikonfigurasi proyek.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 450.8 Tm (Jalankan npm run lint untuk menemukan masalah aturan kode.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 389.6 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 431.8 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 389.6 Tm (npx tsc --noEmit dapat dipakai untuk pemeriksaan tipe TypeScript, terpisah dari lint.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 431.8 Tm (Jalankan npx tsc --noEmit sebagai pemeriksaan tambahan untuk TypeScript.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 370.5 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 412.7 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 370.5 Tm (Gunakan npx expo install agar versi pustaka native cocok dengan SDK aktif.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 412.7 Tm (Gunakan npx expo install saat memasang atau memperbarui paket native.) Tj ET
 0.100 0.300 0.600 rg
-BT /F2 12 Tf 1 0 0 1 48.0 338.0 Tm (Batasan dan referensi) Tj ET
+BT /F2 12 Tf 1 0 0 1 48.0 380.2 Tm (Catatan akhir) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 318.5 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 360.7 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 318.5 Tm (Sesi memerlukan konfigurasi Supabase. Error konfigurasi dihentikan secara eksplisit saat klien) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 304.4 Tm (dibuat.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 360.7 Tm (Tanpa konfigurasi Supabase yang benar, sesi dan katalog tidak dapat diuji.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 285.4 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 341.6 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 285.4 Tm (Web menggunakan localStorage sebagai fallback adapter; SecureStore native dan perilaku) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 271.3 Tm (Keychain/Keystore tidak dapat disimulasikan penuh di browser.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 341.6 Tm (Perilaku SecureStore pada Keychain atau Keystore tidak sepenuhnya dapat disimulasikan di browser.) Tj ET
 0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 252.2 Tm (-) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 52.0 322.5 Tm (-) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 252.2 Tm (Referensi: docs.expo.dev/versions/v57.0.0/sdk/location/, /sdk/notifications/, /sdk/haptics/, dan) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 322.5 Tm (Dokumen ini menggambarkan implementasi saat ini. Sebagian kemampuan perangkat dapat berubah sesuai) Tj ET
 0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 238.2 Tm (/sdk/securestore/.) Tj ET
-0.100 0.390 0.780 rg
-BT /F2 9.5 Tf 1 0 0 1 52.0 219.1 Tm (-) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 219.1 Tm (PDF ini mendokumentasikan alur kode aplikasi, bukan jaminan respons API atau perilaku perangkat) Tj ET
-0.230 0.300 0.390 rg
-BT /F1 9.5 Tf 1 0 0 1 67.0 205.1 Tm (tertentu.) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 67.0 308.5 Tm (versi OS, izin pengguna, dan dukungan Expo.) Tj ET
 endstream
 endobj
 xref
@@ -855,24 +855,24 @@ xref
 0000000375 00000 n 
 0000000470 00000 n 
 0000000616 00000 n 
-0000003142 00000 n 
-0000003288 00000 n 
-0000006521 00000 n 
-0000006669 00000 n 
-0000010919 00000 n 
-0000011067 00000 n 
-0000014827 00000 n 
-0000014975 00000 n 
-0000019996 00000 n 
-0000020144 00000 n 
-0000024478 00000 n 
-0000024626 00000 n 
-0000028531 00000 n 
-0000028679 00000 n 
-0000033736 00000 n 
-0000033884 00000 n 
+0000003204 00000 n 
+0000003350 00000 n 
+0000007213 00000 n 
+0000007361 00000 n 
+0000011681 00000 n 
+0000011829 00000 n 
+0000015623 00000 n 
+0000015771 00000 n 
+0000021164 00000 n 
+0000021312 00000 n 
+0000025686 00000 n 
+0000025834 00000 n 
+0000029599 00000 n 
+0000029747 00000 n 
+0000034736 00000 n 
+0000034884 00000 n 
 trailer
 << /Size 24 /Root 1 0 R /Info << /Title (Alur Logika Katalog Kendaraan) /Author (Hantu Car) >> >>
 startxref
-38991
+39154
 %%EOF

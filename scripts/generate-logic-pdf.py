@@ -99,41 +99,48 @@ def flow_box(x, top, width, label, detail):
         text(x + 10, top + 29 + index * 11, row, size=8, fill=(0.23, 0.30, 0.39))
 
 
+def callout(value, x, top, width, height, fill=(1.0, 0.97, 0.86), stroke=(0.92, 0.80, 0.45)):
+    rect(x, top, width, height, fill, stroke=stroke)
+    paragraph(value, x + 14, top + 12, width - 28, size=9, leading=13)
+    return top + height
+
+
 def build_pages():
     pages = []
 
     commands.clear()
     rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, (0.975, 0.985, 0.998))
     rect(0, 0, PAGE_WIDTH, 12, (0.10, 0.39, 0.78))
-    text(55, 74, "DOKUMENTASI ALUR LOGIKA", size=11, font="F2",
+    text(55, 74, "CATATAN TEKNIS & ALUR IMPLEMENTASI", size=11, font="F2",
          fill=(0.10, 0.39, 0.78))
     text(55, 119, "Katalog Kendaraan", size=31, font="F2",
          fill=(0.06, 0.14, 0.25))
-    text(55, 160, "Hantu Car  |  Expo Router + Supabase", size=15,
+    text(55, 160, "Hantu Car | Expo Router + Supabase", size=15,
          fill=(0.30, 0.38, 0.49))
     paragraph(
-        "Panduan ini menjelaskan jalur autentikasi, penyimpanan sesi, "
-        "pemuatan katalog, navigasi detail, dan akses fitur perangkat yang "
-        "digunakan dalam aplikasi.",
+        "Dokumen ini berisi catatan tentang jalannya aplikasi saat ini. "
+        "Tujuannya supaya tim pengembang dan penguji dapat mengikuti alur "
+        "masuk, pemuatan katalog, penggunaan detail kendaraan, pengingat, "
+        "serta permintaan pengantaran dari awal sampai tersimpan.",
         55, 216, 440, size=12, leading=19, fill=(0.20, 0.28, 0.39),
     )
     rect(55, 330, 485, 164, (1, 1, 1), stroke=(0.83, 0.88, 0.94))
-    text(75, 350, "PERSYARATAN DEVICE ACCESS", size=10, font="F2",
+    text(75, 350, "PENGAKSESAN FITUR PERANGKAT", size=10, font="F2",
          fill=(0.10, 0.39, 0.78))
-    text(75, 380, "expo-secure-store", size=13, font="F2")
-    text(250, 380, "Persistensi token sesi autentikasi", size=10)
-    text(75, 412, "expo-haptics", size=13, font="F2")
-    text(250, 412, "Umpan balik saat filter/detail dipilih", size=10)
-    text(75, 444, "expo-notifications", size=13, font="F2")
-    text(250, 444, "Pengingat lokal untuk kendaraan pilihan", size=10)
-    text(75, 476, "expo-location", size=13, font="F2")
-    text(250, 476, "Lokasi tujuan pengantaran", size=10)
-    text(55, 510, "Cakupan dokumen", size=12, font="F2",
+    text(75, 380, "SecureStore", size=13, font="F2")
+    text(250, 380, "Menyimpan sesi pada Android dan iOS", size=10)
+    text(75, 412, "Haptics", size=13, font="F2")
+    text(250, 412, "Memberi getaran ringan pada pilihan", size=10)
+    text(75, 444, "Notifications", size=13, font="F2")
+    text(250, 444, "Menjadwalkan pengingat lokal", size=10)
+    text(75, 476, "Location", size=13, font="F2")
+    text(250, 476, "Membaca lokasi saat tombol dipilih", size=10)
+    text(55, 510, "Yang dibahas", size=12, font="F2",
          fill=(0.10, 0.30, 0.60))
     for index, item in enumerate([
-        "9 halaman: struktur, autentikasi, storage, katalog, pengingat, dan permintaan pengantaran.",
-        "Paket Expo mengikuti versi SDK aktif dan dipasang dengan expo install.",
-        "Dokumen merujuk implementasi pada src/app dan src/lib.",
+        "Delapan bagian utama dari struktur aplikasi sampai proses verifikasi.",
+        "Implementasi yang ada di src/app dan src/lib, tanpa asumsi fitur tambahan.",
+        "Perbedaan yang diharapkan pada web, Android, dan iOS.",
     ]):
         bullet(item, 60, 540 + index * 29, 470, size=10)
     line(55, 785, 540, 785)
@@ -143,8 +150,8 @@ def build_pages():
 
     top = page_start(
         "1. Arsitektur aplikasi",
-        "Alur utama dimulai dari root layout, memulihkan sesi pengguna, lalu "
-        "menentukan halaman yang dapat dibuka.",
+        "Aplikasi dimulai dari root layout. Di situ, sesi dibaca dan status login "
+        "dipakai untuk memilih halaman mana yang boleh dibuka pengguna.",
         2,
     )
     boxes = [
@@ -157,22 +164,23 @@ def build_pages():
     line(198, top + 45, 217, top + 45, stroke=(0.10, 0.39, 0.78), width=2)
     line(370, top + 45, 389, top + 45, stroke=(0.10, 0.39, 0.78), width=2)
     top += 100
-    top = section("Urutan dan tanggung jawab", [
-        "src/app/_layout.tsx membungkus layar dengan AuthProvider dan membaca session serta status loading.",
-        "Sebelum sesi siap, layout menampilkan indikator. Setelah siap, rute login/register dibuka tanpa sesi; rute privat mengarah ke login.",
-        "src/contexts/AuthContext.tsx menyediakan signUp, signIn, signOut, user, session, dan isLoading melalui useAuth().",
-        "src/lib/supabase.ts membuat klien Supabase dan menghubungkan storage autentikasi ke authStorage.",
+    top = section("Bagaimana alur berjalan", [
+        "src/app/_layout.tsx membungkus seluruh layar dengan AuthProvider. Provider juga memantau apakah proses pembacaan sesi masih berjalan.",
+        "Selama pengecekan awal, aplikasi menampilkan indikator. Setelah selesai, pengguna yang belum login dapat membuka login atau register.",
+        "Katalog dan dashboard bersifat privat. Jika sesi tidak ada, penjaga rute mengarahkan pengguna ke /login.",
+        "src/contexts/AuthContext.tsx menjadi tempat tunggal untuk signUp, signIn, signOut, session, user, dan isLoading.",
+        "Klien Supabase dibuat sekali oleh src/lib/supabase.ts dan menggunakan authStorage agar sesi dapat dipulihkan.",
     ], top)
-    section("Dampak untuk UI", [
-        "Layar tidak mengelola token secara langsung; status login dipusatkan di context.",
-        "Rute katalog dan dashboard menggunakan state autentikasi yang sama.",
+    section("Kenapa ditulis begitu", [
+        "Layar tidak perlu mengelola token sendiri. Semua perubahan status login diterima dari konteks yang sama.",
+        "Dengan pola ini, tindakan keluar pada dashboard dan aturan akses rute tidak saling bertentangan.",
     ], top)
     pages.append(commands[:])
 
     top = page_start(
         "2. Login dan status sesi",
-        "Validasi formulir dilakukan sebelum permintaan jaringan. Hasil autentikasi diteruskan "
-        "melalui listener status sesi.",
+        "Input diperiksa lebih dulu di layar login. Baru setelah lolos, aplikasi mengirim "
+        "permintaan masuk ke Supabase.",
         3,
     )
     steps = [
@@ -185,49 +193,50 @@ def build_pages():
     line(198, top + 37, 217, top + 37, stroke=(0.10, 0.39, 0.78), width=2)
     line(370, top + 37, 389, top + 37, stroke=(0.10, 0.39, 0.78), width=2)
     top += 93
-    top = section("Jalur berhasil", [
-        "src/app/login.tsx memangkas spasi email, memeriksa pola email dan minimum 6 karakter untuk password.",
-        "Jika valid, layar mengaktifkan indikator loading dan memanggil signIn dari AuthContext.",
-        "AuthContext menjalankan supabase.auth.signInWithPassword; error dilempar kembali agar layar menampilkan pesan melalui getAuthErrorMessage.",
-        "onAuthStateChange di AuthProvider memperbarui session. Penjaga rute kemudian mengarahkan pengguna yang sudah login ke katalog (/).",
+    top = section("Ketika masuk berhasil", [
+        "src/app/login.tsx menghapus spasi pada email, lalu memeriksa format email dan password minimal 6 karakter.",
+        "Jika lolos, tombol masuk menampilkan loading dan memanggil signIn dari AuthContext.",
+        "AuthContext menjalankan supabase.auth.signInWithPassword. Pesan kesalahan dikembalikan ke layar agar mudah dibaca.",
+        "onAuthStateChange memperbarui session. Penjaga rute kemudian mengarahkan pengguna ke halaman katalog (/).",
     ], top)
-    top = section("Jalur gagal dan keluar", [
-        "Email/password tidak valid menghentikan permintaan sebelum Supabase dipanggil.",
-        "Error jaringan/kredensial tetap ditampilkan di formulir; finally selalu mengakhiri status loading.",
-        "signOut menghapus sesi melalui Supabase. Tombol keluar menampilkan status proses dan navigasi ke /login setelah berhasil.",
+    top = section("Ketika masuk gagal atau pengguna keluar", [
+        "Email atau password yang tidak memenuhi aturan dihentikan sebelum permintaan dikirim.",
+        "Kredensial salah dan gangguan jaringan tetap ditampilkan di formulir. Status loading selalu selesai melalui finally.",
+        "signOut menghapus sesi melalui Supabase. Setelah berhasil, pengguna dipindahkan ke /login.",
     ], top)
-    section("Siklus sesi awal", [
-        "Saat context dimuat, getSession mengambil sesi tersimpan. Listener perubahan autentikasi dipasang dan dibersihkan saat unmount.",
-        "Flag isMounted mencegah pembaruan state setelah provider dilepas.",
+    section("Pada pembukaan aplikasi", [
+        "getSession mengambil sesi yang tersimpan. Perubahan status autentikasi dipantau selama provider aktif.",
+        "Listener dibersihkan saat provider dilepas. Pengecekan isMounted menghindari pembaruan state setelah komponen tidak aktif.",
     ], top)
     pages.append(commands[:])
 
     top = page_start(
         "3. Penyimpanan aman sesi",
-        "Supabase menggunakan authStorage sebagai adapter key-value. Implementasi memilih penyimpanan "
-        "berdasarkan platform.",
+        "Supabase menyimpan dan membaca sesi lewat authStorage. Cara penyimpanannya "
+        "disesuaikan dengan platform yang sedang menjalankan aplikasi.",
         4,
     )
     flow_box(65, top + 8, 205, "Platform web", "localStorage: get, set, remove")
     flow_box(325, top + 8, 205, "Android / iOS", "expo-secure-store")
     line(270, top + 41, 322, top + 41)
     top += 96
-    top = section("Perilaku authStorage (src/lib/secureStorage.ts)", [
-        "getItem membaca kunci dari localStorage di web, sedangkan native menggunakan SecureStore.getItemAsync.",
-        "Nilai native yang melebihi 1.800 karakter dipecah menjadi beberapa potongan bernomor. Manifest menyimpan jumlah potongan.",
-        "Saat dibaca, potongan digabung sesuai urutan. Jika sebuah potongan hilang, semua entri terkait dibersihkan dan hasil dianggap tidak tersedia.",
-        "setItem menghapus nilai lama terlebih dahulu; nilai kecil disimpan langsung, nilai besar ditulis sebagai potongan dan diakhiri manifest.",
-        "Nilai native menggunakan WHEN_UNLOCKED_THIS_DEVICE_ONLY. SecureStore mengenkripsi data lewat Android Keystore atau iOS Keychain.",
+    top = section("Cara authStorage bekerja", [
+        "src/lib/secureStorage.ts memakai localStorage pada web. Pada Android dan iOS, getItem serta setItem memakai SecureStore.",
+        "Nilai sesi yang panjang dipotong menjadi beberapa bagian agar lebih kecil. Sebuah manifest mencatat jumlah potongan yang dibutuhkan.",
+        "Saat dibaca, potongan digabung sesuai urutannya. Jika satu bagian hilang, data yang tersisa dibersihkan agar aplikasi tidak memakai sesi setengah lengkap.",
+        "Nilai lama dihapus sebelum nilai baru ditulis. Nilai besar disimpan bertahap, lalu manifest ditulis sebagai penanda akhir.",
+        "Pada native, data disimpan menggunakan WHEN_UNLOCKED_THIS_DEVICE_ONLY sehingga hanya dapat dipakai saat perangkat terbuka.",
     ], top)
-    section("Catatan platform", [
-        "Implementasi web memakai localStorage dan tidak mendapat enkripsi SecureStore. Hindari menganggap proteksi native berlaku di browser.",
-        "Batas ukuran storage native bergantung OS. Chunking mengurangi risiko nilai panjang ditolak, tetapi operasi native tetap dapat gagal.",
+    section("Hal yang perlu diingat", [
+        "Web memakai localStorage, bukan SecureStore. Jangan menganggap browser mempunyai perlindungan Kriptografi yang sama dengan aplikasi native.",
+        "Batas dan kegagalan penyimpanan dapat bergantung pada OS. Pemecahan data membantu, tetapi tidak menjamin operasi native selalu berhasil.",
     ], top)
     pages.append(commands[:])
 
     top = page_start(
         "4. Pemuatan katalog",
-        "Katalog memakai pencarian tertunda, filter kategori, urutan data, dan pagination berbasis offset.",
+        "Daftar kendaraan dimuat bertahap. Pencarian ditunda sebentar, filter kategori "
+        "membatasi hasil, dan halaman berikutnya diminta saat pengguna menggulir.",
         5,
     )
     flow_box(48, top + 6, 150, "Input berubah", "Search / kategori")
@@ -236,28 +245,30 @@ def build_pages():
     line(198, top + 39, 217, top + 39, stroke=(0.10, 0.39, 0.78), width=2)
     line(370, top + 39, 389, top + 39, stroke=(0.10, 0.39, 0.78), width=2)
     top += 96
-    top = section("Permintaan dan pemetaan data", [
-        "src/app/index.tsx menjadwalkan loadVehicles dengan offset nol setelah perubahan search atau selectedType; cleanup membatalkan timer sebelumnya.",
-        "Permintaan memilih kolom kendaraan dan exact count, mengurutkan berdasarkan external_id, lalu meminta range offset sampai offset + 39.",
-        "Filter kategori hanya ditambahkan jika bukan Semua. Teks pencarian dipangkas dan mencocokkan name atau brand dengan ilike.",
-        "Data baris dipetakan menjadi Vehicle: id, name, brand, type, harga numerik, description, dan imageUrl.",
-        "Pemuatan pertama mengganti isi katalog; pemuatan berikutnya menambahkan baris ke daftar saat ini.",
+    top = section("Saat pencarian atau filter berubah", [
+        "src/app/index.tsx menunggu 250 ms sebelum memulai permintaan. Timer lama dibatalkan supaya ketikan cepat tidak menimbulkan banyak query.",
+        "Setiap pencarian baru dimulai dari offset 0. Query dipilah berdasarkan nama atau merek, lalu dapat dipersempit berdasarkan kategori.",
+        "Supabase meminta hingga 40 baris sekaligus dan mengembalikan jumlah total, sehingga aplikasi tahu kapan daftar sudah habis.",
+        "Setiap baris dipetakan ke bentuk Vehicle: id, nama, merek, tipe, harga, deskripsi, dan alamat gambar.",
+        "Pemuatan pertama mengganti daftar. Pemuatan lanjutan menambahkan kendaraan baru ke daftar yang sudah ada.",
     ], top)
-    top = section("Pagination, loading, dan error", [
-        "FlatList meminta halaman berikut ketika mendekati akhir daftar. Offset berikutnya adalah jumlah item yang sudah dimuat.",
-        "Pemuatan lanjutan dihentikan jika sedang aktif atau offset telah mencapai totalVehicles. PAGE_SIZE adalah 40.",
-        "Request ID mengabaikan respons lama setelah query berubah; ref mencegah halaman ganda saat scroll.",
-        "State isLoadingVehicles dan isLoadingMore mengatur indikator; daftar kosong menampilkan pesan kosong setelah loading selesai.",
-        "Error Supabase disampaikan sebagai pesan gagal mengambil data. finally selalu mematikan indikator yang sesuai.",
+    top = section("Saat daftar dimuat atau gagal", [
+        "FlatList meminta halaman berikut saat pengguna mendekati bagian akhir. Offset baru dihitung dari jumlah kendaraan yang sudah masuk.",
+        "Pemuatan lanjutan tidak dijalankan dua kali bersamaan atau melewati totalVehicles.",
+        "Respons lama diabaikan jika pengguna sudah mengubah pencarian. Ini menghindari kendaraan dari pencarian lama masuk ke hasil baru.",
+        "Indikator awal dan indikator muat berikutnya dipisahkan. Jika tidak ada hasil, aplikasi menampilkan pesan kosong setelah loading selesai.",
+        "Jika Supabase mengembalikan error, pengguna melihat pesan gagal mengambil data. Setelah proses selesai, indikator tetap dimatikan.",
     ], top)
-    section("Pencarian", [
-        "Debounce menghindari request untuk setiap ketukan cepat. Filter atau pencarian baru memulai query dari offset nol.",
+    section("Pilihan teknis", [
+        "Debounce dipakai supaya pencarian terasa halus, bukan supaya hasil disembunyikan.",
+        "Ukuran 40 kendaraan per halaman menjadi keseimbangan antara respons backend dan penggunaan memori.",
     ], top)
     pages.append(commands[:])
 
     top = page_start(
         "5. Detail kendaraan dan haptics",
-        "Interaksi filter/detail memberi umpan balik sentuhan melalui Expo Haptics tanpa mengubah hasil navigasi.",
+        "Pilihan filter dan pembukaan detail memberi getaran ringan pada perangkat yang mendukung. "
+        "Getaran ini bersifat tambahan, bukan bagian dari aturan pencarian.",
         6,
     )
     flow_box(48, top + 6, 150, "Pilih filter", "Set selectedType")
@@ -266,26 +277,26 @@ def build_pages():
     line(198, top + 39, 217, top + 39, stroke=(0.10, 0.39, 0.78), width=2)
     line(370, top + 39, 389, top + 39, stroke=(0.10, 0.39, 0.78), width=2)
     top += 96
-    top = section("Navigasi detail", [
-        "Tombol Lihat detail meneruskan vehicleId ke rute katalog yang sama. useLocalSearchParams membaca parameter tersebut.",
-        "Jika kendaraan ditemukan di data yang sudah dimuat, layar menampilkan foto, merek, tipe, deskripsi, harga, dan tombol kembali.",
-        "Jika parameter tidak ada, layar menampilkan daftar katalog. Kembali menggunakan router.back() atau replace('/') jika tidak ada riwayat.",
+    top = section("Cara detail dibuka", [
+        "Lihat detail mengirim vehicleId sebagai parameter rute. useLocalSearchParams membaca parameter tersebut.",
+        "Jika kendaraan ada dalam daftar yang sudah dimuat, halaman menampilkan foto, merek, tipe, deskripsi, harga, pengingat, dan tombol beli.",
+        "Tanpa parameter detail, halaman kembali menampilkan katalog. Tombol kembali memakai router.back(); jika tidak ada riwayat, aplikasi menuju /.",
     ], top)
-    top = section("Pustaka Device Access", [
-        "expo-haptics (~58.0.8) memberi umpan balik saat filter atau detail kendaraan dipilih.",
-        "playSelectionFeedback menunggu Haptics.selectionAsync dan mencatat kegagalan ke console tanpa menghentikan navigasi.",
-        "expo-secure-store (~58.0.3) digunakan oleh adapter authStorage untuk sesi native; pluginnya terdaftar di app.json.",
-        "expo-notifications dijelaskan di halaman berikutnya untuk pengingat lokal di perangkat.",
+    top = section("Umpan balik pada perangkat", [
+        "expo-haptics dipakai untuk getaran pilihan. Fungsi playSelectionFeedback memanggil Haptics.selectionAsync.",
+        "Kalau getaran gagal, kegagalannya dicatat ke console tetapi katalog dan navigasi tetap berjalan.",
+        "expo-secure-store dipakai untuk sesi native dan tercatat pada konfigurasi aplikasi.",
+        "Pengingat lokal dibahas pada halaman berikutnya.",
     ], top)
-    section("Perilaku perangkat", [
-        "Haptics mendukung Android, iOS, dan web; sensasi bergantung dukungan hardware/browser dan pengaturan pengguna.",
-        "Kegagalan haptics dicatat, tetapi fungsi katalog dan navigasi tetap berjalan.",
+    section("Perbedaan perangkat", [
+        "Getaran dapat tersedia pada Android, iOS, dan web. Jenis getaran dan kemampuannya bergantung pada hardware serta pengaturan pengguna.",
+        "Desain tetap harus bekerja tanpa getaran. Ini alasan kegagalan Haptics tidak boleh memutus alur navigasi.",
     ], top)
     pages.append(commands[:])
 
     top = page_start(
         "6. Pengingat kendaraan",
-        "Pengguna dapat menjadwalkan pengingat lokal agar kembali melihat kendaraan atau menghubungi dealer.",
+        "Pengguna dapat memilih satu dari tiga jeda pengingat untuk kendaraan yang sedang dibuka.",
         7,
     )
     flow_box(48, top + 6, 150, "Pilih jeda", "1 jam / besok / 3 hari")
@@ -294,23 +305,24 @@ def build_pages():
     line(198, top + 39, 217, top + 39, stroke=(0.10, 0.39, 0.78), width=2)
     line(370, top + 39, 389, top + 39, stroke=(0.10, 0.39, 0.78), width=2)
     top += 96
-    top = section("Alur pengingat (src/lib/vehicleReminders.ts)", [
-        "Pada halaman detail, pengguna memilih jeda pengingat 1 jam, besok, atau 3 hari.",
-        "Aplikasi meminta izin notifikasi saat diperlukan. Jika izin ditolak, proses berhenti dan pesan kesalahan ditampilkan.",
-        "Android menyiapkan notification channel sebelum menjadwalkan notifikasi.",
-        "scheduleNotificationAsync membuat notifikasi lokal sekali jalan berisi nama kendaraan; trigger memakai jeda waktu yang dipilih.",
-        "Handler global di src/app/_layout.tsx mengizinkan notifikasi tampil sebagai banner saat aplikasi sedang terbuka.",
+    top = section("Alur pada detail kendaraan", [
+        "Pengguna memilih pengingat 1 jam, besok, atau 3 hari.",
+        "Aplikasi meminta izin notifikasi ketika diperlukan. Jika izin ditolak, jadwal tidak dibuat dan layar menampilkan pesan.",
+        "Pada Android, notification channel disiapkan sebelum notifikasi dijadwalkan.",
+        "src/lib/vehicleReminders.ts memanggil scheduleNotificationAsync. Isi notifikasi memakai nama kendaraan dan trigger berdasarkan jeda yang dipilih.",
+        "Handler global di src/app/_layout.tsx mengatur notifikasi agar dapat tampil sebagai banner saat aplikasi terbuka.",
     ], top)
-    section("Batasan fitur", [
-        "Pengingat hanya tersimpan di perangkat, tanpa push server dan tanpa permintaan booking ke dealer.",
-        "Fitur notifikasi tersedia pada Android dan iOS; versi web menampilkan keterangan bahwa pengingat tidak didukung.",
-        "Izin notifikasi dapat dikelola pengguna melalui pengaturan sistem. Expo Go mendukung notifikasi lokal.",
+    section("Yang perlu diketahui", [
+        "Pengingat ini lokal dan tidak dikirim melalui server. Belum ada booking, pesan ke dealer, atau sinkronisasi pengingat antarperangkat.",
+        "Android dan iOS mendukung alur ini. Pada web, layar menyatakan bahwa pengingat belum didukung.",
+        "Izin dapat dicabut dari pengaturan sistem. Expo Go dapat dipakai untuk pengujian notifikasi lokal.",
     ], top)
     pages.append(commands[:])
 
     top = page_start(
         "7. Lokasi dan pengantaran",
-        "Pembeli memilih lokasi tujuan, memeriksa alamat hasil geocoding, lalu mengirim permintaan pengantaran ke Supabase.",
+        "Pembeli memilih lokasi tujuan, dapat mengubah alamat hasil geocoding, lalu mengirim permintaan "
+        "pengantaran ke Supabase.",
         8,
     )
     flow_box(48, top + 6, 150, "Izin saat dipilih", "Foreground saja")
@@ -319,21 +331,21 @@ def build_pages():
     line(198, top + 39, 217, top + 39, stroke=(0.10, 0.39, 0.78), width=2)
     line(370, top + 39, 389, top + 39, stroke=(0.10, 0.39, 0.78), width=2)
     top += 96
-    top = section("Lokasi perangkat (src/app/checkout.tsx)", [
-        "Tombol Gunakan lokasi saya meminta requestForegroundPermissionsAsync saat pembeli memilihnya; aplikasi tidak meminta akses lokasi latar belakang.",
-        "getCurrentPositionAsync mengambil koordinat dengan akurasi Balanced, lalu reverseGeocodeAsync mengubahnya menjadi alamat yang dapat dibaca.",
-        "Alamat dapat diedit agar pembeli melengkapi nomor rumah dan patokan. Jika izin atau geocoding gagal, alamat dapat diisi manual; koordinat disimpan null jika GPS tidak tersedia.",
-        "Sebelum mengirim permintaan, pengguna wajib menyetujui pengiriman alamat dan koordinat untuk keperluan pengantaran.",
+    top = section("Saat lokasi dipilih", [
+        "Tombol Gunakan lokasi saya meminta izin foreground di saat pembeli menekan tombol. Aplikasi tidak meminta lokasi latar belakang.",
+        "getCurrentPositionAsync mengambil koordinat dengan akurasi Balanced. reverseGeocodeAsync mencoba mengubahnya menjadi alamat yang mudah dibaca.",
+        "Alamat tetap dapat diedit untuk menambahkan nomor rumah atau patokan. Kalau izin atau geocoding gagal, pembeli dapat mengetik alamat secara manual.",
+        "Sebelum kirim ditekan, pengguna wajib mencentang persetujuan bahwa alamat dan koordinat dipakai untuk pengantaran.",
     ], top)
-    top = section("Penyimpanan pesanan dan privasi", [
-        "Checkout menyimpan user_id, vehicle_id, alamat, koordinat opsional, dan status pending pada public.delivery_orders.",
-        "RLS hanya memberi pengguna akses SELECT/INSERT untuk baris dengan user_id yang sama dengan auth.uid(). Koordinat dibatasi pada rentang lintang/bujur yang valid.",
-        "Jalankan supabase/migrations/20261204201500_create_delivery_orders.sql di Supabase SQL Editor sebelum checkout digunakan.",
-        "Ini permintaan pengantaran untuk menunggu konfirmasi dealer, bukan transaksi berbayar. Fitur pembayaran dan perubahan status oleh dealer belum dibuat.",
+    top = section("Data yang dikirim", [
+        "Checkout menyimpan user_id, vehicle_id, alamat, koordinat yang bersifat opsional, dan status pending ke public.delivery_orders.",
+        "RLS membatasi SELECT dan INSERT pada baris milik pengguna yang sedang login. Koordinat juga diperiksa agar lintang dan bujur berada dalam rentang yang sah.",
+        "Migrasi supabase/migrations/20261204201500_create_delivery_orders.sql perlu dijalankan di proyek Supabase sebelum checkout dipakai.",
+        "Catatan: ini permintaan pengantaran, bukan transaksi berbayar. Konfirmasi dealer, pelacakan, dan perubahan status dealer belum tersedia.",
     ], top)
-    section("Batasan perangkat", [
-        "Lokasi hanya dibaca setelah tindakan pengguna dan hanya selama aplikasi digunakan.",
-        "Web memerlukan izin geolokasi browser dan secure context. Akurasi GPS bergantung perangkat dan layanan lokasi.",
+    section("Batasan dan privasi", [
+        "Lokasi dibaca setelah tindakan pengguna, bukan terus-menerus di latar belakang.",
+        "Web membutuhkan izin browser dan secure context. Akurasi bergantung pada perangkat serta ketersediaan layanan lokasi.",
     ], top)
     pages.append(commands[:])
 
@@ -342,25 +354,24 @@ def build_pages():
         "Langkah demonstrasi dan batasan agar alur dapat diuji dengan aman di browser dan perangkat.",
         9,
     )
-    top = section("Skenario demonstrasi", [
-        "Konfigurasikan EXPO_PUBLIC_SUPABASE_URL dan EXPO_PUBLIC_SUPABASE_ANON_KEY; mulai aplikasi dengan npx expo start.",
-        "Masuk dengan kredensial valid. Pastikan indikator berakhir dan katalog terbuka; keluar lalu pastikan kembali ke login.",
-        "Di katalog, ubah pencarian dan kategori. Pastikan loading, hitungan hasil, kartu kendaraan, dan pesan kosong mengikuti respons backend.",
-        "Tekan Lihat detail lalu Kembali. Pada perangkat yang mendukungnya, pilih filter dan rasakan feedback haptic.",
-        "Di Android/iOS, pilih waktu pengingat di detail kendaraan, izinkan notifikasi, lalu verifikasi notifikasi terjadwal di sistem.",
-        "Di detail kendaraan, buka Beli dan pilih lokasi antar. Izinkan lokasi, koreksi alamat, setujui penggunaan data, lalu pastikan permintaan tersimpan dengan status pending.",
-        "Muat lebih banyak baris dengan scroll. Periksa kondisi daftar berakhir dan pesan error saat backend tidak tersedia.",
+    top = section("Urutan demo yang disarankan", [
+        "Konfigurasi EXPO_PUBLIC_SUPABASE_URL dan EXPO_PUBLIC_SUPABASE_ANON_KEY, lalu jalankan npx expo start.",
+        "Masuk memakai akun yang valid. Periksa apakah indikator berhenti dan katalog terbuka. Keluar, lalu pastikan aplikasi kembali ke login.",
+        "Ubah pencarian dan kategori. Cermati loading, jumlah hasil, kartu kendaraan, dan pesan kosong.",
+        "Tekan Lihat detail lalu kembali. Pada perangkat yang mendukung, coba getaran saat memilih filter atau detail.",
+        "Di Android atau iOS, pilih waktu pengingat, izinkan notifikasi, lalu periksa jadwal pada sistem.",
+        "Buka Beli pada detail kendaraan. Izinkan lokasi, koreksi alamat bila perlu, setujui penggunaan data, lalu kirim permintaan.",
+        "Gulir daftar untuk memuat baris berikutnya. Coba juga kondisi backend tidak tersedia.",
     ], top)
-    top = section("Pemeriksaan teknis", [
-        "npm run lint memeriksa aturan kode yang sudah dikonfigurasi proyek.",
-        "npx tsc --noEmit dapat dipakai untuk pemeriksaan tipe TypeScript, terpisah dari lint.",
-        "Gunakan npx expo install agar versi pustaka native cocok dengan SDK aktif.",
+    top = section("Pemeriksaan sebelum presentasi", [
+        "Jalankan npm run lint untuk menemukan masalah aturan kode.",
+        "Jalankan npx tsc --noEmit sebagai pemeriksaan tambahan untuk TypeScript.",
+        "Gunakan npx expo install saat memasang atau memperbarui paket native.",
     ], top)
-    section("Batasan dan referensi", [
-        "Sesi memerlukan konfigurasi Supabase. Error konfigurasi dihentikan secara eksplisit saat klien dibuat.",
-        "Web menggunakan localStorage sebagai fallback adapter; SecureStore native dan perilaku Keychain/Keystore tidak dapat disimulasikan penuh di browser.",
-        "Referensi: docs.expo.dev/versions/v57.0.0/sdk/location/, /sdk/notifications/, /sdk/haptics/, dan /sdk/securestore/.",
-        "PDF ini mendokumentasikan alur kode aplikasi, bukan jaminan respons API atau perilaku perangkat tertentu.",
+    section("Catatan akhir", [
+        "Tanpa konfigurasi Supabase yang benar, sesi dan katalog tidak dapat diuji.",
+        "Perilaku SecureStore pada Keychain atau Keystore tidak sepenuhnya dapat disimulasikan di browser.",
+        "Dokumen ini menggambarkan implementasi saat ini. Sebagian kemampuan perangkat dapat berubah sesuai versi OS, izin pengguna, dan dukungan Expo.",
     ], top)
     pages.append(commands[:])
     return pages
