@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "expo-router";
 import {
   ActivityIndicator,
@@ -8,7 +8,9 @@ import {
   Text,
   TextInput,
   View,
+  Platform,
 } from "react-native";
+import * as LocalAuthentication from "expo-local-authentication";
 
 import { useAuth } from "@/contexts/AuthContext";
 import { getAuthErrorMessage } from "@/lib/authErrors";
@@ -17,12 +19,24 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginScreen() {
   const router = useRouter();
-  const { signIn } = useAuth();
+  const { signIn, biometricEnabled, isBiometricLocked, authenticateWithBiometrics } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [enableBiometric, setEnableBiometric] = useState(false);
+  const [biometricAvailable, setBiometricAvailable] = useState(false);
+
+  useEffect(() => {
+    if (Platform.OS === "web") return;
+    Promise.all([
+      LocalAuthentication.hasHardwareAsync(),
+      LocalAuthentication.isEnrolledAsync(),
+    ]).then(([hasHardware, isEnrolled]) => {
+      setBiometricAvailable(hasHardware && isEnrolled);
+    });
+  }, []);
 
   const handleSignIn = async () => {
     const normalizedEmail = email.trim();
@@ -39,7 +53,7 @@ export default function LoginScreen() {
 
     setIsLoading(true);
     try {
-      await signIn(normalizedEmail, password);
+      await signIn(normalizedEmail, password, enableBiometric);
       Alert.alert("Berhasil", "Anda berhasil masuk.");
       router.replace("/");
     } catch (error) {
@@ -55,6 +69,25 @@ export default function LoginScreen() {
         <Text style={styles.eyebrow}>HANTU CAR</Text>
         <Text style={styles.title}>Masuk</Text>
         <Text style={styles.subtitle}>Masuk untuk mengakses katalog kendaraan.</Text>
+
+        {isBiometricLocked && biometricEnabled ? (
+          <Pressable
+            accessibilityRole="button"
+            disabled={isLoading}
+            onPress={async () => {
+              setErrorMessage("");
+              const success = await authenticateWithBiometrics();
+              if (success) {
+                router.replace("/");
+              } else {
+                setErrorMessage("Verifikasi Face ID atau sidik jari dibatalkan.");
+              }
+            }}
+            style={styles.biometricButton}
+          >
+            <Text style={styles.biometricButtonText}>Masuk dengan Face ID / Sidik Jari</Text>
+          </Pressable>
+        ) : null}
 
         <Text style={styles.label}>Email</Text>
         <TextInput
@@ -90,6 +123,22 @@ export default function LoginScreen() {
             {showPassword ? "Sembunyikan" : "Tampilkan"} password
           </Text>
         </Pressable>
+
+        {!isBiometricLocked && biometricAvailable ? (
+          <Pressable
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: enableBiometric }}
+            onPress={() => setEnableBiometric((enabled) => !enabled)}
+            style={styles.checkboxRow}
+          >
+            <View style={[styles.checkbox, enableBiometric && styles.checkboxChecked]}>
+              {enableBiometric ? <Text style={styles.checkboxMark}>✓</Text> : null}
+            </View>
+            <Text style={styles.checkboxText}>
+              Aktifkan Face ID / sidik jari untuk login berikutnya
+            </Text>
+          </Pressable>
+        ) : null}
 
         {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
 
@@ -132,4 +181,11 @@ const styles = StyleSheet.create({
   primaryButtonText: { color: "#ffffff", fontSize: 15, fontWeight: "800" },
   linkButton: { alignItems: "center", marginTop: 16, paddingVertical: 8 },
   linkText: { color: "#0f766e", fontSize: 14, fontWeight: "700" },
+  biometricButton: { alignItems: "center", backgroundColor: "#0f766e", borderRadius: 10, marginBottom: 18, paddingVertical: 13 },
+  biometricButtonText: { color: "#ffffff", fontSize: 15, fontWeight: "800" },
+  checkboxRow: { alignItems: "center", flexDirection: "row", marginTop: 14 },
+  checkbox: { alignItems: "center", borderColor: "#94a3b8", borderRadius: 5, borderWidth: 1, height: 20, justifyContent: "center", width: 20 },
+  checkboxChecked: { backgroundColor: "#2563eb", borderColor: "#2563eb" },
+  checkboxMark: { color: "#ffffff", fontSize: 13, fontWeight: "900" },
+  checkboxText: { color: "#475569", flex: 1, fontSize: 13, marginLeft: 10 },
 });

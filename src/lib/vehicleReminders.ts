@@ -1,5 +1,6 @@
 import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
+import { AndroidImportance } from "expo-notifications";
 
 const ANDROID_CHANNEL_ID = "vehicle-reminders";
 
@@ -10,7 +11,10 @@ export async function scheduleVehicleReminder(
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
       name: "Pengingat kendaraan",
-      importance: Notifications.AndroidImportance.DEFAULT,
+      importance: AndroidImportance.HIGH,
+      sound: "default",
+      enableVibrate: true,
+      vibrationPattern: [0, 250, 250, 250],
     });
   }
 
@@ -27,6 +31,7 @@ export async function scheduleVehicleReminder(
     content: {
       title: "Pengingat kendaraan",
       body: `Cek kembali ${vehicle.name} atau hubungi dealer.`,
+      sound: "default",
       data: { vehicleId: vehicle.id },
     },
     trigger: {

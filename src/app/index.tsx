@@ -271,9 +271,9 @@ export default function DealerKatalog() {
             <View style={styles.reminderOptions}>
               {[
                 {
-                  label: "1 jam",
-                  message: "dalam 1 jam",
-                  seconds: 60 * 60,
+                  label: "1 detik",
+                  message: "dalam 1 detik",
+                  seconds: 1,
                 },
                 {
                   label: "Besok",

@@ -7,15 +7,23 @@ import {
   useState,
 } from "react";
 import type { Session, User } from "@supabase/supabase-js";
+import * as LocalAuthentication from "expo-local-authentication";
+import { Platform } from "react-native";
 
 import { supabase } from "@/lib/supabase";
+import { authStorage } from "@/lib/secureStorage";
+
+const BIOMETRIC_LOCK_KEY = "hantu_car.biometric_login_enabled";
 
 interface AuthContextValue {
   session: Session | null;
   user: User | null;
   isLoading: boolean;
+  biometricEnabled: boolean;
+  isBiometricLocked: boolean;
   signUp: (email: string, password: string) => Promise<void>;
-  signIn: (email: string, password: string) => Promise<void>;
+  signIn: (email: string, password: string, enableBiometric?: boolean) => Promise<void>;
+  authenticateWithBiometrics: () => Promise<boolean>;
   signOut: () => Promise<void>;
 }
 
@@ -24,16 +32,25 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [biometricEnabled, setBiometricEnabled] = useState(false);
+  const [isBiometricLocked, setIsBiometricLocked] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
 
-    supabase.auth.getSession().then(({ data, error }) => {
+    supabase.auth.getSession().then(async ({ data, error }) => {
       if (!isMounted) return;
       if (error) {
         setSession(null);
+        setIsBiometricLocked(false);
       } else {
         setSession(data.session);
+        if (data.session) {
+          const enabled = (await authStorage.getItem(BIOMETRIC_LOCK_KEY)) === "true";
+          if (!isMounted) return;
+          setBiometricEnabled(enabled);
+          setIsBiometricLocked(enabled);
+        }
       }
       setIsLoading(false);
     });
@@ -58,17 +75,64 @@ export function AuthProvider({ children }: PropsWithChildren) {
     if (error) throw error;
   };
 
-  const signIn = async (email: string, password: string) => {
+  const signIn = async (
+    email: string,
+    password: string,
+    enableBiometric = false,
+  ) => {
+    if (enableBiometric && Platform.OS !== "web") {
+      const hardwareAvailable = await LocalAuthentication.hasHardwareAsync();
+      const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+      if (!hardwareAvailable || !isEnrolled) {
+        throw new Error("Face ID atau sidik jari belum tersedia di perangkat.");
+      }
+
+      const result = await LocalAuthentication.authenticateAsync({
+        promptMessage: "Aktifkan login biometrik",
+        cancelLabel: "Batal",
+        disableDeviceFallback: false,
+      });
+      if (!result.success) {
+        throw new Error("Verifikasi biometrik dibatalkan.");
+      }
+    }
+
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
     if (error) throw error;
+
+    if (enableBiometric && Platform.OS !== "web") {
+      await authStorage.setItem(BIOMETRIC_LOCK_KEY, "true");
+      setBiometricEnabled(true);
+    }
+
+    setIsBiometricLocked(false);
+  };
+
+  const authenticateWithBiometrics = async () => {
+    if (Platform.OS === "web") return false;
+
+    const result = await LocalAuthentication.authenticateAsync({
+      promptMessage: "Buka Hantu Car",
+      cancelLabel: "Gunakan password",
+      disableDeviceFallback: false,
+    });
+
+    if (result.success) {
+      setIsBiometricLocked(false);
+      return true;
+    }
+    return false;
   };
 
   const signOut = async () => {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
+    await authStorage.removeItem(BIOMETRIC_LOCK_KEY);
+    setBiometricEnabled(false);
+    setIsBiometricLocked(false);
   };
 
   const value = useMemo(
@@ -76,11 +140,19 @@ export function AuthProvider({ children }: PropsWithChildren) {
       session,
       user: session?.user ?? null,
       isLoading,
+      biometricEnabled,
+      isBiometricLocked,
       signUp,
       signIn,
+      authenticateWithBiometrics,
       signOut,
     }),
-    [session, isLoading],
+    [
+      session,
+      isLoading,
+      biometricEnabled,
+      isBiometricLocked,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

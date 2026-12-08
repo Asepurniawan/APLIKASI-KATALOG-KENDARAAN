@@ -22,7 +22,7 @@ function RootLayoutContent() {
   const colorScheme = useColorScheme();
   const router = useRouter();
   const segments = useSegments();
-  const { session, isLoading } = useAuth();
+  const { session, isLoading, isBiometricLocked } = useAuth();
 
   useEffect(() => {
     if (isLoading) return;
@@ -32,10 +32,10 @@ function RootLayoutContent() {
 
     if (!session && !isPublicRoute) {
       router.replace('/login');
-    } else if (session && isPublicRoute) {
+    } else if (session && isPublicRoute && !isBiometricLocked) {
       router.replace('/');
     }
-  }, [isLoading, router, session, segments]);
+  }, [isLoading, isBiometricLocked, router, session, segments]);
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
