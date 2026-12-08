@@ -314,7 +314,7 @@ export default function DealerKatalog() {
           onPress={returnToCatalog}
           style={styles.backButton}
         >
-          <Text style={styles.backButtonText}>‹ KEMBALI KE DEMO </Text>
+          <Text style={styles.backButtonText}>‹ KEMBALI KE DASHBOARD </Text>
         </Pressable>
       </View>
     );
