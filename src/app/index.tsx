@@ -18,7 +18,7 @@ import { playSelectionFeedback } from "@/lib/deviceFeedback";
 import { supabase } from "@/lib/supabase";
 import { scheduleVehicleReminder } from "@/lib/vehicleReminders";
 
-type VehicleType = "Motor" | "Mobil" | "App";
+type VehicleType = "Motor" | "Mobil" | "Demo";
 type VehiclePageRequest = {
   reset: boolean;
   offset: number;
@@ -126,6 +126,7 @@ export default function DealerKatalog() {
           description: row.description,
           imageUrl: row.image_url || "",
         }));
+        
 
         setCatalogVehicles((current) =>
           reset ? rows : [...current, ...rows],
@@ -225,7 +226,6 @@ export default function DealerKatalog() {
           onPress={returnToCatalog}
           style={styles.backButton}
         >
-          <Text style={styles.backButtonText}>‹ Kembali ke katalog</Text>
         </Pressable>
         <Text style={styles.title}>{selectedVehicle.name}</Text>
         <Text style={styles.subtitle}>{selectedVehicle.brand}</Text>
@@ -374,7 +374,7 @@ export default function DealerKatalog() {
       ) : null}
       <Text style={styles.eyebrow}>DEALER KENDARAAN</Text>
       <Text style={styles.title}>Hantu Car</Text>
-      <Text style={styles.subtitle}>Katalog motor, mobil dan app pilihan</Text>
+      <Text style={styles.subtitle}>Katalog motor, mobil dan demo pilihan</Text>
       <TextInput
         value={search}
         onChangeText={setSearch}
@@ -386,7 +386,7 @@ export default function DealerKatalog() {
       {apiError ? <Text style={styles.errorText}>{apiError}</Text> : null}
 
       <View style={styles.filterRow}>
-        {(["Semua", "Motor", "Mobil", "App"] as const).map((type) => (
+        {(["Semua", "Motor", "Mobil", "Demo"] as const).map((type) => (
           <Pressable
             key={type}
             onPress={() => {

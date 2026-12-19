@@ -3,6 +3,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
+import * as Notifications from 'expo-notifications';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
@@ -23,6 +24,28 @@ function RootLayoutContent() {
   const router = useRouter();
   const segments = useSegments();
   const { session, isLoading, isBiometricLocked } = useAuth();
+
+  useEffect(() => {
+    const routeFromNotification = (
+      notification: Notifications.Notification,
+    ) => {
+      const route = notification.request.content.data?.route;
+      if (route === '/notifications' || route === '/') {
+        setTimeout(() => router.replace(route), 300);
+      }
+    };
+
+    const responseSubscription =
+      Notifications.addNotificationResponseReceivedListener((response) => {
+        routeFromNotification(response.notification);
+      });
+
+    void Notifications.getLastNotificationResponseAsync().then((response) => {
+      if (response) routeFromNotification(response.notification);
+    });
+
+    return () => responseSubscription.remove();
+  }, [router]);
 
   useEffect(() => {
     if (isLoading) return;
@@ -53,6 +76,7 @@ function RootLayoutContent() {
           <Stack.Screen name="index" />
           <Stack.Screen name="users" />
           <Stack.Screen name="dashboard" />
+          <Stack.Screen name="notifications" />
           <Stack.Screen name="checkout" />
           <Stack.Screen name="login" />
           <Stack.Screen name="register" />

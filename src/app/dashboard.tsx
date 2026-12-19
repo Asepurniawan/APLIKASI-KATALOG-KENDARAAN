@@ -53,6 +53,14 @@ export default function DashboardScreen() {
 
       <Pressable
         accessibilityRole="button"
+        onPress={() => router.push("/notifications")}
+        style={styles.secondaryButton}
+      >
+        <Text style={styles.secondaryButtonText}>Menu pemberitahuan</Text>
+      </Pressable>
+
+      <Pressable
+        accessibilityRole="button"
         onPress={() => router.replace("/")}
         style={styles.secondaryButton}
       >
