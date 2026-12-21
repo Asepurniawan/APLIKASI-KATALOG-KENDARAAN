@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
+import { AndroidImportance } from "expo-notifications";
 import {
   Alert,
   Platform,
@@ -13,13 +14,41 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { authStorage } from "@/lib/secureStorage";
+import {
+  scheduleVehicleCatalogNotification,
+  VEHICLE_CATALOG_NOTIFICATION_TYPES,
+} from "@/lib/vehicleCatalogNotifications";
 
 const PUSH_TOKEN_STORAGE_KEY = "expo_push_token";
 
 const MENU_ITEMS = [
   {
-    title: "Pemberitahuan Lokal & Terjadwal",
-    description: "Uji jadwal pemberitahuan lokal",
+    title: "Kendaraan baru sesuai pencarian",
+    description: "Uji notifikasi listing baru yang cocok.",
+  },
+  {
+    title: "Harga kendaraan turun",
+    description: "Uji notifikasi perubahan harga.",
+  },
+  {
+    title: "Kendaraan kembali tersedia",
+    description: "Uji notifikasi listing aktif kembali.",
+  },
+  {
+    title: "Listing hampir habis masa tayangnya",
+    description: "Uji pengingat masa aktif listing.",
+  },
+  {
+    title: "Kendaraan terjual atau ditarik",
+    description: "Uji notifikasi status listing.",
+  },
+  {
+    title: "Hasil baru pencarian tersimpan",
+    description: "Uji ringkasan hasil pencarian baru.",
+  },
+  {
+    title: "Kendaraan baru di sekitar lokasi",
+    description: "Uji notifikasi berdasarkan jarak.",
   },
   {
     title: "Pendaftaran Token Push",
@@ -115,37 +144,27 @@ export default function NotificationsScreen() {
   };
 
   const handleMenuPress = async (index: number) => {
-    if (index === 0) {
+    if (index < VEHICLE_CATALOG_NOTIFICATION_TYPES.length) {
       if (!ensureNative()) return;
-
-      if (Platform.OS === "android") {
-        await Notifications.setNotificationChannelAsync("local-notifications", {
-          name: "Pemberitahuan lokal",
-          importance: Notifications.AndroidImportance.HIGH,
-          sound: "default",
-        });
+      const notificationType =
+        VEHICLE_CATALOG_NOTIFICATION_TYPES[index]?.type;
+      if (!notificationType) return;
+      try {
+        await scheduleVehicleCatalogNotification(notificationType);
+        Alert.alert(
+          "Terjadwal",
+          "Pemberitahuan katalog kendaraan akan tampil dalam 5 detik.",
+        );
+      } catch (error) {
+        Alert.alert(
+          "Gagal menjadwalkan",
+          error instanceof Error ? error.message : "Silakan coba lagi.",
+        );
       }
-
-      await Notifications.scheduleNotificationAsync({
-        content: {
-          title: "Pemberitahuan lokal",
-          body: "Contoh pemberitahuan lokal berhasil dijadwalkan.",
-          sound: "default",
-          data: { route: "/notifications" },
-        },
-        trigger: {
-          type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-          seconds: 5,
-          ...(Platform.OS === "android"
-            ? { channelId: "local-notifications" }
-            : {}),
-        },
-      });
-      Alert.alert("Terjadwal", "Pemberitahuan lokal akan tampil dalam 5 detik.");
       return;
     }
 
-    if (index === 1) {
+    if (index === 7) {
       if (!ensureNative()) return;
 
       if (!projectId) {
@@ -178,7 +197,7 @@ export default function NotificationsScreen() {
       return;
     }
 
-    if (index === 2) {
+    if (index === 8) {
       if (!ensureNative()) return;
       if (!projectId) {
         Alert.alert(
@@ -203,7 +222,7 @@ export default function NotificationsScreen() {
             "local-notifications",
             {
               name: "Pemberitahuan lokal",
-              importance: Notifications.AndroidImportance.HIGH,
+              importance: AndroidImportance.HIGH,
               sound: "default",
             },
           );
@@ -229,12 +248,12 @@ export default function NotificationsScreen() {
           },
         );
         const sendResult = (await sendResponse.json()) as {
-          data?: Array<{
+          data?: {
             status?: string;
             id?: string;
             message?: string;
             details?: unknown;
-          }>;
+          }[];
           errors?: unknown;
         };
         const ticket = sendResult.data?.[0];
