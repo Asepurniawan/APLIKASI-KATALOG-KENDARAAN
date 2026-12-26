@@ -18,6 +18,7 @@ const BIOMETRIC_LOCK_KEY = "hantu_car.biometric_login_enabled";
 interface AuthContextValue {
   session: Session | null;
   user: User | null;
+  role: "admin" | "user" | null;
   isLoading: boolean;
   biometricEnabled: boolean;
   isBiometricLocked: boolean;
@@ -31,6 +32,7 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
+  const [role, setRole] = useState<"admin" | "user" | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [biometricEnabled, setBiometricEnabled] = useState(false);
   const [isBiometricLocked, setIsBiometricLocked] = useState(false);
@@ -38,13 +40,53 @@ export function AuthProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     let isMounted = true;
 
+    const loadRole = async (nextSession: Session | null) => {
+      if (!nextSession) {
+        if (isMounted) setRole(null);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", nextSession.user.id)
+        .maybeSingle();
+
+      if (!isMounted) return;
+      if (!error && (data?.role === "admin" || data?.role === "user")) {
+        setRole(data.role);
+        return;
+      }
+
+      if (error) {
+        setRole("user");
+        return;
+      }
+
+      await supabase.from("profiles").upsert(
+        {
+          id: nextSession.user.id,
+          name:
+            nextSession.user.user_metadata?.name ||
+            nextSession.user.email?.split("@")[0] ||
+            "Pengguna",
+          email: nextSession.user.email || "",
+          role: "user",
+        },
+        { onConflict: "id" },
+      );
+      setRole("user");
+    };
+
     supabase.auth.getSession().then(async ({ data, error }) => {
       if (!isMounted) return;
       if (error) {
         setSession(null);
+        setRole(null);
         setIsBiometricLocked(false);
       } else {
         setSession(data.session);
+        await loadRole(data.session);
         if (data.session) {
           const enabled = (await authStorage.getItem(BIOMETRIC_LOCK_KEY)) === "true";
           if (!isMounted) return;
@@ -60,7 +102,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (isMounted) {
         setSession(nextSession);
-        setIsLoading(false);
+        setIsLoading(true);
+        void loadRole(nextSession).finally(() => {
+          if (isMounted) setIsLoading(false);
+        });
       }
     });
 
@@ -133,12 +178,14 @@ export function AuthProvider({ children }: PropsWithChildren) {
     await authStorage.removeItem(BIOMETRIC_LOCK_KEY);
     setBiometricEnabled(false);
     setIsBiometricLocked(false);
+    setRole(null);
   };
 
   const value = useMemo(
     () => ({
       session,
       user: session?.user ?? null,
+      role,
       isLoading,
       biometricEnabled,
       isBiometricLocked,
@@ -149,6 +196,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     }),
     [
       session,
+      role,
       isLoading,
       biometricEnabled,
       isBiometricLocked,

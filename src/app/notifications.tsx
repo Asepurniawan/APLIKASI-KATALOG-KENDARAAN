@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { AndroidImportance } from "expo-notifications";
+import { registerPushToken } from "@/lib/registerPushToken";
 import {
   Alert,
   Platform,
@@ -144,6 +145,18 @@ export default function NotificationsScreen() {
   };
 
   const handleMenuPress = async (index: number) => {
+    const isExpoGo =
+      Constants.appOwnership === "expo" ||
+      Constants.executionEnvironment === "storeClient";
+
+    if (index === 7 && isExpoGo) {
+      Alert.alert(
+        "Gunakan Development/Standalone Build",
+        "Pendaftaran Expo push token tidak didukung secara andal pada Expo Go untuk SDK baru. Buat development build, instal pada perangkat fisik, lalu buka menu ini kembali.",
+      );
+      return;
+    }
+
     if (index < VEHICLE_CATALOG_NOTIFICATION_TYPES.length) {
       if (!ensureNative()) return;
       const notificationType =
@@ -187,11 +200,24 @@ export default function NotificationsScreen() {
         const token = await Notifications.getExpoPushTokenAsync({ projectId });
         setPushToken(token.data);
         await authStorage.setItem(PUSH_TOKEN_STORAGE_KEY, token.data);
+        await registerPushToken(token.data);
         Alert.alert("Token push terdaftar", token.data);
       } catch (error) {
+        const detail =
+          error instanceof Error
+            ? error.message
+            : typeof error === "object" &&
+                error !== null &&
+                "message" in error &&
+                typeof error.message === "string"
+              ? error.message
+              : typeof error === "string"
+                ? error
+                : "Tidak ada detail error dari Expo.";
+        console.warn("Gagal mendapatkan Expo push token:", error);
         Alert.alert(
           "Token gagal didapat",
-          error instanceof Error ? error.message : "Silakan coba lagi.",
+          `${detail}\n\nRemote push memerlukan development build/standalone pada SDK baru.`,
         );
       }
       return;
@@ -396,13 +422,13 @@ export default function NotificationsScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f6f4ef",
   },
   header: {
     minHeight: 56,
     justifyContent: "center",
     backgroundColor: "#ffffff",
-    borderBottomColor: "#d1d5db",
+    borderBottomColor: "#0b51dc",
     borderBottomWidth: 1,
   },
   backButton: {
@@ -468,7 +494,7 @@ const styles = StyleSheet.create({
   menu: {
     overflow: "hidden",
     backgroundColor: "#ffffff",
-    borderColor: "#d1d5db",
+    borderColor: "#0b51dc",
     borderRadius: 12,
     borderWidth: 1,
   },
@@ -476,7 +502,7 @@ const styles = StyleSheet.create({
     minHeight: 68,
     flexDirection: "row",
     alignItems: "center",
-    borderBottomColor: "#e5e7eb",
+    borderBottomColor: "#0b51dc",
     borderBottomWidth: 1,
     paddingHorizontal: 14,
     paddingVertical: 10,

@@ -379,7 +379,7 @@ export default function CheckoutScreen() {
 const styles = StyleSheet.create({
   container: {
     alignSelf: "center",
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f6f4ef",
     flexGrow: 1,
     padding: 20,
     paddingBottom: 48,
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
   },
   centeredContainer: {
     alignItems: "center",
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f6f4ef",
     flex: 1,
     justifyContent: "center",
     padding: 24,

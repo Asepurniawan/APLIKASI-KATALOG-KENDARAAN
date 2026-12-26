@@ -23,7 +23,7 @@ function RootLayoutContent() {
   const colorScheme = useColorScheme();
   const router = useRouter();
   const segments = useSegments();
-  const { session, isLoading, isBiometricLocked } = useAuth();
+  const { session, role, isLoading, isBiometricLocked } = useAuth();
 
   useEffect(() => {
     const routeFromNotification = (
@@ -57,26 +57,33 @@ function RootLayoutContent() {
       router.replace('/login');
     } else if (session && isPublicRoute && !isBiometricLocked) {
       router.replace('/');
+    } else if (
+      session &&
+      (segment === 'admin' || segment === 'users') &&
+      role !== 'admin'
+    ) {
+      router.replace('/');
     }
-  }, [isLoading, isBiometricLocked, router, session, segments]);
+  }, [isLoading, isBiometricLocked, role, router, session, segments]);
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <AnimatedSplashOverlay />
       {isLoading ? (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f8fafc' }}>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f6f4ef' }}>
           <ActivityIndicator size="large" color="#2563eb" />
         </View>
       ) : (
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: '#f8fafc' },
+            contentStyle: { backgroundColor: '#f6f4ef' },
           }}>
           <Stack.Screen name="index" />
           <Stack.Screen name="users" />
           <Stack.Screen name="dashboard" />
           <Stack.Screen name="notifications" />
+          <Stack.Screen name="admin" />
           <Stack.Screen name="checkout" />
           <Stack.Screen name="login" />
           <Stack.Screen name="register" />

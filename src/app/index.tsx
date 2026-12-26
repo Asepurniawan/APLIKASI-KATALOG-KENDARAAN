@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   ActivityIndicator,
@@ -16,9 +16,10 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { playSelectionFeedback } from "@/lib/deviceFeedback";
 import { supabase } from "@/lib/supabase";
+import { authStorage } from "@/lib/secureStorage";
 import { scheduleVehicleReminder } from "@/lib/vehicleReminders";
 
-type VehicleType = "Motor" | "Mobil" | "Demo";
+type VehicleType = "Motor" | "Mobil";
 type VehiclePageRequest = {
   reset: boolean;
   offset: number;
@@ -41,7 +42,7 @@ const formatRupiah = (value: number) => `Rp ${value.toLocaleString("id-ID")}`;
 
 export default function DealerKatalog() {
   const router = useRouter();
-  const { user, signOut } = useAuth();
+  const { user, role, signOut } = useAuth();
   const [isSigningOut, setIsSigningOut] = useState(false);
   const { vehicleId, app } = useLocalSearchParams<{
     vehicleId?: string;
@@ -57,6 +58,13 @@ export default function DealerKatalog() {
   const [apiError, setApiError] = useState("");
   const [totalVehicles, setTotalVehicles] = useState(0);
   const [isSchedulingReminder, setIsSchedulingReminder] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [searchHistory, setSearchHistory] = useState<string[]>([]);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<"recommended" | "priceAsc" | "priceDesc" | "name">("recommended");
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [showCompare, setShowCompare] = useState(false);
+  const preferencesLoadedRef = useRef(false);
   const loadingVehiclesRef = useRef(false);
   const loadingMoreRef = useRef(false);
   const latestRequestId = useRef(0);
@@ -70,6 +78,74 @@ export default function DealerKatalog() {
   const selectedVehicle = selectedVehicleId
     ? catalogVehicles.find((vehicle) => vehicle.id === selectedVehicleId)
     : undefined;
+
+  useEffect(() => {
+    const loadPreferences = async () => {
+      try {
+        const [favorites, history] = await Promise.all([
+          authStorage.getItem("vehicle-favorites"),
+          authStorage.getItem("vehicle-search-history"),
+        ]);
+        setFavoriteIds(favorites ? JSON.parse(favorites) : []);
+        setSearchHistory(history ? JSON.parse(history) : []);
+      } catch {
+        setFavoriteIds([]);
+        setSearchHistory([]);
+      } finally {
+        preferencesLoadedRef.current = true;
+      }
+    };
+    void loadPreferences();
+  }, []);
+
+  useEffect(() => {
+    if (!preferencesLoadedRef.current) return;
+    void authStorage.setItem("vehicle-favorites", JSON.stringify(favoriteIds));
+  }, [favoriteIds]);
+
+  useEffect(() => {
+    if (!preferencesLoadedRef.current) return;
+    void authStorage.setItem("vehicle-search-history", JSON.stringify(searchHistory));
+  }, [searchHistory]);
+
+  const toggleFavorite = (id: string) => {
+    setFavoriteIds((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+  };
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((current) => {
+      if (current.includes(id)) return current.filter((item) => item !== id);
+      if (current.length >= 2) return [current[1], id];
+      return [...current, id];
+    });
+  };
+
+  const rememberSearch = () => {
+    const term = search.trim();
+    if (!term) return;
+    setSearchHistory((current) => [
+      term,
+      ...current.filter((item) => item.toLowerCase() !== term.toLowerCase()),
+    ].slice(0, 5));
+  };
+
+  const displayedVehicles = useMemo(() => {
+    const source = showFavoritesOnly
+      ? catalogVehicles.filter((item) => favoriteIds.includes(item.id))
+      : catalogVehicles;
+    return [...source].sort((a, b) => {
+      if (sortBy === "priceAsc") return a.price - b.price;
+      if (sortBy === "priceDesc") return b.price - a.price;
+      if (sortBy === "name") return a.name.localeCompare(b.name);
+      return 0;
+    });
+  }, [catalogVehicles, favoriteIds, showFavoritesOnly, sortBy]);
+
+  const comparedVehicles = compareIds
+    .map((id) => catalogVehicles.find((item) => item.id === id))
+    .filter((item): item is Vehicle => Boolean(item));
 
   const loadVehicles = useCallback(
     async ({ reset, offset, selectedType, search }: VehiclePageRequest) => {
@@ -322,7 +398,17 @@ export default function DealerKatalog() {
 
   const renderVehicle = ({ item }: { item: Vehicle }) => (
     <View style={styles.card}>
-      <Image source={{ uri: item.imageUrl }} style={styles.cardImage} />
+      <View>
+        <Image source={{ uri: item.imageUrl }} style={styles.cardImage} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={favoriteIds.includes(item.id) ? "Hapus dari favorit" : "Tambah ke favorit"}
+          onPress={() => toggleFavorite(item.id)}
+          style={[styles.favoriteButton, favoriteIds.includes(item.id) && styles.favoriteButtonActive]}
+        >
+          <Text style={styles.favoriteButtonText}>{favoriteIds.includes(item.id) ? "♥" : "♡"}</Text>
+        </Pressable>
+      </View>
       <View style={styles.cardContent}>
         <View style={styles.titleRow}>
           <View style={styles.titleContainer}>
@@ -333,15 +419,25 @@ export default function DealerKatalog() {
         </View>
         <Text style={styles.description}>{item.description}</Text>
         <Text style={styles.price}>{formatRupiah(item.price)}</Text>
-        <Pressable
-          style={styles.detailButton}
-          onPress={() => {
-            void playSelectionFeedback();
-            router.push({ pathname: "/", params: { vehicleId: item.id } });
-          }}
-        >
-          <Text style={styles.detailButtonText}>Lihat detail</Text>
-        </Pressable>
+        <View style={styles.cardActions}>
+          <Pressable
+            style={[styles.compareButton, compareIds.includes(item.id) && styles.compareButtonActive]}
+            onPress={() => toggleCompare(item.id)}
+          >
+            <Text style={[styles.compareButtonText, compareIds.includes(item.id) && styles.compareButtonTextActive]}>
+              {compareIds.includes(item.id) ? "Dipilih" : "Bandingkan"}
+            </Text>
+          </Pressable>
+          <Pressable
+            style={styles.detailButton}
+            onPress={() => {
+              void playSelectionFeedback();
+              router.push({ pathname: "/", params: { vehicleId: item.id } });
+            }}
+          >
+            <Text style={styles.detailButtonText}>Lihat detail</Text>
+          </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -349,13 +445,24 @@ export default function DealerKatalog() {
   return (
     <View style={styles.container}>
       <View style={styles.accountRow}>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push("/dashboard")}
-          style={styles.dashboardButton}
-        >
-          <Text style={styles.dashboardButtonText}>Dashboard</Text>
-        </Pressable>
+        <View style={styles.accountActions}>
+          {role === "admin" ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push("/admin")}
+              style={styles.dashboardButton}
+            >
+              <Text style={styles.dashboardButtonText}>Admin</Text>
+            </Pressable>
+          ) : null}
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push("/dashboard")}
+            style={styles.dashboardButton}
+          >
+            <Text style={styles.dashboardButtonText}>Dashboard</Text>
+          </Pressable>
+        </View>
         <Pressable
           accessibilityRole="button"
           disabled={isSigningOut}
@@ -372,21 +479,34 @@ export default function DealerKatalog() {
       {user?.email ? (
         <Text style={styles.accountEmail}>Masuk sebagai {user.email}</Text>
       ) : null}
-      <Text style={styles.eyebrow}>DEALER KENDARAAN</Text>
-      <Text style={styles.title}>Hantu Car</Text>
-      <Text style={styles.subtitle}>Katalog motor, mobil dan demo pilihan</Text>
+      <View style={styles.hero}>
+        <Text style={styles.eyebrow}>DEALER KENDARAAN</Text>
+        <Text style={styles.title}>Temukan kendaraan{`\n`}yang tepat untukmu.</Text>
+        <Text style={styles.subtitle}>Pilihan motor dan mobil dalam satu katalog.</Text>
+      </View>
       <TextInput
         value={search}
         onChangeText={setSearch}
+        onSubmitEditing={rememberSearch}
         placeholder="Cari nama atau merek kendaraan"
         placeholderTextColor="#94a3b8"
         style={styles.searchInput}
+        returnKeyType="search"
       />
+      {searchHistory.length ? (
+        <View style={styles.historyRow}>
+          {searchHistory.map((term) => (
+            <Pressable key={term} onPress={() => setSearch(term)} style={styles.historyChip}>
+              <Text style={styles.historyText}>{term}</Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
 
       {apiError ? <Text style={styles.errorText}>{apiError}</Text> : null}
 
       <View style={styles.filterRow}>
-        {(["Semua", "Motor", "Mobil", "Demo"] as const).map((type) => (
+        {(["Semua", "Motor", "Mobil"] as const).map((type) => (
           <Pressable
             key={type}
             onPress={() => {
@@ -410,6 +530,31 @@ export default function DealerKatalog() {
         ))}
       </View>
 
+      <View style={styles.utilityRow}>
+        <Pressable
+          onPress={() => setShowFavoritesOnly((current) => !current)}
+          style={[styles.utilityButton, showFavoritesOnly && styles.utilityButtonActive]}
+        >
+          <Text style={[styles.utilityText, showFavoritesOnly && styles.utilityTextActive]}>
+            {showFavoritesOnly ? "Favorit aktif" : "Lihat favorit"}
+          </Text>
+        </Pressable>
+        {([
+          ["recommended", "Unggulan"],
+          ["priceAsc", "Harga naik"],
+          ["priceDesc", "Harga turun"],
+          ["name", "Nama"],
+        ] as const).map(([value, label]) => (
+          <Pressable
+            key={value}
+            onPress={() => setSortBy(value)}
+            style={[styles.sortButton, sortBy === value && styles.sortButtonActive]}
+          >
+            <Text style={[styles.sortText, sortBy === value && styles.sortTextActive]}>{label}</Text>
+          </Pressable>
+        ))}
+      </View>
+
       <Text style={styles.resultCount}>
         {isLoadingVehicles
           ? "Memuat kendaraan..."
@@ -417,7 +562,7 @@ export default function DealerKatalog() {
       </Text>
 
       <FlatList
-        data={catalogVehicles}
+        data={displayedVehicles}
         keyExtractor={(item) => item.id}
         renderItem={renderVehicle}
         contentContainerStyle={styles.list}
@@ -439,7 +584,22 @@ export default function DealerKatalog() {
           isLoadingVehicles ? (
             <ActivityIndicator color="#2563eb" size="large" style={styles.loading} />
           ) : (
-            <Text style={styles.emptyText}>Kendaraan tidak ditemukan.</Text>
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyTitle}>Belum ada hasil</Text>
+              <Text style={styles.emptyText}>
+                Coba ubah kata pencarian atau pilih kategori lain.
+              </Text>
+              <Pressable
+                onPress={() => {
+                  setSearch("");
+                  setSelectedType("Semua");
+                  setShowFavoritesOnly(false);
+                }}
+                style={styles.emptyAction}
+              >
+                <Text style={styles.emptyActionText}>Reset pencarian</Text>
+              </Pressable>
+            </View>
           )
         }
         ListFooterComponent={
@@ -452,6 +612,46 @@ export default function DealerKatalog() {
           ) : undefined
         }
       />
+      {compareIds.length > 0 ? (
+        <View style={styles.compareBar}>
+          <Text style={styles.compareBarText}>
+            {compareIds.length}/2 kendaraan dipilih
+          </Text>
+          <Pressable onPress={() => setCompareIds([])} style={styles.clearCompareButton}>
+            <Text style={styles.clearCompareText}>Hapus</Text>
+          </Pressable>
+          {compareIds.length === 2 ? (
+            <Pressable onPress={() => setShowCompare(true)}>
+              <Text style={styles.compareReadyText}>Bandingkan sekarang</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
+      {showCompare && comparedVehicles.length === 2 ? (
+        <View style={styles.compareOverlay}>
+          <View style={styles.compareModal}>
+            <View style={styles.compareModalHeader}>
+              <Text style={styles.compareModalTitle}>Perbandingan kendaraan</Text>
+              <Pressable onPress={() => setShowCompare(false)}>
+                <Text style={styles.compareCloseText}>Tutup</Text>
+              </Pressable>
+            </View>
+            <View style={styles.compareColumns}>
+              {comparedVehicles.map((item) => (
+                <View key={item.id} style={styles.compareColumn}>
+                  <Text style={styles.compareVehicleName}>{item.name}</Text>
+                  <Text style={styles.compareVehicleBrand}>{item.brand}</Text>
+                  <Text style={styles.compareValue}>{formatRupiah(item.price)}</Text>
+                  <Text style={styles.compareLabel}>Jenis</Text>
+                  <Text style={styles.compareValue}>{item.type}</Text>
+                  <Text style={styles.compareLabel}>Deskripsi</Text>
+                  <Text style={styles.compareDescription}>{item.description}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -460,17 +660,28 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignSelf: "center",
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f6f4ef",
     paddingTop: 56,
     paddingHorizontal: 16,
     width: "100%",
     maxWidth: 760,
   },
+  hero: {
+    backgroundColor: "#111827",
+    borderRadius: 20,
+    marginBottom: 14,
+    paddingHorizontal: 20,
+    paddingVertical: 22,
+  },
   accountRow: {
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 8,
+    marginBottom: 12,
+  },
+  accountActions: {
+    flexDirection: "row",
+    gap: 8,
   },
   accountEmail: {
     color: "#64748b",
@@ -503,22 +714,23 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
   eyebrow: {
-    color: "#2563eb",
+    color: "#93c5fd",
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.4,
     marginBottom: 6,
   },
   title: {
-    color: "#0f172a",
-    fontSize: 30,
+    color: "#ffffff",
+    fontSize: 28,
     fontWeight: "800",
+    lineHeight: 34,
   },
   subtitle: {
-    color: "#64748b",
+    color: "#cbd5e1",
     fontSize: 15,
     marginTop: 4,
-    marginBottom: 18,
+    marginBottom: 0,
   },
   searchInput: {
     backgroundColor: "#ffffff",
@@ -557,6 +769,68 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 8,
     marginVertical: 16,
+  },
+  historyRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 6,
+    marginTop: 8,
+  },
+  historyChip: {
+    backgroundColor: "#e2e8f0",
+    borderRadius: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  historyText: {
+    color: "#475569",
+    fontSize: 12,
+  },
+  utilityRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 7,
+    marginBottom: 12,
+  },
+  utilityButton: {
+    backgroundColor: "#ffffff",
+    borderColor: "#cbd5e1",
+    borderRadius: 8,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
+  utilityButtonActive: {
+    backgroundColor: "#fff1f2",
+    borderColor: "#fb7185",
+  },
+  utilityText: {
+    color: "#475569",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  utilityTextActive: {
+    color: "#e11d48",
+  },
+  sortButton: {
+    backgroundColor: "#ffffff",
+    borderColor: "#e2e8f0",
+    borderRadius: 8,
+    borderWidth: 1,
+    paddingHorizontal: 9,
+    paddingVertical: 7,
+  },
+  sortButtonActive: {
+    backgroundColor: "#dbeafe",
+    borderColor: "#93c5fd",
+  },
+  sortText: {
+    color: "#64748b",
+    fontSize: 12,
+  },
+  sortTextActive: {
+    color: "#1d4ed8",
+    fontWeight: "800",
   },
   filterButton: {
     borderColor: "#cbd5e1",
@@ -607,6 +881,25 @@ const styles = StyleSheet.create({
     height: 190,
     width: "100%",
   },
+  favoriteButton: {
+    alignItems: "center",
+    backgroundColor: "rgba(255,255,255,0.92)",
+    borderRadius: 18,
+    height: 36,
+    justifyContent: "center",
+    position: "absolute",
+    right: 12,
+    top: 12,
+    width: 36,
+  },
+  favoriteButtonActive: {
+    backgroundColor: "#fff1f2",
+  },
+  favoriteButtonText: {
+    color: "#e11d48",
+    fontSize: 22,
+    lineHeight: 26,
+  },
   cardContent: {
     padding: 16,
   },
@@ -655,7 +948,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#090909",
     borderRadius: 10,
-    marginTop: 14,
+    flex: 1,
     paddingVertical: 12,
   },
   detailButtonText: {
@@ -663,11 +956,148 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "700",
   },
-  emptyText: {
-    color: "#64748b",
-    paddingTop: 24,
-    textAlign: "center",
+  cardActions: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 14,
   },
+  compareButton: {
+    alignItems: "center",
+    borderColor: "#cbd5e1",
+    borderRadius: 10,
+    borderWidth: 1,
+    justifyContent: "center",
+    paddingHorizontal: 12,
+  },
+  compareButtonActive: {
+    backgroundColor: "#dbeafe",
+    borderColor: "#93c5fd",
+  },
+  compareButtonText: {
+    color: "#475569",
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  compareButtonTextActive: {
+    color: "#1d4ed8",
+  },
+  compareBar: {
+    alignItems: "center",
+    backgroundColor: "#111827",
+    borderRadius: 14,
+    bottom: 18,
+    flexDirection: "row",
+    left: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    position: "absolute",
+    right: 16,
+  },
+  compareBarText: {
+    color: "#ffffff",
+    flex: 1,
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  clearCompareButton: {
+    marginRight: 8,
+  },
+  clearCompareText: {
+    color: "#fca5a5",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  compareReadyText: {
+    color: "#86efac",
+    fontSize: 12,
+    fontWeight: "800",
+  },
+  compareOverlay: {
+    backgroundColor: "rgba(15,23,42,0.72)",
+    bottom: 0,
+    justifyContent: "center",
+    left: 0,
+    padding: 16,
+    position: "absolute",
+    right: 0,
+    top: 0,
+  },
+  compareModal: {
+    backgroundColor: "#ffffff",
+    borderRadius: 18,
+    maxHeight: "80%",
+    padding: 16,
+  },
+  compareModalHeader: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 14,
+  },
+  compareModalTitle: {
+    color: "#0f172a",
+    fontSize: 18,
+    fontWeight: "800",
+  },
+  compareCloseText: {
+    color: "#2563eb",
+    fontSize: 13,
+    fontWeight: "800",
+  },
+  compareColumns: {
+    flexDirection: "row",
+    gap: 10,
+  },
+  compareColumn: {
+    backgroundColor: "#f8fafc",
+    borderColor: "#e2e8f0",
+    borderRadius: 12,
+    borderWidth: 1,
+    flex: 1,
+    padding: 12,
+  },
+  compareVehicleName: {
+    color: "#0f172a",
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  compareVehicleBrand: {
+    color: "#64748b",
+    fontSize: 12,
+    marginTop: 2,
+  },
+  compareLabel: {
+    color: "#64748b",
+    fontSize: 11,
+    fontWeight: "700",
+    marginTop: 12,
+  },
+  compareValue: {
+    color: "#0f172a",
+    fontSize: 13,
+    fontWeight: "800",
+    marginTop: 3,
+  },
+  compareDescription: {
+    color: "#475569",
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 3,
+  },
+  emptyContainer: {
+    alignItems: "center",
+    backgroundColor: "#ffffff",
+    borderColor: "#e2e8f0",
+    borderRadius: 16,
+    borderWidth: 1,
+    marginTop: 16,
+    paddingHorizontal: 20,
+    paddingVertical: 28,
+  },
+  emptyTitle: { color: "#0f172a", fontSize: 18, fontWeight: "800" },
+  emptyText: { color: "#64748b", lineHeight: 20, marginTop: 6, textAlign: "center" },
+  emptyAction: { backgroundColor: "#111827", borderRadius: 9, marginTop: 16, paddingHorizontal: 16, paddingVertical: 10 },
+  emptyActionText: { color: "#ffffff", fontSize: 13, fontWeight: "800" },
   backButton: {
     alignSelf: "center",
     marginBottom: 16,

@@ -87,7 +87,7 @@ export default function RegisterScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#f8fafc", padding: 16 },
+  container: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#f6f4ef", padding: 16 },
   card: { width: "100%", maxWidth: 420, backgroundColor: "#ffffff", borderRadius: 18, borderColor: "#e2e8f0", borderWidth: 1, padding: 20 },
   eyebrow: { color: "#2563eb", fontSize: 12, fontWeight: "800", letterSpacing: 1.4 },
   title: { color: "#0f172a", fontSize: 30, fontWeight: "800", marginTop: 6 },

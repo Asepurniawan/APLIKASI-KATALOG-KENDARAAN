@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   FlatList,
   Pressable,
   StyleSheet,
@@ -9,22 +10,23 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 
+import { supabase } from "@/lib/supabase";
+
 interface User {
-  readonly id: number;
+  readonly id: string;
   readonly name: string;
   readonly email: string;
+  readonly role: "admin" | "user";
 }
 
-const USERS_API_URL = "https://jsonplaceholder.typicode.com/users";
-
 const fetchUsers = async (): Promise<User[]> => {
-  const response = await fetch(USERS_API_URL);
-
-  if (!response.ok) {
-    throw new Error(`Gagal mengambil data pengguna (${response.status}).`);
-  }
-
-  return response.json() as Promise<User[]>;
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id,name,email,role")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  if (error) throw error;
+  return (data || []) as User[];
 };
 
 export default function UsersScreen() {
@@ -62,6 +64,20 @@ export default function UsersScreen() {
     };
   }, []);
 
+  const setRole = async (user: User, role: "admin" | "user") => {
+    const { error } = await supabase
+      .from("profiles")
+      .update({ role })
+      .eq("id", user.id);
+    if (error) {
+      Alert.alert("Gagal mengubah role", error.message);
+      return;
+    }
+    setUsers((current) =>
+      current.map((item) => (item.id === user.id ? { ...item, role } : item)),
+    );
+  };
+
   return (
     <View style={styles.container}>
       <Pressable
@@ -73,7 +89,7 @@ export default function UsersScreen() {
       </Pressable>
       <Text style={styles.eyebrow}>DATA PENGGUNA</Text>
       <Text style={styles.title}>Daftar Pengguna</Text>
-      <Text style={styles.subtitle}>Data dari JSONPlaceholder API</Text>
+      <Text style={styles.subtitle}>Pengguna dan role dari Supabase</Text>
 
       {isLoading ? (
         <ActivityIndicator color="#0f766e" size="large" style={styles.loading} />
@@ -82,12 +98,21 @@ export default function UsersScreen() {
       ) : (
         <FlatList
           data={users}
-          keyExtractor={(user) => String(user.id)}
+          keyExtractor={(user) => user.id}
           contentContainerStyle={styles.list}
           renderItem={({ item }) => (
             <View style={styles.card}>
               <Text style={styles.name}>{item.name}</Text>
               <Text style={styles.email}>{item.email}</Text>
+              <Text style={styles.email}>Role: {item.role}</Text>
+              <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
+                <Pressable onPress={() => setRole(item, "user")} style={styles.backButton}>
+                  <Text style={styles.backButtonText}>User</Text>
+                </Pressable>
+                <Pressable onPress={() => setRole(item, "admin")} style={styles.backButton}>
+                  <Text style={styles.backButtonText}>Admin</Text>
+                </Pressable>
+              </View>
             </View>
           )}
         />

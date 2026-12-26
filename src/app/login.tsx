@@ -4,6 +4,7 @@ import {
   ActivityIndicator,
   Alert,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -64,7 +65,12 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.scroll}
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+    >
       <View style={styles.card}>
         <Text style={styles.eyebrow}>HANTU CAR</Text>
         <Text style={styles.title}>Masuk</Text>
@@ -163,13 +169,14 @@ export default function LoginScreen() {
           <Text style={styles.linkText}>Belum punya akun? Daftar</Text>
         </Pressable>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#f8fafc", padding: 16 },
-  card: { width: "100%", maxWidth: 420, backgroundColor: "#ffffff", borderRadius: 18, borderColor: "#e2e8f0", borderWidth: 1, padding: 20 },
+  scroll: { flex: 1, backgroundColor: "#f6f4ef" },
+  container: { alignItems: "center", flexGrow: 1, justifyContent: "center", padding: 16, paddingVertical: 48 },
+  card: { width: "100%", maxWidth: 420, backgroundColor: "#ffffff", borderRadius: 18, borderColor: "#e2e8f0", borderWidth: 1, padding: 24, shadowColor: "#0f172a", shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.08, shadowRadius: 20, elevation: 3 },
   eyebrow: { color: "#2563eb", fontSize: 12, fontWeight: "800", letterSpacing: 1.4 },
   title: { color: "#0f172a", fontSize: 30, fontWeight: "800", marginTop: 6 },
   subtitle: { color: "#64748b", fontSize: 14, marginBottom: 20, marginTop: 4 },
