@@ -10,6 +10,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   View,
 } from "react-native";
@@ -21,6 +22,29 @@ import {
 } from "@/lib/vehicleCatalogNotifications";
 
 const PUSH_TOKEN_STORAGE_KEY = "expo_push_token";
+const NOTIFICATION_PREFERENCES_KEY = "notification_preferences";
+
+type NotificationPreferences = Record<string, boolean>;
+
+const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
+  vehicle_new: true,
+  price_drop: true,
+  available_again: true,
+  listing_expiry: true,
+  listing_status: true,
+  saved_search: true,
+  nearby_vehicle: true,
+};
+
+const PREFERENCE_ITEMS = [
+  ["vehicle_new", "Kendaraan baru"],
+  ["price_drop", "Penurunan harga"],
+  ["available_again", "Kembali tersedia"],
+  ["listing_expiry", "Hampir kedaluwarsa"],
+  ["listing_status", "Status listing"],
+  ["saved_search", "Hasil pencarian"],
+  ["nearby_vehicle", "Di sekitar lokasi"],
+] as const;
 
 const MENU_ITEMS = [
   {
@@ -70,6 +94,8 @@ export default function NotificationsScreen() {
   const [lastNotification, setLastNotification] = useState("");
   const [pushToken, setPushToken] = useState("");
   const [isTestingPush, setIsTestingPush] = useState(false);
+  const [preferences, setPreferences] =
+    useState<NotificationPreferences>(DEFAULT_NOTIFICATION_PREFERENCES);
 
   const projectId = useMemo(
     () =>
@@ -80,6 +106,15 @@ export default function NotificationsScreen() {
   );
 
   useEffect(() => {
+    void authStorage
+      .getItem(NOTIFICATION_PREFERENCES_KEY)
+      .then((savedPreferences) => {
+        if (!savedPreferences) return;
+        const parsed = JSON.parse(savedPreferences) as NotificationPreferences;
+        setPreferences({ ...DEFAULT_NOTIFICATION_PREFERENCES, ...parsed });
+      })
+      .catch(() => undefined);
+
     void authStorage
       .getItem(PUSH_TOKEN_STORAGE_KEY)
       .then((savedToken) => {
@@ -144,6 +179,15 @@ export default function NotificationsScreen() {
     return true;
   };
 
+  const setPreference = async (key: string, enabled: boolean) => {
+    const nextPreferences = { ...preferences, [key]: enabled };
+    setPreferences(nextPreferences);
+    await authStorage.setItem(
+      NOTIFICATION_PREFERENCES_KEY,
+      JSON.stringify(nextPreferences),
+    );
+  };
+
   const handleMenuPress = async (index: number) => {
     const isExpoGo =
       Constants.appOwnership === "expo" ||
@@ -159,6 +203,14 @@ export default function NotificationsScreen() {
 
     if (index < VEHICLE_CATALOG_NOTIFICATION_TYPES.length) {
       if (!ensureNative()) return;
+      const preferenceKey = PREFERENCE_ITEMS[index]?.[0];
+      if (preferenceKey && !preferences[preferenceKey]) {
+        Alert.alert(
+          "Notifikasi dinonaktifkan",
+          "Aktifkan preferensi terkait pada bagian Pengaturan sebelum mengujinya.",
+        );
+        return;
+      }
       const notificationType =
         VEHICLE_CATALOG_NOTIFICATION_TYPES[index]?.type;
       if (!notificationType) return;
@@ -395,6 +447,25 @@ export default function NotificationsScreen() {
           </View>
         </View>
 
+        <View style={styles.preferencesCard}>
+          <Text style={styles.sectionTitle}>Pengaturan</Text>
+          <Text style={styles.sectionDescription}>
+            Pilih jenis pemberitahuan yang ingin diterima.
+          </Text>
+          {PREFERENCE_ITEMS.map(([key, label]) => (
+            <View key={key} style={styles.preferenceRow}>
+              <Text style={styles.preferenceLabel}>{label}</Text>
+              <Switch
+                accessibilityLabel={label}
+                onValueChange={(enabled) => void setPreference(key, enabled)}
+                trackColor={{ false: "#cbd5e1", true: "#93c5fd" }}
+                thumbColor={preferences[key] ? "#2563eb" : "#f8fafc"}
+                value={preferences[key]}
+              />
+            </View>
+          ))}
+        </View>
+
         <View style={styles.menu}>
           {MENU_ITEMS.map((item, index) => (
             <Pressable
@@ -491,6 +562,26 @@ const styles = StyleSheet.create({
   pendingText: {
     color: "#b45309",
   },
+  preferencesCard: {
+    backgroundColor: "#ffffff",
+    borderColor: "#e5e7eb",
+    borderRadius: 12,
+    borderWidth: 1,
+    marginBottom: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  sectionTitle: { color: "#111827", fontSize: 16, fontWeight: "800" },
+  sectionDescription: { color: "#6b7280", fontSize: 12, marginBottom: 4, marginTop: 3 },
+  preferenceRow: {
+    alignItems: "center",
+    borderTopColor: "#e5e7eb",
+    borderTopWidth: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    minHeight: 48,
+  },
+  preferenceLabel: { color: "#374151", flex: 1, fontSize: 14, paddingRight: 8 },
   menu: {
     overflow: "hidden",
     backgroundColor: "#ffffff",

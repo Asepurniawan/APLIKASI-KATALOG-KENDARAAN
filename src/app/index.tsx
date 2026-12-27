@@ -480,9 +480,10 @@ export default function DealerKatalog() {
         <Text style={styles.accountEmail}>Masuk sebagai {user.email}</Text>
       ) : null}
       <View style={styles.hero}>
-        <Text style={styles.eyebrow}>DEALER KENDARAAN</Text>
-        <Text style={styles.title}>Temukan kendaraan{`\n`}yang tepat untukmu.</Text>
-        <Text style={styles.subtitle}>Pilihan motor dan mobil dalam satu katalog.</Text>
+        <View style={styles.heroAccent} />
+        <Text style={styles.eyebrow}>GARASI PRIME · DEALER KENDARAAN</Text>
+        <Text style={styles.title}>Temukan kendaraan{"\n"}yang tepat untukmu.</Text>
+        <Text style={styles.subtitle}>Pilihan motor dan mobil terpercaya dalam satu katalog.</Text>
       </View>
       <TextInput
         value={search}
@@ -660,24 +661,26 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignSelf: "center",
-    backgroundColor: "#f6f4ef",
-    paddingTop: 56,
+    backgroundColor: "#f3f6fb",
+    paddingTop: 32,
     paddingHorizontal: 16,
     width: "100%",
     maxWidth: 760,
   },
   hero: {
-    backgroundColor: "#111827",
-    borderRadius: 20,
+    backgroundColor: "#0b1220",
+    borderRadius: 24,
     marginBottom: 14,
-    paddingHorizontal: 20,
-    paddingVertical: 22,
+    overflow: "hidden",
+    paddingHorizontal: 22,
+    paddingVertical: 26,
   },
+  heroAccent: { backgroundColor: "#38bdf8", borderRadius: 999, height: 88, opacity: 0.16, position: "absolute", right: -20, top: -28, width: 88 },
   accountRow: {
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 12,
+    marginBottom: 14,
   },
   accountActions: {
     flexDirection: "row",
@@ -689,8 +692,10 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   dashboardButton: {
-    backgroundColor: "#dbeafe",
-    borderRadius: 8,
+    backgroundColor: "#ffffff",
+    borderColor: "#dbe3ef",
+    borderRadius: 999,
+    borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
@@ -702,7 +707,7 @@ const styles = StyleSheet.create({
   signOutButton: {
     alignItems: "center",
     borderColor: "#fecaca",
-    borderRadius: 8,
+    borderRadius: 999,
     borderWidth: 1,
     minWidth: 72,
     paddingHorizontal: 12,
@@ -714,7 +719,7 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
   eyebrow: {
-    color: "#93c5fd",
+    color: "#67e8f9",
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.4,
@@ -722,25 +727,30 @@ const styles = StyleSheet.create({
   },
   title: {
     color: "#ffffff",
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: "800",
     lineHeight: 34,
   },
   subtitle: {
     color: "#cbd5e1",
     fontSize: 15,
-    marginTop: 4,
+    marginTop: 8,
     marginBottom: 0,
   },
   searchInput: {
     backgroundColor: "#ffffff",
     borderColor: "#e2e8f0",
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
     color: "#0f172a",
     fontSize: 15,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    shadowColor: "#0f172a",
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    elevation: 2,
   },
   apiButton: {
     alignItems: "center",
@@ -833,15 +843,16 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
   filterButton: {
-    borderColor: "#cbd5e1",
-    borderRadius: 20,
+    backgroundColor: "#ffffff",
+    borderColor: "#dbe3ef",
+    borderRadius: 999,
     borderWidth: 1,
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
   activeFilterButton: {
-    backgroundColor: "#2563eb",
-    borderColor: "#2563eb",
+    backgroundColor: "#0f172a",
+    borderColor: "#0f172a",
   },
   filterText: {
     color: "#475569",
@@ -867,14 +878,14 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: "#ffffff",
-    borderRadius: 16,
+    borderRadius: 20,
     marginBottom: 16,
     overflow: "hidden",
     shadowColor: "#0f172a",
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.09,
+    shadowRadius: 16,
+    elevation: 4,
   },
   cardImage: {
     backgroundColor: "#e2e8f0",
@@ -946,7 +957,7 @@ const styles = StyleSheet.create({
   },
   detailButton: {
     alignItems: "center",
-    backgroundColor: "#090909",
+    backgroundColor: "#0f172a",
     borderRadius: 10,
     flex: 1,
     paddingVertical: 12,

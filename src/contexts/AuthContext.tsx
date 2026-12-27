@@ -160,7 +160,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     if (Platform.OS === "web") return false;
 
     const result = await LocalAuthentication.authenticateAsync({
-      promptMessage: "Buka Hantu Car",
+      promptMessage: "Buka Garasi Prime",
       cancelLabel: "Gunakan password",
       disableDeviceFallback: false,
     });

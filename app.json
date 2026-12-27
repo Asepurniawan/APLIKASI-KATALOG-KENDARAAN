@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "my-app",
-    "slug": "my-app",
+    "name": "Garasi Prime",
+    "slug": "garasi-prime",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -39,7 +39,7 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Izinkan Hantu Car menggunakan Face ID untuk membuka aplikasi."
+          "faceIDPermission": "Izinkan Garasi Prime menggunakan Face ID untuk membuka aplikasi."
         }
       ],
       [
@@ -60,7 +60,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Izinkan Hantu Car menggunakan lokasi saat ini untuk menentukan alamat pengantaran kendaraan."
+          "locationWhenInUsePermission": "Izinkan Garasi Prime menggunakan lokasi saat ini untuk menentukan alamat pengantaran kendaraan."
         }
       ],
       "expo-font",

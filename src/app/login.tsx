@@ -71,10 +71,14 @@ export default function LoginScreen() {
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
+      <View style={styles.brand}>
+        <View style={styles.brandMark}><Text style={styles.brandMarkText}>GP</Text></View>
+        <Text style={styles.brandName}>Garasi Prime</Text>
+      </View>
       <View style={styles.card}>
-        <Text style={styles.eyebrow}>HANTU CAR</Text>
+        <Text style={styles.eyebrow}>SELAMAT DATANG KEMBALI</Text>
         <Text style={styles.title}>Masuk</Text>
-        <Text style={styles.subtitle}>Masuk untuk mengakses katalog kendaraan.</Text>
+        <Text style={styles.subtitle}>Akses katalog, favorit, dan layanan dealer dalam satu akun.</Text>
 
         {isBiometricLocked && biometricEnabled ? (
           <Pressable
@@ -174,16 +178,20 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  scroll: { flex: 1, backgroundColor: "#f6f4ef" },
+  scroll: { flex: 1, backgroundColor: "#eef3f9" },
   container: { alignItems: "center", flexGrow: 1, justifyContent: "center", padding: 16, paddingVertical: 48 },
-  card: { width: "100%", maxWidth: 420, backgroundColor: "#ffffff", borderRadius: 18, borderColor: "#e2e8f0", borderWidth: 1, padding: 24, shadowColor: "#0f172a", shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.08, shadowRadius: 20, elevation: 3 },
-  eyebrow: { color: "#2563eb", fontSize: 12, fontWeight: "800", letterSpacing: 1.4 },
+  brand: { alignItems: "center", flexDirection: "row", gap: 10, marginBottom: 18 },
+  brandMark: { alignItems: "center", backgroundColor: "#0f172a", borderRadius: 12, height: 42, justifyContent: "center", width: 42 },
+  brandMarkText: { color: "#67e8f9", fontSize: 14, fontWeight: "900" },
+  brandName: { color: "#0f172a", fontSize: 20, fontWeight: "900" },
+  card: { width: "100%", maxWidth: 420, backgroundColor: "#ffffff", borderRadius: 24, borderColor: "#dbe3ef", borderWidth: 1, padding: 24, shadowColor: "#0f172a", shadowOffset: { width: 0, height: 12 }, shadowOpacity: 0.1, shadowRadius: 24, elevation: 5 },
+  eyebrow: { color: "#0284c7", fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
   title: { color: "#0f172a", fontSize: 30, fontWeight: "800", marginTop: 6 },
   subtitle: { color: "#64748b", fontSize: 14, marginBottom: 20, marginTop: 4 },
   label: { color: "#334155", fontSize: 13, fontWeight: "700", marginBottom: 6, marginTop: 10 },
-  input: { backgroundColor: "#ffffff", borderColor: "#cbd5e1", borderRadius: 10, borderWidth: 1, color: "#0f172a", paddingHorizontal: 12, paddingVertical: 12 },
+  input: { backgroundColor: "#f8fafc", borderColor: "#dbe3ef", borderRadius: 12, borderWidth: 1, color: "#0f172a", paddingHorizontal: 14, paddingVertical: 13 },
   errorText: { color: "#b91c1c", fontSize: 13, marginTop: 12 },
-  primaryButton: { alignItems: "center", backgroundColor: "#2563eb", borderRadius: 10, marginTop: 18, paddingVertical: 13 },
+  primaryButton: { alignItems: "center", backgroundColor: "#0f172a", borderRadius: 12, marginTop: 18, paddingVertical: 14 },
   disabledButton: { opacity: 0.65 },
   primaryButtonText: { color: "#ffffff", fontSize: 15, fontWeight: "800" },
   linkButton: { alignItems: "center", marginTop: 16, paddingVertical: 8 },

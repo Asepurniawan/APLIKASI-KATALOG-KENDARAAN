@@ -59,7 +59,7 @@ export default function RegisterScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.card}>
-        <Text style={styles.eyebrow}>HANTU CAR</Text>
+        <Text style={styles.eyebrow}>GARASI PRIME</Text>
         <Text style={styles.title}>Daftar Akun</Text>
         <Text style={styles.subtitle}>Buat akun untuk menggunakan aplikasi.</Text>
 

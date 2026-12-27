@@ -55,11 +55,11 @@ export function CustomTabList(props: TabListProps) {
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
         <View style={styles.brandMark}>
           <ThemedText type="smallBold" style={styles.brandMarkText}>
-            HC
+            GP
           </ThemedText>
         </View>
         <View style={styles.brandCopy}>
-          <ThemedText type="smallBold">Hantu Car</ThemedText>
+          <ThemedText type="smallBold">Garasi Prime</ThemedText>
           <ThemedText
             type="small"
             themeColor="textSecondary"
