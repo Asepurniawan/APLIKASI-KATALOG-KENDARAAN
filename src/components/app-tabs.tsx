@@ -1,17 +1,15 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
-import { useColorScheme } from 'react-native';
 
-import { Colors } from '@/constants/theme';
+import { useAppTheme } from '@/contexts/ThemeContext';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme ?? 'light'];
+  const { palette } = useAppTheme();
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor="#dbeafe"
-      labelStyle={{ selected: { color: '#2563eb' } }}>
+      backgroundColor={palette.surface}
+      indicatorColor={palette.goldSoft}
+      labelStyle={{ selected: { color: palette.goldDeep } }}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Katalog</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

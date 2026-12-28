@@ -8,7 +8,7 @@ import * as Notifications from "expo-notifications";
 import { AndroidImportance } from "expo-notifications";
 import { registerPushToken } from "@/lib/registerPushToken";
 import { useRouter } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Alert,
   Platform,
@@ -19,12 +19,27 @@ import {
   Text,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+
+import type { BrandPaletteValues } from "@/constants/theme";
+import { useAuth } from "@/contexts/AuthContext";
+import { useAppTheme } from "@/contexts/ThemeContext";
+import { supabase } from "@/lib/supabase";
 
 const PUSH_TOKEN_STORAGE_KEY = "expo_push_token";
 const NOTIFICATION_PREFERENCES_KEY = "notification_preferences";
 
 type NotificationPreferences = Record<string, boolean>;
+
+interface MarketplaceNotification {
+  id: string;
+  kind: "showroom_application" | "showroom_status" | "vehicle_new" | "announcement";
+  title: string;
+  body: string;
+  route: string;
+  entity_id: string | null;
+  created_at: string;
+  read_at: string | null;
+}
 
 const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
   vehicle_new: true,
@@ -34,6 +49,7 @@ const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
   listing_status: true,
   saved_search: true,
   nearby_vehicle: true,
+  announcements: true,
 };
 
 const PREFERENCE_ITEMS = [
@@ -44,6 +60,7 @@ const PREFERENCE_ITEMS = [
   ["listing_status", "Status listing"],
   ["saved_search", "Hasil pencarian"],
   ["nearby_vehicle", "Di sekitar lokasi"],
+  ["announcements", "Informasi terbaru"],
 ] as const;
 
 const MENU_ITEMS = [
@@ -90,8 +107,15 @@ const MENU_ITEMS = [
 ] as const;
 
 export default function NotificationsScreen() {
+  const { palette } = useAppTheme();
+  const styles = useMemo(() => createStyles(palette), [palette]);
   const router = useRouter();
+  const { role, user } = useAuth();
   const [lastNotification, setLastNotification] = useState("");
+  const [inboxNotifications, setInboxNotifications] = useState<
+    MarketplaceNotification[]
+  >([]);
+  const [inboxError, setInboxError] = useState("");
   const [pushToken, setPushToken] = useState("");
   const [isTestingPush, setIsTestingPush] = useState(false);
   const [preferences, setPreferences] =
@@ -105,15 +129,59 @@ export default function NotificationsScreen() {
     [],
   );
 
+  const loadInbox = useCallback(async () => {
+    if (!user) return;
+    const { data, error } = await supabase
+      .from("app_notifications")
+      .select("id,kind,title,body,route,entity_id,created_at,read_at")
+      .eq("recipient_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error) {
+      setInboxError(`Gagal memuat notifikasi: ${error.message}`);
+      return;
+    }
+    setInboxError("");
+    setInboxNotifications((data ?? []) as MarketplaceNotification[]);
+  }, [user]);
+
   useEffect(() => {
-    void authStorage
-      .getItem(NOTIFICATION_PREFERENCES_KEY)
-      .then((savedPreferences) => {
-        if (!savedPreferences) return;
-        const parsed = JSON.parse(savedPreferences) as NotificationPreferences;
-        setPreferences({ ...DEFAULT_NOTIFICATION_PREFERENCES, ...parsed });
-      })
-      .catch(() => undefined);
+    void (async () => {
+      try {
+        const savedPreferences = await authStorage.getItem(
+          NOTIFICATION_PREFERENCES_KEY,
+        );
+        const nextPreferences = savedPreferences
+          ? {
+              ...DEFAULT_NOTIFICATION_PREFERENCES,
+              ...(JSON.parse(savedPreferences) as NotificationPreferences),
+            }
+          : { ...DEFAULT_NOTIFICATION_PREFERENCES };
+
+        if (user) {
+          const { data, error } = await supabase
+            .from("marketplace_notification_preferences")
+            .select("vehicle_new,announcements")
+            .eq("user_id", user.id)
+            .maybeSingle();
+          if (error) throw error;
+          if (data) {
+            nextPreferences.vehicle_new = data.vehicle_new;
+            nextPreferences.announcements = data.announcements;
+          }
+        }
+
+        setPreferences(nextPreferences);
+        await authStorage.setItem(
+          NOTIFICATION_PREFERENCES_KEY,
+          JSON.stringify(nextPreferences),
+        );
+      } catch (error) {
+        setInboxError(
+          `Gagal memuat pengaturan pemberitahuan: ${error instanceof Error ? error.message : "Silakan coba lagi."}`,
+        );
+      }
+    })();
 
     void authStorage
       .getItem(PUSH_TOKEN_STORAGE_KEY)
@@ -122,11 +190,22 @@ export default function NotificationsScreen() {
       })
       .catch(() => undefined);
 
+    const inboxTimer = user
+      ? setTimeout(() => void loadInbox(), 0)
+      : undefined;
+
     const handleRoute = (route: unknown) => {
       if (route === "/notifications") {
         router.replace("/notifications");
       } else if (route === "/") {
         router.replace("/");
+      } else if (route === "/seller" || route === "/showroom-application") {
+        router.replace(route);
+      } else if (
+        role === "admin" &&
+        (route === "/admin" || route === "/admin-announcements")
+      ) {
+        router.replace(route);
       }
     };
 
@@ -151,6 +230,32 @@ export default function NotificationsScreen() {
         handleRoute(notification.content.data?.route);
       });
 
+    const notificationChannel = user
+      ? supabase
+          .channel(`app-notifications-${user.id}`)
+          .on(
+            "postgres_changes",
+            {
+              event: "INSERT",
+              schema: "public",
+              table: "app_notifications",
+              filter: `recipient_id=eq.${user.id}`,
+            },
+            (payload) => {
+              const notification =
+                payload.new as MarketplaceNotification;
+              setInboxNotifications((current) => [
+                notification,
+                ...current
+                  .filter((item) => item.id !== notification.id)
+                  .slice(0, 99),
+              ]);
+              setLastNotification(notification.title);
+            },
+          )
+          .subscribe()
+      : null;
+
     void Notifications.getLastNotificationResponseAsync().then((response) => {
       if (!response) return;
       const notification = response.notification.request;
@@ -165,8 +270,10 @@ export default function NotificationsScreen() {
     return () => {
       receivedSubscription.remove();
       responseSubscription.remove();
+      if (notificationChannel) void supabase.removeChannel(notificationChannel);
+      if (inboxTimer) clearTimeout(inboxTimer);
     };
-  }, [router]);
+  }, [loadInbox, role, router, user]);
 
   const ensureNative = () => {
     if (Platform.OS === "web") {
@@ -182,10 +289,83 @@ export default function NotificationsScreen() {
   const setPreference = async (key: string, enabled: boolean) => {
     const nextPreferences = { ...preferences, [key]: enabled };
     setPreferences(nextPreferences);
-    await authStorage.setItem(
-      NOTIFICATION_PREFERENCES_KEY,
-      JSON.stringify(nextPreferences),
-    );
+    try {
+      const preferenceColumn =
+        key === "vehicle_new" || key === "announcements" ? key : null;
+      if (user && preferenceColumn) {
+        const { data, error: updateError } = await supabase
+          .from("marketplace_notification_preferences")
+          .update({
+            [preferenceColumn]: enabled,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("user_id", user.id)
+          .select("user_id")
+          .maybeSingle();
+        if (updateError) throw updateError;
+
+        if (!data) {
+          const { error: insertError } = await supabase
+            .from("marketplace_notification_preferences")
+            .insert({ user_id: user.id, [preferenceColumn]: enabled });
+          if (insertError) throw insertError;
+        }
+      }
+
+      await authStorage.setItem(
+        NOTIFICATION_PREFERENCES_KEY,
+        JSON.stringify(nextPreferences),
+      );
+      setInboxError("");
+    } catch (error) {
+      setPreferences(preferences);
+      setInboxError(
+        `Pengaturan gagal disimpan: ${error instanceof Error ? error.message : "Silakan coba lagi."}`,
+      );
+    }
+  };
+
+  const openMarketplaceNotification = async (
+    notification: MarketplaceNotification,
+  ) => {
+    if (!notification.read_at && user) {
+      const readAt = new Date().toISOString();
+      const { error } = await supabase
+        .from("app_notifications")
+        .update({ read_at: readAt })
+        .eq("id", notification.id)
+        .eq("recipient_id", user.id);
+      if (error) {
+        setInboxError(`Notifikasi gagal ditandai dibaca: ${error.message}`);
+        return;
+      }
+      setInboxNotifications((current) =>
+        current.map((item) =>
+          item.id === notification.id ? { ...item, read_at: readAt } : item,
+        ),
+      );
+    }
+
+    if (notification.kind === "showroom_application" && role === "admin") {
+      router.push({ pathname: "/admin", params: { tab: "showrooms" } });
+    } else if (
+      notification.kind === "showroom_status" &&
+      notification.route === "/seller"
+    ) {
+      router.push("/seller");
+    } else if (notification.kind === "showroom_status") {
+      router.push("/showroom-application");
+    } else if (
+      notification.kind === "vehicle_new" &&
+      notification.entity_id
+    ) {
+      router.push({
+        pathname: "/",
+        params: { vehicleId: notification.entity_id },
+      });
+    } else if (notification.kind === "vehicle_new") {
+      router.push("/");
+    }
   };
 
   const handleMenuPress = async (index: number) => {
@@ -412,7 +592,7 @@ export default function NotificationsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
+    <View style={styles.screen}>
       <View style={styles.header}>
         <Pressable
           accessibilityRole="button"
@@ -447,6 +627,53 @@ export default function NotificationsScreen() {
           </View>
         </View>
 
+        <View style={styles.inboxCard}>
+          <View style={styles.inboxHeader}>
+            <Text style={styles.sectionTitle}>Kotak masuk</Text>
+            <Text style={styles.unreadCount}>
+              {inboxNotifications.filter((item) => !item.read_at).length} belum dibaca
+            </Text>
+          </View>
+          {inboxError ? (
+            <Text accessibilityRole="alert" style={styles.errorText}>
+              {inboxError}
+            </Text>
+          ) : null}
+          {inboxNotifications.length ? (
+            inboxNotifications.map((notification) => (
+              <Pressable
+                accessibilityRole="button"
+                key={notification.id}
+                onPress={() => void openMarketplaceNotification(notification)}
+                style={[
+                  styles.notificationRow,
+                  !notification.read_at && styles.notificationUnread,
+                ]}
+              >
+                <View style={styles.notificationCopy}>
+                  <Text style={styles.notificationTitle}>
+                    {notification.title}
+                  </Text>
+                  <Text style={styles.notificationBody}>
+                    {notification.body}
+                  </Text>
+                  <Text style={styles.notificationDate}>
+                    {new Date(notification.created_at).toLocaleString("id-ID")}
+                  </Text>
+                </View>
+                {!notification.read_at ? (
+                  <View style={styles.unreadDot} />
+                ) : null}
+              </Pressable>
+            ))
+          ) : (
+            <Text style={styles.emptyInbox}>
+              Belum ada pemberitahuan. Kabar showroom, kendaraan baru, dan
+              informasi terbaru akan muncul di sini.
+            </Text>
+          )}
+        </View>
+
         <View style={styles.preferencesCard}>
           <Text style={styles.sectionTitle}>Pengaturan</Text>
           <Text style={styles.sectionDescription}>
@@ -458,8 +685,8 @@ export default function NotificationsScreen() {
               <Switch
                 accessibilityLabel={label}
                 onValueChange={(enabled) => void setPreference(key, enabled)}
-                trackColor={{ false: "#cbd5e1", true: "#93c5fd" }}
-                thumbColor={preferences[key] ? "#2563eb" : "#f8fafc"}
+                trackColor={{ false: palette.line, true: palette.goldSoft }}
+                thumbColor={preferences[key] ? palette.gold : palette.surface}
                 value={preferences[key]}
               />
             </View>
@@ -486,20 +713,20 @@ export default function NotificationsScreen() {
           ))}
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (palette: BrandPaletteValues) => StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#f6f4ef",
+    backgroundColor: palette.cream,
   },
   header: {
     minHeight: 56,
     justifyContent: "center",
-    backgroundColor: "#ffffff",
-    borderBottomColor: "#0b51dc",
+    backgroundColor: palette.surface,
+    borderBottomColor: palette.line,
     borderBottomWidth: 1,
   },
   backButton: {
@@ -510,16 +737,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   backText: {
-    color: "#2563eb",
+    color: palette.goldDeep,
     fontSize: 30,
     lineHeight: 32,
   },
   backLabel: {
-    color: "#2563eb",
+    color: palette.goldDeep,
     fontSize: 16,
   },
   headerTitle: {
-    color: "#111827",
+    color: palette.text,
     fontSize: 17,
     fontWeight: "700",
     textAlign: "center",
@@ -530,8 +757,8 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   statusCard: {
-    backgroundColor: "#ffffff",
-    borderColor: "#e5e7eb",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 12,
     borderWidth: 1,
     marginBottom: 16,
@@ -545,47 +772,79 @@ const styles = StyleSheet.create({
   },
   statusDivider: {
     height: 1,
-    backgroundColor: "#e5e7eb",
+    backgroundColor: palette.line,
   },
   statusLabel: {
-    color: "#374151",
+    color: palette.text,
     fontSize: 14,
   },
   statusValue: {
-    color: "#1f2937",
+    color: palette.text,
     fontSize: 13,
     fontWeight: "700",
   },
   readyText: {
-    color: "#15803d",
+    color: palette.success,
   },
   pendingText: {
-    color: "#b45309",
+    color: palette.warning,
   },
   preferencesCard: {
-    backgroundColor: "#ffffff",
-    borderColor: "#e5e7eb",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 12,
     borderWidth: 1,
     marginBottom: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
   },
-  sectionTitle: { color: "#111827", fontSize: 16, fontWeight: "800" },
-  sectionDescription: { color: "#6b7280", fontSize: 12, marginBottom: 4, marginTop: 3 },
+  sectionTitle: { color: palette.text, fontSize: 16, fontWeight: "800" },
+  sectionDescription: { color: palette.muted, fontSize: 12, marginBottom: 4, marginTop: 3 },
+  inboxCard: {
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 12,
+    borderWidth: 1,
+    marginBottom: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  inboxHeader: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 8,
+  },
+  unreadCount: { color: palette.goldDeep, fontSize: 11, fontWeight: "800" },
+  notificationRow: {
+    alignItems: "flex-start",
+    borderTopColor: palette.line,
+    borderTopWidth: 1,
+    flexDirection: "row",
+    gap: 10,
+    paddingVertical: 12,
+  },
+  notificationUnread: { backgroundColor: palette.goldSoft },
+  notificationCopy: { flex: 1 },
+  notificationTitle: { color: palette.text, fontSize: 14, fontWeight: "800" },
+  notificationBody: { color: palette.text, fontSize: 13, lineHeight: 19, marginTop: 4 },
+  notificationDate: { color: palette.muted, fontSize: 10, marginTop: 6 },
+  unreadDot: { backgroundColor: palette.goldDeep, borderRadius: 5, height: 9, marginTop: 4, width: 9 },
+  emptyInbox: { color: palette.muted, fontSize: 13, lineHeight: 19, paddingVertical: 12 },
+  errorText: { color: palette.danger, fontSize: 13, lineHeight: 18, marginBottom: 8 },
   preferenceRow: {
     alignItems: "center",
-    borderTopColor: "#e5e7eb",
+    borderTopColor: palette.line,
     borderTopWidth: 1,
     flexDirection: "row",
     justifyContent: "space-between",
     minHeight: 48,
   },
-  preferenceLabel: { color: "#374151", flex: 1, fontSize: 14, paddingRight: 8 },
+  preferenceLabel: { color: palette.text, flex: 1, fontSize: 14, paddingRight: 8 },
   menu: {
     overflow: "hidden",
-    backgroundColor: "#ffffff",
-    borderColor: "#0b51dc",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 12,
     borderWidth: 1,
   },
@@ -593,30 +852,30 @@ const styles = StyleSheet.create({
     minHeight: 68,
     flexDirection: "row",
     alignItems: "center",
-    borderBottomColor: "#0b51dc",
+    borderBottomColor: palette.line,
     borderBottomWidth: 1,
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
   menuItemPressed: {
-    backgroundColor: "#eff6ff",
+    backgroundColor: palette.goldSoft,
   },
   itemTextContainer: {
     flex: 1,
     paddingRight: 8,
   },
   menuText: {
-    color: "#111827",
+    color: palette.text,
     fontSize: 16,
     fontWeight: "600",
   },
   menuDescription: {
-    color: "#6b7280",
+    color: palette.muted,
     fontSize: 12,
     marginTop: 3,
   },
   chevron: {
-    color: "#9ca3af",
+    color: palette.muted,
     fontSize: 28,
   },
 });

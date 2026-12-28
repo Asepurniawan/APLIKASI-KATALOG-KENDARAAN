@@ -1,30 +1,26 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
-  ActivityIndicator,
-  Alert,
-  FlatList,
-  Image,
-  Pressable,
-  Platform,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+  type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Alert, FlatList, Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
+import { BrandActivityIndicator } from "@/components/brand-loading-screen";
 
 import { useAuth } from "@/contexts/AuthContext";
+import type { BrandPaletteValues } from "@/constants/theme";
+import { useAppTheme } from "@/contexts/ThemeContext";
 import { playSelectionFeedback } from "@/lib/deviceFeedback";
-import { supabase } from "@/lib/supabase";
 import { authStorage } from "@/lib/secureStorage";
+import { supabase } from "@/lib/supabase";
 import { scheduleVehicleReminder } from "@/lib/vehicleReminders";
 
 type VehicleType = "Motor" | "Mobil";
+type VehicleSort = "recommended" | "priceAsc" | "priceDesc" | "name";
 type VehiclePageRequest = {
   reset: boolean;
   offset: number;
   selectedType: VehicleType | "Semua";
   search: string;
+  sortBy: VehicleSort;
 };
 
 interface Vehicle {
@@ -35,12 +31,38 @@ interface Vehicle {
   readonly price: number;
   readonly description: string;
   readonly imageUrl: string;
+  readonly showroomId: string | null;
+  readonly showroomName: string;
+  readonly showroomCity: string;
 }
 
 const PAGE_SIZE = 40;
 const formatRupiah = (value: number) => `Rp ${value.toLocaleString("id-ID")}`;
+const normalizeMarketplaceSearch = (value: string) =>
+  value
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{N}\s.-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 80);
+const isSchemaCompatibilityError = (error: unknown) =>
+  error !== null &&
+  typeof error === "object" &&
+  "code" in error &&
+  ["42P01", "42703", "PGRST204", "PGRST205"].includes(
+    String(error.code),
+  );
+const VEHICLE_CATEGORIES = [
+  { type: "Semua", label: "Semua" },
+  { type: "Motor", label: "Motor" },
+  { type: "Mobil", label: "Mobil" },
+] as const;
 
 export default function DealerKatalog() {
+  const { palette, mode, toggleTheme } = useAppTheme();
+  const styles = useMemo(() => createStyles(palette), [palette]);
+  const { width: windowWidth } = useWindowDimensions();
+  const columnCount = windowWidth >= 760 ? 2 : 1;
   const router = useRouter();
   const { user, role, signOut } = useAuth();
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -56,14 +78,20 @@ export default function DealerKatalog() {
   const [isLoadingVehicles, setIsLoadingVehicles] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [apiError, setApiError] = useState("");
+  const [apiNotice, setApiNotice] = useState("");
   const [totalVehicles, setTotalVehicles] = useState(0);
+  const [hasMoreVehicles, setHasMoreVehicles] = useState(true);
   const [isSchedulingReminder, setIsSchedulingReminder] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
-  const [sortBy, setSortBy] = useState<"recommended" | "priceAsc" | "priceDesc" | "name">("recommended");
+  const [sortBy, setSortBy] = useState<VehicleSort>("recommended");
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
+  const [showCompactFilters, setShowCompactFilters] = useState(false);
+  const [showAuthPrompt, setShowAuthPrompt] = useState(false);
+  const listRef = useRef<FlatList<Vehicle> | null>(null);
+  const searchInputRef = useRef<ComponentRef<typeof TextInput> | null>(null);
   const preferencesLoadedRef = useRef(false);
   const loadingVehiclesRef = useRef(false);
   const loadingMoreRef = useRef(false);
@@ -105,12 +133,17 @@ export default function DealerKatalog() {
 
   useEffect(() => {
     if (!preferencesLoadedRef.current) return;
-    void authStorage.setItem("vehicle-search-history", JSON.stringify(searchHistory));
+    void authStorage.setItem(
+      "vehicle-search-history",
+      JSON.stringify(searchHistory),
+    );
   }, [searchHistory]);
 
   const toggleFavorite = (id: string) => {
     setFavoriteIds((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id],
     );
   };
 
@@ -125,34 +158,32 @@ export default function DealerKatalog() {
   const rememberSearch = () => {
     const term = search.trim();
     if (!term) return;
-    setSearchHistory((current) => [
-      term,
-      ...current.filter((item) => item.toLowerCase() !== term.toLowerCase()),
-    ].slice(0, 5));
+    setSearchHistory((current) =>
+      [
+        term,
+        ...current.filter((item) => item.toLowerCase() !== term.toLowerCase()),
+      ].slice(0, 5),
+    );
+  };
+
+  const focusCatalogSearch = () => {
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+    requestAnimationFrame(() => searchInputRef.current?.focus());
   };
 
   const displayedVehicles = useMemo(() => {
-    const source = showFavoritesOnly
+    return showFavoritesOnly
       ? catalogVehicles.filter((item) => favoriteIds.includes(item.id))
       : catalogVehicles;
-    return [...source].sort((a, b) => {
-      if (sortBy === "priceAsc") return a.price - b.price;
-      if (sortBy === "priceDesc") return b.price - a.price;
-      if (sortBy === "name") return a.name.localeCompare(b.name);
-      return 0;
-    });
-  }, [catalogVehicles, favoriteIds, showFavoritesOnly, sortBy]);
+  }, [catalogVehicles, favoriteIds, showFavoritesOnly]);
 
   const comparedVehicles = compareIds
     .map((id) => catalogVehicles.find((item) => item.id === id))
     .filter((item): item is Vehicle => Boolean(item));
 
   const loadVehicles = useCallback(
-    async ({ reset, offset, selectedType, search }: VehiclePageRequest) => {
-      if (
-        !reset &&
-        (loadingVehiclesRef.current || loadingMoreRef.current)
-      ) {
+    async ({ reset, offset, selectedType, search, sortBy }: VehiclePageRequest) => {
+      if (!reset && (loadingVehiclesRef.current || loadingMoreRef.current)) {
         return;
       }
 
@@ -162,35 +193,156 @@ export default function DealerKatalog() {
         loadingMoreRef.current = false;
         setIsLoadingVehicles(true);
         setIsLoadingMore(false);
+        setHasMoreVehicles(true);
       } else {
         loadingMoreRef.current = true;
         setIsLoadingMore(true);
       }
       setApiError("");
+      setApiNotice("");
 
       try {
         let query = supabase
           .from("vehicles")
           .select(
-            "id,name,brand,vehicle_type,price,description,image_url",
-            { count: "exact" },
+            "id,name,brand,vehicle_type,price,description,image_url,showroom_id,listing_status",
+            { count: "planned" },
           )
-          .order("external_id", { ascending: true })
+          .eq("listing_status", "approved")
           .range(offset, offset + PAGE_SIZE - 1);
+
+        if (sortBy === "priceAsc") {
+          query = query
+            .order("price", { ascending: true })
+            .order("created_at", { ascending: false });
+        } else if (sortBy === "priceDesc") {
+          query = query
+            .order("price", { ascending: false })
+            .order("created_at", { ascending: false });
+        } else if (sortBy === "name") {
+          query = query
+            .order("name", { ascending: true })
+            .order("created_at", { ascending: false });
+        } else {
+          query = query
+            .order("created_at", { ascending: false })
+            .order("external_id", { ascending: false });
+        }
 
         if (selectedType !== "Semua") {
           query = query.eq("vehicle_type", selectedType);
         }
 
-        const normalizedSearch = search.trim();
+        const normalizedSearch = normalizeMarketplaceSearch(search);
         if (normalizedSearch) {
           query = query.or(
-            `name.ilike.%${normalizedSearch}%,brand.ilike.%${normalizedSearch}%`,
+            `name.ilike.%${normalizedSearch}%,brand.ilike.%${normalizedSearch}%,vehicle_type.ilike.%${normalizedSearch}%`,
           );
         }
 
         const { data, error, count } = await query;
-        if (error) throw error;
+        if (error && !isSchemaCompatibilityError(error)) throw error;
+        if (requestId !== latestRequestId.current) return;
+
+        if (error) {
+          let legacyQuery = supabase
+            .from("vehicles")
+            .select(
+              "id,name,brand,vehicle_type,price,description,image_url",
+              { count: "planned" },
+            )
+            .range(offset, offset + PAGE_SIZE - 1);
+
+          if (sortBy === "priceAsc") {
+            legacyQuery = legacyQuery
+              .order("price", { ascending: true })
+              .order("created_at", { ascending: false });
+          } else if (sortBy === "priceDesc") {
+            legacyQuery = legacyQuery
+              .order("price", { ascending: false })
+              .order("created_at", { ascending: false });
+          } else if (sortBy === "name") {
+            legacyQuery = legacyQuery
+              .order("name", { ascending: true })
+              .order("created_at", { ascending: false });
+          } else {
+            legacyQuery = legacyQuery
+              .order("created_at", { ascending: false })
+              .order("external_id", { ascending: false });
+          }
+
+          if (selectedType !== "Semua") {
+            legacyQuery = legacyQuery.eq("vehicle_type", selectedType);
+          }
+          if (normalizedSearch) {
+            legacyQuery = legacyQuery.or(
+              `name.ilike.%${normalizedSearch}%,brand.ilike.%${normalizedSearch}%,vehicle_type.ilike.%${normalizedSearch}%`,
+            );
+          }
+
+          const {
+            data: legacyData,
+            error: legacyError,
+            count: legacyCount,
+          } = await legacyQuery;
+          if (legacyError) throw legacyError;
+          if (requestId !== latestRequestId.current) return;
+
+          const legacyRows = (legacyData ?? []).map((row) => ({
+            id: row.id,
+            name: row.name,
+            brand: row.brand,
+            type: row.vehicle_type as VehicleType,
+            price: Number(row.price),
+            description: row.description,
+            imageUrl: row.image_url || "",
+            showroomId: null,
+            showroomName: "Garasi Prime",
+            showroomCity: "",
+          }));
+
+          setCatalogVehicles((current) =>
+            reset ? legacyRows : [...current, ...legacyRows],
+          );
+          setTotalVehicles(legacyCount ?? 0);
+          setHasMoreVehicles(legacyRows.length === PAGE_SIZE);
+          setApiNotice(
+            "Data showroom belum tersedia. Jalankan migrasi marketplace di Supabase untuk mengaktifkan fitur showroom.",
+          );
+          return;
+        }
+
+        const showroomIds = Array.from(
+          new Set(
+            (data ?? [])
+              .map((row) => row.showroom_id)
+              .filter((id): id is string => Boolean(id)),
+          ),
+        );
+        const showroomsById = new Map<
+          string,
+          { name: string; city: string }
+        >();
+        let showroomLookupUnavailable = false;
+        if (showroomIds.length) {
+          const { data: showroomData, error: showroomError } = await supabase
+            .from("showrooms")
+            .select("id,name,city")
+            .in("id", showroomIds);
+          if (showroomError) {
+            if (!isSchemaCompatibilityError(showroomError)) {
+              throw showroomError;
+            }
+            showroomLookupUnavailable = true;
+          } else {
+            for (const showroom of showroomData ?? []) {
+              showroomsById.set(showroom.id, {
+                name: showroom.name,
+                city: showroom.city,
+              });
+            }
+          }
+        }
         if (requestId !== latestRequestId.current) return;
 
         const rows = (data ?? []).map((row) => ({
@@ -201,24 +353,40 @@ export default function DealerKatalog() {
           price: Number(row.price),
           description: row.description,
           imageUrl: row.image_url || "",
+          showroomId: row.showroom_id ?? null,
+          showroomName: row.showroom_id
+            ? showroomsById.get(row.showroom_id)?.name ?? "Showroom Mitra"
+            : "Garasi Prime",
+          showroomCity: row.showroom_id
+            ? showroomsById.get(row.showroom_id)?.city ?? ""
+            : "",
         }));
-        
 
-        setCatalogVehicles((current) =>
-          reset ? rows : [...current, ...rows],
-        );
+        setCatalogVehicles((current) => (reset ? rows : [...current, ...rows]));
         setTotalVehicles(count ?? 0);
+        setHasMoreVehicles(rows.length === PAGE_SIZE);
+        if (showroomLookupUnavailable) {
+          setApiNotice(
+            "Daftar showroom belum tersedia. Jalankan migrasi marketplace di Supabase untuk melihat informasi showroom.",
+          );
+        }
       } catch (error) {
         if (requestId !== latestRequestId.current) return;
 
+        const code =
+          error && typeof error === "object" && "code" in error
+            ? String(error.code)
+            : "";
         const detail =
           error && typeof error === "object" && "message" in error
             ? String((error as { message: unknown }).message)
             : "";
         setApiError(
-          detail
-            ? `Gagal mengambil data: ${detail}`
-            : "Terjadi kesalahan saat mengambil data kendaraan.",
+          code === "57014"
+            ? "Pemuatan katalog melewati batas waktu. Jalankan migrasi optimasi katalog di Supabase, lalu muat ulang."
+            : detail
+              ? `Gagal mengambil data: ${detail}`
+              : "Terjadi kesalahan saat mengambil data kendaraan.",
         );
       } finally {
         if (requestId === latestRequestId.current) {
@@ -237,11 +405,11 @@ export default function DealerKatalog() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      void loadVehicles({ reset: true, offset: 0, selectedType, search });
+      void loadVehicles({ reset: true, offset: 0, selectedType, search, sortBy });
     }, 250);
 
     return () => clearTimeout(timer);
-  }, [loadVehicles, search, selectedType]);
+  }, [loadVehicles, search, selectedType, sortBy]);
 
   const returnToCatalog = () => {
     if (router.canGoBack()) {
@@ -252,10 +420,7 @@ export default function DealerKatalog() {
     router.replace("/");
   };
 
-  const handleScheduleReminder = async (
-    seconds: number,
-    timeLabel: string,
-  ) => {
+  const handleScheduleReminder = async (seconds: number, timeLabel: string) => {
     if (!selectedVehicle || isSchedulingReminder) return;
 
     setIsSchedulingReminder(true);
@@ -294,6 +459,19 @@ export default function DealerKatalog() {
     }
   };
 
+  const handlePurchase = () => {
+    if (!selectedVehicle) return;
+    if (!user) {
+      setShowAuthPrompt(true);
+      return;
+    }
+
+    router.push({
+      pathname: "/checkout",
+      params: { vehicleId: selectedVehicle.id },
+    });
+  };
+
   if (selectedVehicle) {
     return (
       <View style={styles.container}>
@@ -302,9 +480,15 @@ export default function DealerKatalog() {
           onPress={returnToCatalog}
           style={styles.backButton}
         >
+          <Text style={styles.backButtonText}>‹ Kembali ke katalog</Text>
         </Pressable>
-        <Text style={styles.title}>{selectedVehicle.name}</Text>
-        <Text style={styles.subtitle}>{selectedVehicle.brand}</Text>
+        <Text style={styles.vehicleDetailTitle}>{selectedVehicle.name}</Text>
+        <Text style={styles.vehicleDetailBrand}>
+          {selectedVehicle.brand} · {selectedVehicle.showroomName}
+          {selectedVehicle.showroomCity
+            ? `, ${selectedVehicle.showroomCity}`
+            : ""}
+        </Text>
         <View style={styles.card}>
           <Image
             source={{ uri: selectedVehicle.imageUrl }}
@@ -322,16 +506,11 @@ export default function DealerKatalog() {
         </View>
         <Pressable
           accessibilityRole="button"
-          onPress={() =>
-            router.push({
-              pathname: "/checkout",
-              params: { vehicleId: selectedVehicle.id },
-            })
-          }
+          onPress={handlePurchase}
           style={styles.orderButton}
         >
           <Text style={styles.orderButtonText}>
-            Beli dan pilih lokasi antar
+            {user ? "Beli dan pilih lokasi antar" : "Beli kendaraan"}
           </Text>
         </Pressable>
         {Platform.OS === "web" ? (
@@ -367,10 +546,7 @@ export default function DealerKatalog() {
                   disabled={isSchedulingReminder}
                   key={option.label}
                   onPress={() =>
-                    void handleScheduleReminder(
-                      option.seconds,
-                      option.message,
-                    )
+                    void handleScheduleReminder(option.seconds, option.message)
                   }
                   style={[
                     styles.reminderButton,
@@ -385,13 +561,54 @@ export default function DealerKatalog() {
             </View>
           </View>
         )}
-        <Pressable
-          accessibilityRole="button"
-          onPress={returnToCatalog}
-          style={styles.backButton}
-        >
-          <Text style={styles.backButtonText}>‹ KEMBALI KE DASHBOARD </Text>
-        </Pressable>
+        {showAuthPrompt ? (
+          <View style={styles.authOverlay}>
+            <View style={styles.authPrompt}>
+              <Text style={styles.authPromptEyebrow}>LANJUTKAN PEMBELIAN</Text>
+              <Text style={styles.authPromptTitle}>Satu langkah lagi</Text>
+              <Text style={styles.authPromptDescription}>
+                Masuk atau buat akun untuk mengatur pengantaran kendaraan ini.
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() =>
+                  router.push({
+                    pathname: "/login",
+                    params: {
+                      next: "checkout",
+                      vehicleId: selectedVehicle.id,
+                    },
+                  })
+                }
+                style={styles.authPrimaryButton}
+              >
+                <Text style={styles.authPrimaryButtonText}>Masuk</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() =>
+                  router.push({
+                    pathname: "/register",
+                    params: {
+                      next: "checkout",
+                      vehicleId: selectedVehicle.id,
+                    },
+                  })
+                }
+                style={styles.authSecondaryButton}
+              >
+                <Text style={styles.authSecondaryButtonText}>Buat akun</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setShowAuthPrompt(false)}
+                style={styles.authCancelButton}
+              >
+                <Text style={styles.authCancelText}>Nanti saja</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
       </View>
     );
   }
@@ -402,11 +619,20 @@ export default function DealerKatalog() {
         <Image source={{ uri: item.imageUrl }} style={styles.cardImage} />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={favoriteIds.includes(item.id) ? "Hapus dari favorit" : "Tambah ke favorit"}
+          accessibilityLabel={
+            favoriteIds.includes(item.id)
+              ? "Hapus dari favorit"
+              : "Tambah ke favorit"
+          }
           onPress={() => toggleFavorite(item.id)}
-          style={[styles.favoriteButton, favoriteIds.includes(item.id) && styles.favoriteButtonActive]}
+          style={[
+            styles.favoriteButton,
+            favoriteIds.includes(item.id) && styles.favoriteButtonActive,
+          ]}
         >
-          <Text style={styles.favoriteButtonText}>{favoriteIds.includes(item.id) ? "♥" : "♡"}</Text>
+          <Text style={styles.favoriteButtonText}>
+            {favoriteIds.includes(item.id) ? "♥" : "♡"}
+          </Text>
         </Pressable>
       </View>
       <View style={styles.cardContent}>
@@ -414,6 +640,26 @@ export default function DealerKatalog() {
           <View style={styles.titleContainer}>
             <Text style={styles.brand}>{item.brand}</Text>
             <Text style={styles.vehicleName}>{item.name}</Text>
+            {item.showroomId ? (
+              <Pressable
+                accessibilityRole="link"
+                onPress={() =>
+                  router.push({
+                    pathname: "/store",
+                    params: { showroomId: item.showroomId ?? "" },
+                  })
+                }
+              >
+                <Text style={styles.showroomName} numberOfLines={1}>
+                  {item.showroomName}
+                  {item.showroomCity ? ` · ${item.showroomCity}` : ""}
+                </Text>
+              </Pressable>
+            ) : (
+              <Text style={styles.showroomName} numberOfLines={1}>
+                {item.showroomName}
+              </Text>
+            )}
           </View>
           <Text style={styles.typeTag}>{item.type}</Text>
         </View>
@@ -421,10 +667,18 @@ export default function DealerKatalog() {
         <Text style={styles.price}>{formatRupiah(item.price)}</Text>
         <View style={styles.cardActions}>
           <Pressable
-            style={[styles.compareButton, compareIds.includes(item.id) && styles.compareButtonActive]}
+            style={[
+              styles.compareButton,
+              compareIds.includes(item.id) && styles.compareButtonActive,
+            ]}
             onPress={() => toggleCompare(item.id)}
           >
-            <Text style={[styles.compareButtonText, compareIds.includes(item.id) && styles.compareButtonTextActive]}>
+            <Text
+              style={[
+                styles.compareButtonText,
+                compareIds.includes(item.id) && styles.compareButtonTextActive,
+              ]}
+            >
               {compareIds.includes(item.id) ? "Dipilih" : "Bandingkan"}
             </Text>
           </Pressable>
@@ -442,11 +696,75 @@ export default function DealerKatalog() {
     </View>
   );
 
-  return (
-    <View style={styles.container}>
+  const renderCategoryFilters = (compact = false) => (
+    <View style={compact ? styles.compactFilterRow : styles.filterRow}>
+      {VEHICLE_CATEGORIES.map(({ type, label }) => (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Kategori ${label}`}
+          accessibilityState={{ selected: selectedType === type }}
+          key={type}
+          onPress={() => {
+            setSelectedType(type);
+            void playSelectionFeedback();
+          }}
+          style={[
+            compact ? styles.compactFilterButton : styles.filterButton,
+            selectedType === type &&
+              (compact
+                ? styles.compactFilterButtonActive
+                : styles.activeFilterButton),
+          ]}
+        >
+          {compact ? (
+            <Text style={styles.compactFilterLabel}>{label}</Text>
+          ) : (
+            <Text
+              style={[
+                styles.filterText,
+                selectedType === type && styles.activeFilterText,
+              ]}
+            >
+              {label}
+            </Text>
+          )}
+        </Pressable>
+      ))}
+    </View>
+  );
+
+  const catalogHeader = (
+    <View>
       <View style={styles.accountRow}>
+        <View style={styles.brandLockup}>
+          <View style={styles.brandMark}>
+            <Image
+              accessibilityLabel="Garasi Prime"
+              source={require("@/assets/images/garasi-prime-mark.png")}
+              style={styles.brandMarkImage}
+            />
+          </View>
+          <View>
+            <Text style={styles.brandName}>Garasi Prime</Text>
+            <Text style={styles.accountEmail}>
+              {user?.email ?? "Marketplace kendaraan"}
+            </Text>
+          </View>
+        </View>
         <View style={styles.accountActions}>
-          {role === "admin" ? (
+          <Pressable
+            accessibilityLabel={
+              mode === "dark" ? "Ubah ke tema terang" : "Ubah ke tema gelap"
+            }
+            accessibilityRole="button"
+            onPress={toggleTheme}
+            style={styles.themeToggleButton}
+          >
+            <Text style={styles.themeToggleText}>
+              {mode === "dark" ? "☀" : "☾"}
+            </Text>
+          </Pressable>
+          {user && role === "admin" ? (
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push("/admin")}
@@ -455,63 +773,90 @@ export default function DealerKatalog() {
               <Text style={styles.dashboardButtonText}>Admin</Text>
             </Pressable>
           ) : null}
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push("/dashboard")}
-            style={styles.dashboardButton}
-          >
-            <Text style={styles.dashboardButtonText}>Dashboard</Text>
-          </Pressable>
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push("/notes")}
-          style={styles.notesButton}
-        >
-          <Text style={styles.notesButtonText}>Catatan</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push("/camera")}
-          style={styles.cameraButton}
-        >
-          <Text style={styles.cameraButtonText}>Kamera</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          disabled={isSigningOut}
-          onPress={handleSignOut}
-          style={styles.signOutButton}
-        >
-          {isSigningOut ? (
-            <ActivityIndicator color="#b91c1c" size="small" />
+          {user && role !== "admin" ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push("/dashboard")}
+              style={styles.dashboardButton}
+            >
+              <Text style={styles.dashboardButtonText}>Akun</Text>
+            </Pressable>
+          ) : null}
+          {user ? (
+            <Pressable
+              accessibilityRole="button"
+              disabled={isSigningOut}
+              onPress={handleSignOut}
+              style={styles.signOutButton}
+            >
+              {isSigningOut ? (
+                <BrandActivityIndicator color="#b91c1c" size="small" />
+              ) : (
+                <Text style={styles.signOutText}>Keluar</Text>
+              )}
+            </Pressable>
           ) : (
-            <Text style={styles.signOutText}>Keluar</Text>
+            <>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push("/login")}
+                style={styles.signInButton}
+              >
+                <Text style={styles.signInButtonText}>Masuk</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push("/register")}
+                style={styles.registerButton}
+              >
+                <Text style={styles.registerButtonText}>Daftar</Text>
+              </Pressable>
+            </>
           )}
-        </Pressable>
+        </View>
       </View>
-      {user?.email ? (
-        <Text style={styles.accountEmail}>Masuk sebagai {user.email}</Text>
-      ) : null}
       <View style={styles.hero}>
         <View style={styles.heroAccent} />
-        <Text style={styles.eyebrow}>GARASI PRIME · DEALER KENDARAAN</Text>
-        <Text style={styles.title}>Temukan kendaraan{"\n"}yang tepat untukmu.</Text>
-        <Text style={styles.subtitle}>Pilihan motor dan mobil terpercaya dalam satu katalog.</Text>
+        <Text style={styles.eyebrow}>PILIHAN KENDARAAN TERPERCAYA</Text>
+        <Text style={styles.title}>
+          Temukan kendaraan{"\n"}untuk perjalananmu.
+        </Text>
+        <Text style={styles.subtitle}>
+          Jelajahi mobil dan motor pilihan dalam satu tempat.
+        </Text>
       </View>
       <TextInput
+        ref={searchInputRef}
+        accessibilityLabel="Cari kendaraan"
         value={search}
         onChangeText={setSearch}
         onSubmitEditing={rememberSearch}
-        placeholder="Cari nama atau merek kendaraan"
-        placeholderTextColor="#94a3b8"
+        placeholder="Cari merek, model, atau tipe kendaraan"
+        placeholderTextColor={palette.muted}
         style={styles.searchInput}
         returnKeyType="search"
       />
+      <Pressable
+        accessibilityRole="link"
+        onPress={() => router.push("/showrooms")}
+        style={styles.showroomDiscoveryButton}
+      >
+        <View style={styles.showroomDiscoveryCopy}>
+          <Text style={styles.showroomDiscoveryTitle}>Cari showroom</Text>
+          <Text style={styles.showroomDiscoveryDescription}>
+            Jelajahi toko terbaru dan stok kendaraan yang mereka kelola.
+          </Text>
+        </View>
+        <Text style={styles.showroomDiscoveryArrow}>›</Text>
+      </Pressable>
       {searchHistory.length ? (
         <View style={styles.historyRow}>
           {searchHistory.map((term) => (
-            <Pressable key={term} onPress={() => setSearch(term)} style={styles.historyChip}>
+            <Pressable
+              key={term}
+              onPress={() => setSearch(term)}
+              style={styles.historyChip}
+            >
               <Text style={styles.historyText}>{term}</Text>
             </Pressable>
           ))}
@@ -519,85 +864,109 @@ export default function DealerKatalog() {
       ) : null}
 
       {apiError ? <Text style={styles.errorText}>{apiError}</Text> : null}
+      {apiNotice ? <Text style={styles.noticeText}>{apiNotice}</Text> : null}
 
-      <View style={styles.filterRow}>
-        {(["Semua", "Motor", "Mobil"] as const).map((type) => (
-          <Pressable
-            key={type}
-            onPress={() => {
-              setSelectedType(type);
-              void playSelectionFeedback();
-            }}
-            style={[
-              styles.filterButton,
-              selectedType === type && styles.activeFilterButton,
-            ]}
-          >
-            <Text
-              style={[
-                styles.filterText,
-                selectedType === type && styles.activeFilterText,
-              ]}
-            >
-              {type}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      {renderCategoryFilters()}
 
       <View style={styles.utilityRow}>
         <Pressable
+          accessibilityRole="button"
           onPress={() => setShowFavoritesOnly((current) => !current)}
-          style={[styles.utilityButton, showFavoritesOnly && styles.utilityButtonActive]}
+          style={[
+            styles.utilityButton,
+            showFavoritesOnly && styles.utilityButtonActive,
+          ]}
         >
-          <Text style={[styles.utilityText, showFavoritesOnly && styles.utilityTextActive]}>
-            {showFavoritesOnly ? "Favorit aktif" : "Lihat favorit"}
+          <Text
+            style={[
+              styles.utilityText,
+              showFavoritesOnly && styles.utilityTextActive,
+            ]}
+          >
+            {showFavoritesOnly ? "♥ Favorit" : "♡ Favorit"}
           </Text>
         </Pressable>
-        {([
-          ["recommended", "Unggulan"],
-          ["priceAsc", "Harga naik"],
-          ["priceDesc", "Harga turun"],
-          ["name", "Nama"],
-        ] as const).map(([value, label]) => (
-          <Pressable
-            key={value}
-            onPress={() => setSortBy(value)}
-            style={[styles.sortButton, sortBy === value && styles.sortButtonActive]}
-          >
-            <Text style={[styles.sortText, sortBy === value && styles.sortTextActive]}>{label}</Text>
-          </Pressable>
-        ))}
+        <ScrollView
+          horizontal
+          style={styles.sortScroll}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.sortOptions}
+        >
+          {(
+            [
+              ["recommended", "Unggulan"],
+              ["priceAsc", "Harga naik"],
+              ["priceDesc", "Harga turun"],
+              ["name", "Nama"],
+            ] as const
+          ).map(([value, label]) => (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ selected: sortBy === value }}
+              key={value}
+              onPress={() => setSortBy(value)}
+              style={[
+                styles.sortButton,
+                sortBy === value && styles.sortButtonActive,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.sortText,
+                  sortBy === value && styles.sortTextActive,
+                ]}
+              >
+                {label}
+              </Text>
+            </Pressable>
+          ))}
+        </ScrollView>
       </View>
+      <View style={styles.resultsHeading}>
+        <Text style={styles.sectionTitle}>Kendaraan pilihan</Text>
+        <Text style={styles.resultCount}>
+          {isLoadingVehicles
+            ? "Memuat..."
+            : `≈ ${totalVehicles.toLocaleString("id-ID")} tersedia`}
+        </Text>
+      </View>
+    </View>
+  );
 
-      <Text style={styles.resultCount}>
-        {isLoadingVehicles
-          ? "Memuat kendaraan..."
-          : `${totalVehicles.toLocaleString("id-ID")} kendaraan tersedia`}
-      </Text>
-
+  return (
+    <View style={styles.container}>
       <FlatList
+        ref={listRef}
         data={displayedVehicles}
         keyExtractor={(item) => item.id}
         renderItem={renderVehicle}
+        ListHeaderComponent={catalogHeader}
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
+        onScroll={(event) => {
+          const shouldShow = event.nativeEvent.contentOffset.y > 220;
+          setShowCompactFilters(shouldShow);
+        }}
+        scrollEventThrottle={16}
+        key={`catalog-${columnCount}`}
+        numColumns={columnCount}
+        columnWrapperStyle={columnCount > 1 ? styles.cardGridRow : undefined}
         onEndReached={() => {
           const offset = catalogVehicles.length;
-          if (
-            isLoadingVehicles ||
-            isLoadingMore ||
-            offset >= totalVehicles
-          ) {
+          if (isLoadingVehicles || isLoadingMore || !hasMoreVehicles) {
             return;
           }
 
-          void loadVehicles({ reset: false, offset, selectedType, search });
+          void loadVehicles({ reset: false, offset, selectedType, search, sortBy });
         }}
         onEndReachedThreshold={0.4}
         ListEmptyComponent={
           isLoadingVehicles ? (
-            <ActivityIndicator color="#2563eb" size="large" style={styles.loading} />
+            <BrandActivityIndicator
+              color={palette.goldDeep}
+              size="large"
+              style={styles.loading}
+            />
           ) : (
             <View style={styles.emptyContainer}>
               <Text style={styles.emptyTitle}>Belum ada hasil</Text>
@@ -619,20 +988,36 @@ export default function DealerKatalog() {
         }
         ListFooterComponent={
           isLoadingMore ? (
-            <ActivityIndicator
-              color="#2563eb"
+            <BrandActivityIndicator
+              color={palette.goldDeep}
               size="small"
               style={styles.loadingMore}
             />
           ) : undefined
         }
       />
+      {showCompactFilters ? (
+        <View style={styles.stickyFilterBar}>
+          {renderCategoryFilters(true)}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Cari kendaraan"
+            onPress={focusCatalogSearch}
+            style={styles.stickySearchButton}
+          >
+            <Text style={styles.stickySearchText}>Cari</Text>
+          </Pressable>
+        </View>
+      ) : null}
       {compareIds.length > 0 ? (
         <View style={styles.compareBar}>
           <Text style={styles.compareBarText}>
             {compareIds.length}/2 kendaraan dipilih
           </Text>
-          <Pressable onPress={() => setCompareIds([])} style={styles.clearCompareButton}>
+          <Pressable
+            onPress={() => setCompareIds([])}
+            style={styles.clearCompareButton}
+          >
             <Text style={styles.clearCompareText}>Hapus</Text>
           </Pressable>
           {compareIds.length === 2 ? (
@@ -646,7 +1031,9 @@ export default function DealerKatalog() {
         <View style={styles.compareOverlay}>
           <View style={styles.compareModal}>
             <View style={styles.compareModalHeader}>
-              <Text style={styles.compareModalTitle}>Perbandingan kendaraan</Text>
+              <Text style={styles.compareModalTitle}>
+                Perbandingan kendaraan
+              </Text>
               <Pressable onPress={() => setShowCompare(false)}>
                 <Text style={styles.compareCloseText}>Tutup</Text>
               </Pressable>
@@ -656,11 +1043,15 @@ export default function DealerKatalog() {
                 <View key={item.id} style={styles.compareColumn}>
                   <Text style={styles.compareVehicleName}>{item.name}</Text>
                   <Text style={styles.compareVehicleBrand}>{item.brand}</Text>
-                  <Text style={styles.compareValue}>{formatRupiah(item.price)}</Text>
+                  <Text style={styles.compareValue}>
+                    {formatRupiah(item.price)}
+                  </Text>
                   <Text style={styles.compareLabel}>Jenis</Text>
                   <Text style={styles.compareValue}>{item.type}</Text>
                   <Text style={styles.compareLabel}>Deskripsi</Text>
-                  <Text style={styles.compareDescription}>{item.description}</Text>
+                  <Text style={styles.compareDescription}>
+                    {item.description}
+                  </Text>
                 </View>
               ))}
             </View>
@@ -671,75 +1062,119 @@ export default function DealerKatalog() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (palette: BrandPaletteValues) => StyleSheet.create({
   container: {
     flex: 1,
     alignSelf: "center",
-    backgroundColor: "#f3f6fb",
-    paddingTop: 32,
+    backgroundColor: palette.cream,
+    paddingTop: 16,
     paddingHorizontal: 16,
     width: "100%",
-    maxWidth: 760,
+    maxWidth: 900,
   },
   hero: {
-    backgroundColor: "#0b1220",
+    backgroundColor: palette.ink,
     borderRadius: 24,
-    marginBottom: 14,
+    marginBottom: 18,
     overflow: "hidden",
     paddingHorizontal: 22,
     paddingVertical: 26,
   },
-  heroAccent: { backgroundColor: "#38bdf8", borderRadius: 999, height: 88, opacity: 0.16, position: "absolute", right: -20, top: -28, width: 88 },
+  heroAccent: {
+    backgroundColor: palette.gold,
+    borderRadius: 999,
+    height: 88,
+    opacity: 0.16,
+    position: "absolute",
+    right: -20,
+    top: -28,
+    width: 88,
+  },
   accountRow: {
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 14,
+    marginBottom: 18,
+  },
+  brandLockup: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 10,
   },
   accountActions: {
     flexDirection: "row",
     gap: 8,
   },
+  themeToggleButton: {
+    alignItems: "center",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 10,
+    borderWidth: 1,
+    height: 36,
+    justifyContent: "center",
+    width: 36,
+  },
+  themeToggleText: {
+    color: palette.goldDeep,
+    fontSize: 18,
+    fontWeight: "900",
+  },
+  brandMark: {
+    alignItems: "center",
+    backgroundColor: palette.ink,
+    borderRadius: 14,
+    height: 42,
+    justifyContent: "center",
+    width: 42,
+  },
+  brandMarkImage: {
+    height: 36,
+    width: 36,
+  },
+  brandName: {
+    color: palette.text,
+    fontSize: 15,
+    fontWeight: "800",
+  },
   accountEmail: {
-    color: "#64748b",
-    fontSize: 12,
-    marginBottom: 10,
+    color: palette.muted,
+    fontSize: 11,
+    marginTop: 2,
   },
   dashboardButton: {
-    backgroundColor: "#ffffff",
-    borderColor: "#dbe3ef",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 999,
     borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
   dashboardButtonText: {
-    color: "#1d4ed8",
+    color: palette.text,
     fontSize: 13,
     fontWeight: "800",
   },
-  notesButton: {
-    backgroundColor: "#f0fdf4",
-    borderRadius: 8,
-    marginRight: 8,
-    paddingHorizontal: 12,
+  signInButton: {
+    borderColor: palette.line,
+    borderRadius: 999,
+    borderWidth: 1,
+    paddingHorizontal: 13,
     paddingVertical: 8,
   },
-  notesButtonText: {
-    color: "#166534",
+  signInButtonText: {
+    color: palette.text,
     fontSize: 13,
     fontWeight: "800",
   },
-  cameraButton: {
-    backgroundColor: "#ede9fe",
-    borderRadius: 8,
-    marginLeft: "auto",
-    marginRight: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+  registerButton: {
+    backgroundColor: palette.gold,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
   },
-  cameraButtonText: {
-    color: "#6d28d9",
+  registerButtonText: {
+    color: palette.ink,
     fontSize: 13,
     fontWeight: "800",
   },
@@ -753,71 +1188,142 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   signOutText: {
-    color: "#b91c1c",
+    color: palette.danger,
     fontSize: 13,
     fontWeight: "800",
   },
   eyebrow: {
-    color: "#67e8f9",
+    color: palette.gold,
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.4,
     marginBottom: 6,
   },
   title: {
-    color: "#ffffff",
+    color: palette.onInk,
     fontSize: 32,
     fontWeight: "800",
     lineHeight: 34,
   },
   subtitle: {
-    color: "#cbd5e1",
+    color: palette.onInkMuted,
     fontSize: 15,
     marginTop: 8,
     marginBottom: 0,
   },
   searchInput: {
-    backgroundColor: "#ffffff",
-    borderColor: "#e2e8f0",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 14,
     borderWidth: 1,
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 15,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    shadowColor: "#0f172a",
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.06,
     shadowRadius: 12,
     elevation: 2,
   },
-  apiButton: {
+  showroomDiscoveryButton: {
     alignItems: "center",
-    backgroundColor: "#0f766e",
-    borderRadius: 10,
-    marginTop: 12,
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 14,
+    borderWidth: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 10,
+    paddingHorizontal: 15,
     paddingVertical: 12,
   },
-  apiButtonText: {
-    color: "#ffffff",
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  apiResultText: {
-    color: "#0f766e",
-    fontSize: 13,
-    fontWeight: "600",
-    marginTop: 8,
-  },
+  showroomDiscoveryCopy: { flex: 1, paddingRight: 12 },
+  showroomDiscoveryTitle: { color: palette.text, fontSize: 14, fontWeight: "800" },
+  showroomDiscoveryDescription: { color: palette.muted, fontSize: 12, lineHeight: 17, marginTop: 3 },
+  showroomDiscoveryArrow: { color: palette.goldDeep, fontSize: 26, fontWeight: "800" },
   errorText: {
-    color: "#b91c1c",
+    color: palette.danger,
+    backgroundColor: palette.dangerSoft,
+    borderRadius: 10,
     fontSize: 13,
-    marginTop: 8,
+    marginVertical: 8,
+    padding: 10,
+  },
+  noticeText: {
+    backgroundColor: palette.goldSoft,
+    borderColor: palette.gold,
+    borderRadius: 10,
+    borderWidth: 1,
+    color: palette.goldDeep,
+    fontSize: 12,
+    lineHeight: 18,
+    marginVertical: 8,
+    padding: 10,
   },
   filterRow: {
+    alignItems: "center",
     flexDirection: "row",
     gap: 8,
-    marginVertical: 16,
+    marginBottom: 14,
+    marginTop: 20,
+  },
+  compactFilterRow: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 6,
+  },
+  compactFilterButton: {
+    alignItems: "center",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 14,
+    borderWidth: 1,
+    height: 44,
+    justifyContent: "center",
+    minWidth: 62,
+    paddingHorizontal: 12,
+  },
+  compactFilterButtonActive: {
+    backgroundColor: palette.goldSoft,
+    borderColor: palette.gold,
+  },
+  compactFilterLabel: {
+    color: palette.text,
+    fontSize: 12,
+    fontWeight: "800",
+  },
+  stickyFilterBar: {
+    alignItems: "center",
+    alignSelf: "center",
+    backgroundColor: "rgba(255,255,255,0.97)",
+    borderColor: palette.line,
+    borderRadius: 20,
+    borderWidth: 1,
+    elevation: 10,
+    flexDirection: "row",
+    gap: 10,
+    left: 0,
+    padding: 7,
+    position: "absolute",
+    right: 0,
+    top: 18,
+    zIndex: 20,
+  },
+  stickySearchButton: {
+    alignItems: "center",
+    backgroundColor: palette.ink,
+    borderRadius: 14,
+    justifyContent: "center",
+    marginLeft: "auto",
+    minHeight: 44,
+    minWidth: 62,
+    paddingHorizontal: 12,
+  },
+  stickySearchText: {
+    color: palette.onInk,
+    fontSize: 13,
+    fontWeight: "800",
   },
   historyRow: {
     flexDirection: "row",
@@ -832,82 +1338,107 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   historyText: {
-    color: "#475569",
+    color: palette.muted,
     fontSize: 12,
   },
   utilityRow: {
+    alignItems: "center",
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 7,
+    gap: 8,
     marginBottom: 12,
   },
+  sortOptions: {
+    alignItems: "center",
+    gap: 7,
+    paddingRight: 4,
+  },
+  sortScroll: {
+    flex: 1,
+  },
   utilityButton: {
-    backgroundColor: "#ffffff",
-    borderColor: "#cbd5e1",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 8,
     borderWidth: 1,
     paddingHorizontal: 10,
     paddingVertical: 7,
   },
   utilityButtonActive: {
-    backgroundColor: "#fff1f2",
-    borderColor: "#fb7185",
+    backgroundColor: palette.goldSoft,
+    borderColor: palette.gold,
   },
   utilityText: {
-    color: "#475569",
+    color: palette.muted,
     fontSize: 12,
     fontWeight: "700",
   },
   utilityTextActive: {
-    color: "#e11d48",
+    color: palette.danger,
   },
   sortButton: {
-    backgroundColor: "#ffffff",
-    borderColor: "#e2e8f0",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 8,
     borderWidth: 1,
     paddingHorizontal: 9,
     paddingVertical: 7,
   },
   sortButtonActive: {
-    backgroundColor: "#dbeafe",
-    borderColor: "#93c5fd",
+    backgroundColor: palette.goldSoft,
+    borderColor: palette.gold,
   },
   sortText: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 12,
   },
   sortTextActive: {
-    color: "#1d4ed8",
+    color: palette.goldDeep,
     fontWeight: "800",
   },
   filterButton: {
-    backgroundColor: "#ffffff",
-    borderColor: "#dbe3ef",
+    alignItems: "center",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 999,
     borderWidth: 1,
+    flexDirection: "row",
+    gap: 7,
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingVertical: 10,
   },
   activeFilterButton: {
-    backgroundColor: "#0f172a",
-    borderColor: "#0f172a",
+    backgroundColor: palette.ink,
+    borderColor: palette.ink,
   },
   filterText: {
-    color: "#475569",
+    color: palette.muted,
     fontWeight: "600",
   },
   activeFilterText: {
-    color: "#ffffff",
+    color: palette.onInk,
   },
   list: {
-    paddingBottom: 96,
+    paddingBottom: 112,
+  },
+  resultsHeading: {
+    alignItems: "baseline",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 10,
+    marginTop: 4,
+  },
+  sectionTitle: {
+    color: palette.text,
+    fontSize: 18,
+    fontWeight: "800",
   },
   resultCount: {
-    color: "#64748b",
-    fontSize: 13,
+    color: palette.muted,
+    fontSize: 12,
     fontWeight: "600",
-    marginBottom: 10,
+  },
+  cardGridRow: {
+    gap: 12,
   },
   loading: {
     marginTop: 32,
@@ -916,18 +1447,22 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   card: {
-    backgroundColor: "#ffffff",
-    borderRadius: 20,
+    flex: 1,
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 22,
+    borderWidth: StyleSheet.hairlineWidth,
     marginBottom: 16,
+    marginHorizontal: 2,
     overflow: "hidden",
-    shadowColor: "#0f172a",
+    shadowColor: palette.ink,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.09,
     shadowRadius: 16,
     elevation: 4,
   },
   cardImage: {
-    backgroundColor: "#e2e8f0",
+    backgroundColor: palette.goldSoft,
     height: 190,
     width: "100%",
   },
@@ -946,7 +1481,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff1f2",
   },
   favoriteButtonText: {
-    color: "#e11d48",
+    color: palette.danger,
     fontSize: 22,
     lineHeight: 26,
   },
@@ -962,20 +1497,26 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   brand: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 13,
     fontWeight: "600",
   },
+  showroomName: {
+    color: palette.goldDeep,
+    fontSize: 12,
+    fontWeight: "800",
+    marginTop: 5,
+  },
   vehicleName: {
-    color: "#0f172a",
-    fontSize: 19,
+    color: palette.text,
+    fontSize: 18,
     fontWeight: "800",
     marginTop: 2,
   },
   typeTag: {
-    backgroundColor: "#dbeafe",
+    backgroundColor: palette.goldSoft,
     borderRadius: 6,
-    color: "#1d4ed8",
+    color: palette.goldDeep,
     fontSize: 12,
     fontWeight: "700",
     overflow: "hidden",
@@ -983,26 +1524,26 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   description: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 14,
     lineHeight: 20,
     marginTop: 10,
   },
   price: {
-    color: "#0284c7",
+    color: palette.goldDeep,
     fontSize: 18,
     fontWeight: "800",
     marginTop: 12,
   },
   detailButton: {
     alignItems: "center",
-    backgroundColor: "#0f172a",
-    borderRadius: 10,
+    backgroundColor: palette.ink,
+    borderRadius: 12,
     flex: 1,
     paddingVertical: 12,
   },
   detailButtonText: {
-    color: "#ffffff",
+    color: palette.onInk,
     fontSize: 14,
     fontWeight: "700",
   },
@@ -1013,28 +1554,28 @@ const styles = StyleSheet.create({
   },
   compareButton: {
     alignItems: "center",
-    borderColor: "#cbd5e1",
+    borderColor: palette.line,
     borderRadius: 10,
     borderWidth: 1,
     justifyContent: "center",
     paddingHorizontal: 12,
   },
   compareButtonActive: {
-    backgroundColor: "#dbeafe",
-    borderColor: "#93c5fd",
+    backgroundColor: palette.goldSoft,
+    borderColor: palette.gold,
   },
   compareButtonText: {
-    color: "#475569",
+    color: palette.muted,
     fontSize: 13,
     fontWeight: "700",
   },
   compareButtonTextActive: {
-    color: "#1d4ed8",
+    color: palette.goldDeep,
   },
   compareBar: {
     alignItems: "center",
-    backgroundColor: "#111827",
-    borderRadius: 14,
+    backgroundColor: palette.ink,
+    borderRadius: 18,
     bottom: 18,
     flexDirection: "row",
     left: 16,
@@ -1044,7 +1585,7 @@ const styles = StyleSheet.create({
     right: 16,
   },
   compareBarText: {
-    color: "#ffffff",
+    color: palette.onInk,
     flex: 1,
     fontSize: 13,
     fontWeight: "700",
@@ -1053,12 +1594,12 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   clearCompareText: {
-    color: "#fca5a5",
+    color: palette.danger,
     fontSize: 12,
     fontWeight: "700",
   },
   compareReadyText: {
-    color: "#86efac",
+    color: palette.gold,
     fontSize: 12,
     fontWeight: "800",
   },
@@ -1072,8 +1613,82 @@ const styles = StyleSheet.create({
     right: 0,
     top: 0,
   },
+  authOverlay: {
+    alignItems: "center",
+    backgroundColor: "rgba(15,23,42,0.62)",
+    bottom: 0,
+    justifyContent: "center",
+    left: 0,
+    padding: 20,
+    position: "absolute",
+    right: 0,
+    top: 0,
+    zIndex: 30,
+  },
+  authPrompt: {
+    backgroundColor: palette.surface,
+    borderRadius: 24,
+    maxWidth: 420,
+    padding: 24,
+    width: "100%",
+  },
+  authPromptEyebrow: {
+    color: palette.goldDeep,
+    fontSize: 11,
+    fontWeight: "900",
+    letterSpacing: 1.2,
+  },
+  authPromptTitle: {
+    color: palette.text,
+    fontSize: 24,
+    fontWeight: "900",
+    marginTop: 8,
+  },
+  authPromptDescription: {
+    color: palette.muted,
+    fontSize: 14,
+    lineHeight: 21,
+    marginBottom: 18,
+    marginTop: 6,
+  },
+  authPrimaryButton: {
+    alignItems: "center",
+    backgroundColor: palette.gold,
+    borderRadius: 12,
+    paddingVertical: 13,
+  },
+  authPrimaryButtonText: {
+    color: palette.ink,
+    fontSize: 15,
+    fontWeight: "800",
+  },
+  authSecondaryButton: {
+    alignItems: "center",
+    borderColor: palette.line,
+    borderRadius: 12,
+    borderWidth: 1,
+    marginTop: 9,
+    paddingVertical: 12,
+  },
+  authSecondaryButtonText: {
+    color: palette.text,
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  authCancelButton: {
+    alignItems: "center",
+    marginTop: 8,
+    paddingVertical: 8,
+  },
+  authCancelText: {
+    color: palette.muted,
+    fontSize: 13,
+    fontWeight: "700",
+  },
   compareModal: {
-    backgroundColor: "#ffffff",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderWidth: 1,
     borderRadius: 18,
     maxHeight: "80%",
     padding: 16,
@@ -1085,12 +1700,12 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   compareModalTitle: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 18,
     fontWeight: "800",
   },
   compareCloseText: {
-    color: "#2563eb",
+    color: palette.goldDeep,
     fontSize: 13,
     fontWeight: "800",
   },
@@ -1099,80 +1714,102 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   compareColumn: {
-    backgroundColor: "#f8fafc",
-    borderColor: "#e2e8f0",
+    backgroundColor: palette.cream,
+    borderColor: palette.line,
     borderRadius: 12,
     borderWidth: 1,
     flex: 1,
     padding: 12,
   },
   compareVehicleName: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 16,
     fontWeight: "800",
   },
   compareVehicleBrand: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 12,
     marginTop: 2,
   },
   compareLabel: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 11,
     fontWeight: "700",
     marginTop: 12,
   },
   compareValue: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 13,
     fontWeight: "800",
     marginTop: 3,
   },
   compareDescription: {
-    color: "#475569",
+    color: palette.muted,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 3,
   },
   emptyContainer: {
     alignItems: "center",
-    backgroundColor: "#ffffff",
-    borderColor: "#e2e8f0",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 16,
     borderWidth: 1,
     marginTop: 16,
     paddingHorizontal: 20,
     paddingVertical: 28,
   },
-  emptyTitle: { color: "#0f172a", fontSize: 18, fontWeight: "800" },
-  emptyText: { color: "#64748b", lineHeight: 20, marginTop: 6, textAlign: "center" },
-  emptyAction: { backgroundColor: "#111827", borderRadius: 9, marginTop: 16, paddingHorizontal: 16, paddingVertical: 10 },
-  emptyActionText: { color: "#ffffff", fontSize: 13, fontWeight: "800" },
+  emptyTitle: { color: palette.text, fontSize: 18, fontWeight: "800" },
+  emptyText: {
+    color: palette.muted,
+    lineHeight: 20,
+    marginTop: 6,
+    textAlign: "center",
+  },
+  emptyAction: {
+    backgroundColor: palette.ink,
+    borderRadius: 9,
+    marginTop: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  emptyActionText: { color: palette.onInk, fontSize: 13, fontWeight: "800" },
   backButton: {
-    alignSelf: "center",
-    marginBottom: 16,
+    alignSelf: "flex-start",
+    marginBottom: 12,
     paddingVertical: 8,
   },
   backButtonText: {
-    color: "#1058f2",
-    fontSize: 16,
+    color: palette.goldDeep,
+    fontSize: 14,
     fontWeight: "700",
   },
+  vehicleDetailTitle: {
+    color: palette.text,
+    fontSize: 28,
+    fontWeight: "800",
+  },
+  vehicleDetailBrand: {
+    color: palette.muted,
+    fontSize: 14,
+    marginBottom: 14,
+    marginTop: 4,
+  },
   reminderSection: {
-    backgroundColor: "#ffffff",
-    borderColor: "#dbeafe",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 12,
     borderWidth: 1,
     marginBottom: 16,
     padding: 14,
   },
   reminderTitle: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 15,
     fontWeight: "800",
   },
   reminderDescription: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 4,
@@ -1184,32 +1821,32 @@ const styles = StyleSheet.create({
   },
   reminderButton: {
     alignItems: "center",
-    backgroundColor: "#dbeafe",
+    backgroundColor: palette.goldSoft,
     borderRadius: 8,
     flex: 1,
     paddingHorizontal: 8,
     paddingVertical: 10,
   },
   reminderButtonText: {
-    color: "#1d4ed8",
+    color: palette.goldDeep,
     fontSize: 13,
     fontWeight: "700",
   },
   reminderUnavailable: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 13,
     marginBottom: 16,
     textAlign: "center",
   },
   orderButton: {
     alignItems: "center",
-    backgroundColor: "#0f766e",
-    borderRadius: 10,
+    backgroundColor: palette.gold,
+    borderRadius: 14,
     marginBottom: 16,
     paddingVertical: 13,
   },
   orderButtonText: {
-    color: "#ffffff",
+    color: palette.ink,
     fontSize: 14,
     fontWeight: "800",
   },

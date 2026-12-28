@@ -33,7 +33,13 @@ export function AnimatedSplashOverlay() {
     },
   });
 
-  const image = <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />;
+  const image = (
+    <Image
+      contentFit="contain"
+      source={require('@/assets/images/garasi-prime-logo.png')}
+      style={styles.splashImage}
+    />
+  );
 
   return animate ? (
     <Animated.View
@@ -49,9 +55,11 @@ export function AnimatedSplashOverlay() {
   ) : (
     <View
       onLayout={() => {
-        SplashScreen.hideAsync().finally(() => {
-          setAnimate(true);
-        });
+        void SplashScreen.hideAsync()
+          .catch((error: unknown) => {
+            console.error('Failed to hide the native splash screen.', error);
+          })
+          .finally(() => setAnimate(true));
       }}
       style={styles.splashOverlay}>
       {image}
@@ -104,7 +112,11 @@ export function AnimatedIcon() {
 
       <Animated.View entering={keyframe.duration(DURATION)} style={styles.background} />
       <Animated.View style={styles.imageContainer} entering={logoKeyframe.duration(DURATION)}>
-        <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />
+        <Image
+          contentFit="contain"
+          source={require('@/assets/images/garasi-prime-mark.png')}
+          style={styles.image}
+        />
       </Animated.View>
     </View>
   );
@@ -129,7 +141,11 @@ const styles = StyleSheet.create({
   },
   image: {
     width: 76,
-    height: 71,
+    height: 76,
+  },
+  splashImage: {
+    height: 220,
+    width: 300,
   },
   background: {
     borderRadius: 40,
@@ -140,7 +156,7 @@ const styles = StyleSheet.create({
   },
   splashOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#208AEF',
+    backgroundColor: '#15161A',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1000,

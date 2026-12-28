@@ -7,6 +7,53 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+export const BrandPalette = {
+  ink: '#171719',
+  gold: '#ffb21a',
+  goldDeep: '#9a6200',
+  goldSoft: '#fff3d6',
+  cream: '#f7f5ef',
+  surface: '#ffffff',
+  line: '#e8e2d7',
+  text: '#202124',
+  muted: '#6b7280',
+  onInk: '#ffffff',
+  onInkMuted: '#cbd5e1',
+  danger: '#b91c1c',
+  dangerSoft: '#fef2f2',
+  success: '#15803d',
+  successSoft: '#dcfce7',
+  warning: '#9a3412',
+  warningSoft: '#fef3c7',
+} as const;
+
+export type BrandPaletteValues = Record<keyof typeof BrandPalette, string>;
+export type AppThemeMode = 'light' | 'dark';
+
+export const DarkBrandPalette: BrandPaletteValues = {
+  ink: '#171719',
+  gold: '#ffb21a',
+  goldDeep: '#ffd27a',
+  goldSoft: '#3a2d18',
+  cream: '#111214',
+  surface: '#1c1e22',
+  line: '#34363c',
+  text: '#f3f0e8',
+  muted: '#a3a6ad',
+  onInk: '#f3f0e8',
+  onInkMuted: '#b8bbc1',
+  danger: '#fca5a5',
+  dangerSoft: '#3b1f22',
+  success: '#86efac',
+  successSoft: '#183426',
+  warning: '#fdba74',
+  warningSoft: '#3a2d18',
+};
+
+export function getBrandPalette(mode: AppThemeMode): BrandPaletteValues {
+  return mode === 'dark' ? DarkBrandPalette : BrandPalette;
+}
+
 export const Colors = {
   light: {
     text: '#000000',

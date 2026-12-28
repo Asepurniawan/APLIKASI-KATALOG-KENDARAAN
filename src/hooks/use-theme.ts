@@ -3,12 +3,17 @@
  * https://docs.expo.dev/guides/color-schemes/
  */
 
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useAppTheme } from '@/contexts/ThemeContext';
 
 export function useTheme() {
-  const scheme = useColorScheme();
-  const theme = scheme ?? 'light';
+  const { palette } = useAppTheme();
 
-  return Colors[theme];
+  return {
+    text: palette.text,
+    background: palette.cream,
+    backgroundElement: palette.surface,
+    backgroundSelected: palette.goldSoft,
+    textSecondary: palette.muted,
+    link: palette.goldDeep,
+  };
 }

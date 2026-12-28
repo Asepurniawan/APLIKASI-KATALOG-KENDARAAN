@@ -7,7 +7,7 @@ import {
   TabListProps,
 } from 'expo-router/ui';
 import type { ComponentRef, Ref } from 'react';
-import { Pressable, View, StyleSheet } from 'react-native';
+import { Image, Pressable, View, StyleSheet } from 'react-native';
 
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
@@ -55,9 +55,11 @@ export function CustomTabList(props: TabListProps) {
     <View {...props} style={styles.tabListContainer}>
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
         <View style={styles.brandMark}>
-          <ThemedText type="smallBold" style={styles.brandMarkText}>
-            GP
-          </ThemedText>
+          <Image
+            accessibilityLabel="Garasi Prime"
+            source={require('@/assets/images/garasi-prime-mark.png')}
+            style={styles.brandMarkImage}
+          />
         </View>
         <View style={styles.brandCopy}>
           <ThemedText type="smallBold">Garasi Prime</ThemedText>
@@ -109,10 +111,11 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#2563eb',
+    backgroundColor: '#15161A',
   },
-  brandMarkText: {
-    color: '#ffffff',
+  brandMarkImage: {
+    height: 36,
+    width: 36,
   },
   brandCopy: {
     marginRight: 'auto',

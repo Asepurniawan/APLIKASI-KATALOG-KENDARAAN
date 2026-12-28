@@ -1,18 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Location from "expo-location";
 import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Switch,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+  Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { BrandActivityIndicator } from "@/components/brand-loading-screen";
 
 import { useAuth } from "@/contexts/AuthContext";
+import type { BrandPaletteValues } from "@/constants/theme";
+import { useAppTheme } from "@/contexts/ThemeContext";
 import { supabase } from "@/lib/supabase";
 
 interface VehicleSummary {
@@ -28,7 +23,14 @@ interface DeliveryCoordinates {
   longitude: number;
 }
 
+type PaymentMethod = "bank_transfer" | "qris" | "cod";
+
 const formatRupiah = (value: number) => `Rp ${value.toLocaleString("id-ID")}`;
+const paymentMethods: { id: PaymentMethod; label: string }[] = [
+  { id: "bank_transfer", label: "Transfer bank" },
+  { id: "qris", label: "QRIS" },
+  { id: "cod", label: "Bayar di tempat" },
+];
 
 function formatAddress(address: Location.LocationGeocodedAddress): string {
   const street = [address.streetNumber, address.street]
@@ -49,6 +51,8 @@ function formatAddress(address: Location.LocationGeocodedAddress): string {
 }
 
 export default function CheckoutScreen() {
+  const { palette } = useAppTheme();
+  const styles = useMemo(() => createStyles(palette), [palette]);
   const router = useRouter();
   const { vehicleId } = useLocalSearchParams<{ vehicleId?: string }>();
   const { user } = useAuth();
@@ -61,6 +65,8 @@ export default function CheckoutScreen() {
   const [locationError, setLocationError] = useState("");
   const [isLocating, setIsLocating] = useState(false);
   const [hasLocationConsent, setHasLocationConsent] = useState(false);
+  const [paymentMethod, setPaymentMethod] =
+    useState<PaymentMethod>("bank_transfer");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [orderId, setOrderId] = useState("");
@@ -188,20 +194,19 @@ export default function CheckoutScreen() {
     setIsSubmitting(true);
     setSubmitError("");
     try {
-      const { data, error } = await supabase
-        .from("delivery_orders")
-        .insert({
-          user_id: user.id,
-          vehicle_id: vehicle.id,
-          delivery_address: normalizedAddress,
-          delivery_latitude: coordinates?.latitude ?? null,
-          delivery_longitude: coordinates?.longitude ?? null,
-        })
-        .select("id")
-        .single();
+      const { data, error } = await supabase.rpc(
+        "create_simulated_marketplace_order",
+        {
+          p_vehicle_id: vehicle.id,
+          p_delivery_address: normalizedAddress,
+          p_delivery_latitude: coordinates?.latitude ?? null,
+          p_delivery_longitude: coordinates?.longitude ?? null,
+          p_payment_method: paymentMethod,
+        },
+      );
 
       if (error) throw error;
-      setOrderId(data.id);
+      setOrderId(data);
     } catch (error) {
       setSubmitError(
         error instanceof Error
@@ -227,8 +232,11 @@ export default function CheckoutScreen() {
         <Text style={styles.eyebrow}>PERMINTAAN TERKIRIM</Text>
         <Text style={styles.title}>Terima kasih</Text>
         <Text style={styles.bodyText}>
-          Permintaan pengantaran {vehicle?.name ?? "kendaraan"} sudah tersimpan
-          dan menunggu konfirmasi dealer.
+          Pesanan {vehicle?.name ?? "kendaraan"} sudah tercatat dengan
+          pembayaran simulasi. Admin/showroom akan mengonfirmasi pengantaran.
+        </Text>
+        <Text style={styles.simulationNotice}>
+          Tidak ada uang sungguhan yang ditagihkan.
         </Text>
         <Text style={styles.orderReference}>ID: {orderId}</Text>
         <Text style={styles.notice}>
@@ -249,7 +257,7 @@ export default function CheckoutScreen() {
   if (isLoadingVehicle) {
     return (
       <View style={styles.centeredContainer}>
-        <ActivityIndicator color="#2563eb" size="large" />
+        <BrandActivityIndicator color={palette.goldDeep} size="large" />
       </View>
     );
   }
@@ -286,9 +294,22 @@ export default function CheckoutScreen() {
       <Text style={styles.eyebrow}>PENGANTARAN KENDARAAN</Text>
       <Text style={styles.title}>Alamat pengiriman</Text>
       <View style={styles.vehicleCard}>
-        <Text style={styles.vehicleBrand}>{vehicle.brand}</Text>
-        <Text style={styles.vehicleName}>{vehicle.name}</Text>
-        <Text style={styles.price}>{formatRupiah(vehicle.price)}</Text>
+        {vehicle.imageUrl ? (
+          <Image
+            accessibilityLabel={`Foto ${vehicle.name}`}
+            source={{ uri: vehicle.imageUrl }}
+            style={styles.vehicleImage}
+          />
+        ) : (
+          <View style={styles.vehicleImagePlaceholder}>
+            <Text style={styles.vehicleImageInitial}>GP</Text>
+          </View>
+        )}
+        <View style={styles.vehicleInfo}>
+          <Text style={styles.vehicleBrand}>{vehicle.brand}</Text>
+          <Text style={styles.vehicleName}>{vehicle.name}</Text>
+          <Text style={styles.price}>{formatRupiah(vehicle.price)}</Text>
+        </View>
       </View>
 
       <Text style={styles.sectionTitle}>Tentukan lokasi tujuan</Text>
@@ -303,7 +324,7 @@ export default function CheckoutScreen() {
         style={[styles.locationButton, isLocating && styles.disabledButton]}
       >
         {isLocating ? (
-          <ActivityIndicator color="#ffffff" />
+          <BrandActivityIndicator color="#ffffff" />
         ) : (
           <Text style={styles.locationButtonText}>Gunakan lokasi saya</Text>
         )}
@@ -329,7 +350,7 @@ export default function CheckoutScreen() {
           setLocationError("");
         }}
         placeholder="Nama jalan, nomor rumah, kelurahan, kota, dan patokan"
-        placeholderTextColor="#94a3b8"
+        placeholderTextColor={palette.muted}
         style={styles.addressInput}
         textAlignVertical="top"
         value={address}
@@ -340,8 +361,40 @@ export default function CheckoutScreen() {
         dealer dapat mengatur pengantaran.
       </Text>
 
+      <Text style={styles.sectionTitle}>Metode pembayaran simulasi</Text>
+      <View style={styles.paymentOptions}>
+        {paymentMethods.map((method) => (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ selected: paymentMethod === method.id }}
+            key={method.id}
+            onPress={() => setPaymentMethod(method.id)}
+            style={[
+              styles.paymentOption,
+              paymentMethod === method.id && styles.paymentOptionSelected,
+            ]}
+          >
+            <Text
+              style={[
+                styles.paymentOptionText,
+                paymentMethod === method.id &&
+                  styles.paymentOptionTextSelected,
+              ]}
+            >
+              {method.label}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+      <Text style={styles.simulationNotice}>
+        Pembayaran hanya simulasi untuk demo. Tidak terhubung ke bank, QRIS,
+        dompet digital, atau layanan pembayaran.
+      </Text>
+
       <View style={styles.consentRow}>
         <Switch
+          trackColor={{ false: palette.line, true: palette.gold }}
+          thumbColor={hasLocationConsent ? palette.ink : palette.surface}
           onValueChange={setHasLocationConsent}
           value={hasLocationConsent}
         />
@@ -362,7 +415,7 @@ export default function CheckoutScreen() {
         ]}
       >
         {isSubmitting ? (
-          <ActivityIndicator color="#ffffff" />
+          <BrandActivityIndicator color={palette.ink} />
         ) : (
           <Text style={styles.primaryButtonText}>
             Kirim permintaan pengantaran
@@ -376,20 +429,20 @@ export default function CheckoutScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (palette: BrandPaletteValues) => StyleSheet.create({
   container: {
     alignSelf: "center",
-    backgroundColor: "#f6f4ef",
+    backgroundColor: palette.cream,
     flexGrow: 1,
     padding: 20,
     paddingBottom: 48,
-    paddingTop: 56,
+    paddingTop: 16,
     width: "100%",
     maxWidth: 760,
   },
   centeredContainer: {
     alignItems: "center",
-    backgroundColor: "#f6f4ef",
+    backgroundColor: palette.cream,
     flex: 1,
     justifyContent: "center",
     padding: 24,
@@ -400,107 +453,153 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   backButtonText: {
-    color: "#1058f2",
+    color: palette.goldDeep,
     fontSize: 14,
     fontWeight: "700",
   },
   eyebrow: {
-    color: "#2563eb",
+    color: palette.goldDeep,
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.3,
   },
   title: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 28,
     fontWeight: "800",
     marginBottom: 16,
     marginTop: 5,
   },
   vehicleCard: {
-    backgroundColor: "#ffffff",
-    borderColor: "#e2e8f0",
-    borderRadius: 14,
+    alignItems: "center",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 18,
     borderWidth: 1,
+    flexDirection: "row",
+    gap: 14,
     marginBottom: 24,
     padding: 16,
   },
+  vehicleImage: {
+    backgroundColor: palette.goldSoft,
+    borderRadius: 14,
+    height: 88,
+    width: 100,
+  },
+  vehicleImagePlaceholder: {
+    alignItems: "center",
+    backgroundColor: palette.ink,
+    borderRadius: 14,
+    height: 88,
+    justifyContent: "center",
+    width: 100,
+  },
+  vehicleImageInitial: {
+    color: palette.gold,
+    fontSize: 19,
+    fontWeight: "900",
+  },
+  vehicleInfo: { flex: 1 },
   vehicleBrand: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 13,
     fontWeight: "600",
   },
   vehicleName: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 19,
     fontWeight: "800",
     marginTop: 3,
   },
   price: {
-    color: "#0284c7",
+    color: palette.goldDeep,
     fontSize: 17,
     fontWeight: "800",
     marginTop: 10,
   },
   sectionTitle: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 17,
     fontWeight: "800",
     marginBottom: 6,
   },
   bodyText: {
-    color: "#475569",
+    color: palette.muted,
     fontSize: 14,
     lineHeight: 21,
     marginBottom: 12,
   },
+  simulationNotice: {
+    color: palette.muted,
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 8,
+  },
   locationButton: {
     alignItems: "center",
-    backgroundColor: "#0f766e",
-    borderRadius: 10,
+    backgroundColor: palette.ink,
+    borderRadius: 13,
     minHeight: 46,
     justifyContent: "center",
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
   locationButtonText: {
-    color: "#ffffff",
+    color: palette.gold,
     fontSize: 14,
     fontWeight: "800",
   },
   coordinatesText: {
-    color: "#475569",
+    color: palette.muted,
     fontSize: 12,
     marginTop: 9,
   },
   warningText: {
-    color: "#a16207",
+    color: palette.warning,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 8,
   },
   inputLabel: {
-    color: "#334155",
+    color: palette.text,
     fontSize: 14,
     fontWeight: "700",
     marginBottom: 7,
     marginTop: 20,
   },
   addressInput: {
-    backgroundColor: "#ffffff",
-    borderColor: "#cbd5e1",
-    borderRadius: 10,
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 13,
     borderWidth: 1,
-    color: "#0f172a",
+    color: palette.text,
     minHeight: 108,
     padding: 12,
   },
   privacyText: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 9,
   },
+  paymentOptions: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
+  paymentOption: {
+    alignItems: "center",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 11,
+    borderWidth: 1,
+    flexGrow: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+  },
+  paymentOptionSelected: {
+    backgroundColor: palette.goldSoft,
+    borderColor: palette.gold,
+  },
+  paymentOptionText: { color: palette.muted, fontSize: 12, fontWeight: "700" },
+  paymentOptionTextSelected: { color: palette.goldDeep, fontWeight: "900" },
   consentRow: {
     alignItems: "center",
     flexDirection: "row",
@@ -508,21 +607,21 @@ const styles = StyleSheet.create({
     marginTop: 18,
   },
   consentText: {
-    color: "#334155",
+    color: palette.text,
     flex: 1,
     fontSize: 13,
     lineHeight: 19,
   },
   errorText: {
-    color: "#b91c1c",
+    color: palette.danger,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 12,
   },
   primaryButton: {
     alignItems: "center",
-    backgroundColor: "#2563eb",
-    borderRadius: 10,
+    backgroundColor: palette.gold,
+    borderRadius: 13,
     justifyContent: "center",
     marginTop: 18,
     minHeight: 48,
@@ -530,30 +629,30 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   primaryButtonText: {
-    color: "#ffffff",
+    color: palette.ink,
     fontSize: 14,
     fontWeight: "800",
     textAlign: "center",
   },
   secondaryButton: {
     alignItems: "center",
-    borderColor: "#cbd5e1",
+    borderColor: palette.line,
     borderRadius: 10,
     borderWidth: 1,
     marginTop: 12,
     padding: 12,
   },
   secondaryButtonText: {
-    color: "#334155",
+    color: palette.text,
     fontWeight: "700",
   },
   orderReference: {
-    color: "#475569",
+    color: palette.muted,
     fontSize: 13,
     marginTop: 18,
   },
   notice: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 12,

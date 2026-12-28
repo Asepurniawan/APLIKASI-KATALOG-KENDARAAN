@@ -1,20 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+  Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { BrandActivityIndicator } from "@/components/brand-loading-screen";
 
+import type { BrandPaletteValues } from "@/constants/theme";
+import { useAppTheme } from "@/contexts/ThemeContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { authStorage } from "@/lib/secureStorage";
 import { supabase } from "@/lib/supabase";
 
 export default function DashboardScreen() {
+  const { palette, mode, toggleTheme } = useAppTheme();
+  const styles = useMemo(() => createStyles(palette), [palette]);
   const router = useRouter();
   const { user, role, signOut } = useAuth();
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -25,7 +23,7 @@ export default function DashboardScreen() {
     const loadStats = async () => {
       const { count } = await supabase
         .from("vehicles")
-        .select("id", { count: "exact", head: true });
+        .select("id", { count: "planned", head: true });
       setVehicleCount(count ?? 0);
       const favorites = await authStorage.getItem("vehicle-favorites");
       try {
@@ -65,6 +63,16 @@ export default function DashboardScreen() {
         </Pressable>
         <Text style={styles.topBarTitle}>Dashboard</Text>
       </View>
+      <Pressable
+        accessibilityRole="button"
+        onPress={toggleTheme}
+        style={styles.themeButton}
+      >
+        <Text style={styles.themeButtonLabel}>Tampilan aplikasi</Text>
+        <Text style={styles.themeButtonValue}>
+          {mode === "dark" ? "Gelap · Ubah ke terang" : "Terang · Ubah ke gelap"}
+        </Text>
+      </Pressable>
       <Text style={styles.eyebrow}>AREA PRIVAT</Text>
       <Text style={styles.title}>Ringkasan akun</Text>
       <View style={styles.statsRow}>
@@ -85,6 +93,28 @@ export default function DashboardScreen() {
         <Text style={styles.label}>Role</Text>
         <Text style={styles.value}>{role === "admin" ? "Administrator" : "Pengguna"}</Text>
       </View>
+
+      {role !== "admin" ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/showroom-application")}
+          style={styles.primaryButton}
+        >
+          <Text style={styles.primaryButtonText}>
+            Ajukan atau kelola showroom
+          </Text>
+        </Pressable>
+      ) : null}
+
+      {role !== "admin" ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/seller")}
+          style={styles.secondaryButton}
+        >
+          <Text style={styles.secondaryButtonText}>Kelola kendaraan jualan</Text>
+        </Pressable>
+      ) : null}
 
       {role === "admin" ? (
         <Pressable
@@ -129,7 +159,7 @@ export default function DashboardScreen() {
         style={styles.signOutButton}
       >
         {isSigningOut ? (
-          <ActivityIndicator color="#b91c1c" />
+          <BrandActivityIndicator color="#b91c1c" />
         ) : (
           <Text style={styles.signOutText}>Keluar</Text>
         )}
@@ -138,26 +168,29 @@ export default function DashboardScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, alignSelf: "center", backgroundColor: "#f6f4ef", width: "100%", maxWidth: 760 },
-  scrollContent: { paddingHorizontal: 16, paddingTop: 48, paddingBottom: 32 },
+const createStyles = (palette: BrandPaletteValues) => StyleSheet.create({
+  container: { flex: 1, alignSelf: "center", backgroundColor: palette.cream, width: "100%", maxWidth: 760 },
+  scrollContent: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32 },
   topBar: { alignItems: "center", flexDirection: "row", marginBottom: 24 },
-  backText: { color: "#2563eb", fontSize: 14, fontWeight: "800" },
-  topBarTitle: { color: "#0f172a", flex: 1, fontSize: 16, fontWeight: "800", textAlign: "center" },
-  eyebrow: { color: "#2563eb", fontSize: 12, fontWeight: "800", letterSpacing: 1.4 },
-  title: { color: "#0f172a", fontSize: 30, fontWeight: "800", marginBottom: 18, marginTop: 6 },
-  card: { backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: 16, borderWidth: 1, padding: 16 },
+  backText: { color: palette.goldDeep, fontSize: 14, fontWeight: "800" },
+  topBarTitle: { color: palette.text, flex: 1, fontSize: 16, fontWeight: "800", textAlign: "center" },
+  themeButton: { backgroundColor: palette.surface, borderColor: palette.line, borderRadius: 14, borderWidth: 1, marginBottom: 18, padding: 13 },
+  themeButtonLabel: { color: palette.muted, fontSize: 12, fontWeight: "700" },
+  themeButtonValue: { color: palette.goldDeep, fontSize: 14, fontWeight: "900", marginTop: 4 },
+  eyebrow: { color: palette.goldDeep, fontSize: 12, fontWeight: "800", letterSpacing: 1.4 },
+  title: { color: palette.text, fontSize: 30, fontWeight: "800", marginBottom: 18, marginTop: 6 },
+  card: { backgroundColor: palette.surface, borderColor: palette.line, borderRadius: 16, borderWidth: 1, padding: 16 },
   statsRow: { flexDirection: "row", gap: 10, marginBottom: 14 },
-  statCard: { backgroundColor: "#111827", borderRadius: 14, flex: 1, padding: 16 },
-  statValue: { color: "#ffffff", fontSize: 24, fontWeight: "800" },
-  statLabel: { color: "#cbd5e1", fontSize: 12, marginTop: 3 },
-  label: { color: "#64748b", fontSize: 12, fontWeight: "700", marginTop: 8 },
-  value: { color: "#0f172a", fontSize: 16, fontWeight: "700", marginTop: 4 },
-  status: { alignSelf: "flex-start", backgroundColor: "#dcfce7", borderRadius: 6, color: "#166534", fontSize: 13, fontWeight: "800", marginTop: 4, overflow: "hidden", paddingHorizontal: 8, paddingVertical: 4 },
-  primaryButton: { alignItems: "center", backgroundColor: "#2563eb", borderRadius: 10, marginTop: 16, paddingVertical: 12 },
-  primaryButtonText: { color: "#ffffff", fontSize: 14, fontWeight: "800" },
-  secondaryButton: { alignItems: "center", borderColor: "#cbd5e1", borderRadius: 10, borderWidth: 1, marginTop: 10, paddingVertical: 12 },
-  secondaryButtonText: { color: "#334155", fontSize: 14, fontWeight: "800" },
+  statCard: { backgroundColor: palette.ink, borderRadius: 14, flex: 1, padding: 16 },
+  statValue: { color: palette.onInk, fontSize: 24, fontWeight: "800" },
+  statLabel: { color: palette.onInkMuted, fontSize: 12, marginTop: 3 },
+  label: { color: palette.muted, fontSize: 12, fontWeight: "700", marginTop: 8 },
+  value: { color: palette.text, fontSize: 16, fontWeight: "700", marginTop: 4 },
+  status: { alignSelf: "flex-start", backgroundColor: palette.successSoft, borderRadius: 6, color: palette.success, fontSize: 13, fontWeight: "800", marginTop: 4, overflow: "hidden", paddingHorizontal: 8, paddingVertical: 4 },
+  primaryButton: { alignItems: "center", backgroundColor: palette.gold, borderRadius: 10, marginTop: 16, paddingVertical: 12 },
+  primaryButtonText: { color: palette.ink, fontSize: 14, fontWeight: "800" },
+  secondaryButton: { alignItems: "center", backgroundColor: palette.surface, borderColor: palette.line, borderRadius: 10, borderWidth: 1, marginTop: 10, paddingVertical: 12 },
+  secondaryButtonText: { color: palette.text, fontSize: 14, fontWeight: "800" },
   signOutButton: { alignItems: "center", borderColor: "#fecaca", borderRadius: 10, borderWidth: 1, marginTop: 10, paddingVertical: 12 },
-  signOutText: { color: "#b91c1c", fontSize: 14, fontWeight: "800" },
+  signOutText: { color: palette.danger, fontSize: 14, fontWeight: "800" },
 });

@@ -1,0 +1,2319 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+6 0 obj
+<< /Length 3312 >>
+stream
+0.055 0.090 0.160 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+0 0 13 540 re f
+0.090 0.160 0.280 rg
+1041.00 442.00 m 1041.00 538.65 962.65 617.00 866.00 617.00 c 769.35 617.00 691.00 538.65 691.00 442.00 c 691.00 345.35 769.35 267.00 866.00 267.00 c 962.65 267.00 1041.00 345.35 1041.00 442.00 c f
+0.100 0.200 0.340 rg
+990.00 442.00 m 990.00 510.48 934.48 566.00 866.00 566.00 c 797.52 566.00 742.00 510.48 742.00 442.00 c 742.00 373.52 797.52 318.00 866.00 318.00 c 934.48 318.00 990.00 373.52 990.00 442.00 c f
+0.130 0.210 0.350 rg
+62 455 157 27 re f
+0.620 0.760 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 465.0 Tm (PRESENTASI APLIKASI) Tj ET
+0.550 0.750 1.000 rg
+BT /F2 16 Tf 1 0 0 1 62.0 402.0 Tm (HANTU CAR) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 344.0 Tm (Katalog kendaraan,) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 300.0 Tm (lebih mudah dijelajahi.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 252.0 Tm (Aplikasi untuk mencari kendaraan, melihat detail,) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 228.0 Tm (dan mengirim permintaan pengantaran dari satu alur.) Tj ET
+0.130 0.210 0.350 rg
+64 143 157 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 76.0 153.0 Tm (Expo + React Native) Tj ET
+0.130 0.210 0.350 rg
+227 143 80 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 239.0 153.0 Tm (Supabase) Tj ET
+0.980 0.990 1.000 rg
+570 74 326 403 re f
+0.140 0.390 0.910 rg
+BT /F2 12 Tf 1 0 0 1 594.0 444.0 Tm (HANTU CAR) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 21 Tf 1 0 0 1 594.0 411.0 Tm (Temukan kendaraan) Tj ET
+0.950 0.960 0.980 rg
+594 353 278 38 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 609.0 369.0 Tm (Cari merek atau nama kendaraan) Tj ET
+0.900 0.940 1.000 rg
+594 312 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 606.0 322.0 Tm (Semua) Tj ET
+0.950 0.960 0.980 rg
+669 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 681.0 322.0 Tm (Mobil) Tj ET
+0.950 0.960 0.980 rg
+743 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 755.0 322.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 214 278 79 re B
+0.890 0.930 0.980 rg
+606 226 55 55 re f
+0.680 0.770 0.910 rg
+645.00 254.00 m 645.00 260.63 639.63 266.00 633.00 266.00 c 626.37 266.00 621.00 260.63 621.00 254.00 c 621.00 247.37 626.37 242.00 633.00 242.00 c 639.63 242.00 645.00 247.37 645.00 254.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 268.0 Tm (City Hatchback) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 251.0 Tm (Honda) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 232.0 Tm (Mulai dari Rp 300 jt) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 119 278 79 re B
+0.890 0.930 0.980 rg
+606 131 55 55 re f
+0.680 0.770 0.910 rg
+645.00 159.00 m 645.00 165.63 639.63 171.00 633.00 171.00 c 626.37 171.00 621.00 165.63 621.00 159.00 c 621.00 152.37 626.37 147.00 633.00 147.00 c 639.63 147.00 645.00 152.37 645.00 159.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 173.0 Tm (NMAX) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 156.0 Tm (Yamaha) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 137.0 Tm (Mulai dari Rp 32 jt) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 594.0 87.0 Tm (Ilustrasi tampilan katalog) Tj ET
+0.630 0.700 0.810 rg
+BT /F1 10 Tf 1 0 0 1 64.0 43.0 Tm (Katalog  |  Detail  |  Pengantaran  |  Pengingat) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+8 0 obj
+<< /Length 5606 >>
+stream
+0.055 0.090 0.160 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+0 0 13 540 re f
+0.090 0.160 0.280 rg
+1041.00 442.00 m 1041.00 538.65 962.65 617.00 866.00 617.00 c 769.35 617.00 691.00 538.65 691.00 442.00 c 691.00 345.35 769.35 267.00 866.00 267.00 c 962.65 267.00 1041.00 345.35 1041.00 442.00 c f
+0.100 0.200 0.340 rg
+990.00 442.00 m 990.00 510.48 934.48 566.00 866.00 566.00 c 797.52 566.00 742.00 510.48 742.00 442.00 c 742.00 373.52 797.52 318.00 866.00 318.00 c 934.48 318.00 990.00 373.52 990.00 442.00 c f
+0.130 0.210 0.350 rg
+62 455 157 27 re f
+0.620 0.760 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 465.0 Tm (PRESENTASI APLIKASI) Tj ET
+0.550 0.750 1.000 rg
+BT /F2 16 Tf 1 0 0 1 62.0 402.0 Tm (HANTU CAR) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 344.0 Tm (Katalog kendaraan,) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 300.0 Tm (lebih mudah dijelajahi.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 252.0 Tm (Aplikasi untuk mencari kendaraan, melihat detail,) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 228.0 Tm (dan mengirim permintaan pengantaran dari satu alur.) Tj ET
+0.130 0.210 0.350 rg
+64 143 157 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 76.0 153.0 Tm (Expo + React Native) Tj ET
+0.130 0.210 0.350 rg
+227 143 80 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 239.0 153.0 Tm (Supabase) Tj ET
+0.980 0.990 1.000 rg
+570 74 326 403 re f
+0.140 0.390 0.910 rg
+BT /F2 12 Tf 1 0 0 1 594.0 444.0 Tm (HANTU CAR) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 21 Tf 1 0 0 1 594.0 411.0 Tm (Temukan kendaraan) Tj ET
+0.950 0.960 0.980 rg
+594 353 278 38 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 609.0 369.0 Tm (Cari merek atau nama kendaraan) Tj ET
+0.900 0.940 1.000 rg
+594 312 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 606.0 322.0 Tm (Semua) Tj ET
+0.950 0.960 0.980 rg
+669 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 681.0 322.0 Tm (Mobil) Tj ET
+0.950 0.960 0.980 rg
+743 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 755.0 322.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 214 278 79 re B
+0.890 0.930 0.980 rg
+606 226 55 55 re f
+0.680 0.770 0.910 rg
+645.00 254.00 m 645.00 260.63 639.63 266.00 633.00 266.00 c 626.37 266.00 621.00 260.63 621.00 254.00 c 621.00 247.37 626.37 242.00 633.00 242.00 c 639.63 242.00 645.00 247.37 645.00 254.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 268.0 Tm (City Hatchback) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 251.0 Tm (Honda) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 232.0 Tm (Mulai dari Rp 300 jt) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 119 278 79 re B
+0.890 0.930 0.980 rg
+606 131 55 55 re f
+0.680 0.770 0.910 rg
+645.00 159.00 m 645.00 165.63 639.63 171.00 633.00 171.00 c 626.37 171.00 621.00 165.63 621.00 159.00 c 621.00 152.37 626.37 147.00 633.00 147.00 c 639.63 147.00 645.00 152.37 645.00 159.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 173.0 Tm (NMAX) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 156.0 Tm (Yamaha) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 137.0 Tm (Mulai dari Rp 32 jt) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 594.0 87.0 Tm (Ilustrasi tampilan katalog) Tj ET
+0.630 0.700 0.810 rg
+BT /F1 10 Tf 1 0 0 1 64.0 43.0 Tm (Katalog  |  Detail  |  Pengantaran  |  Pengingat) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (01  |  KONTEKS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Kebutuhan pengguna) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (02 / 08) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 403.0 Tm (Saat mempertimbangkan kendaraan, pengguna perlu menemukan pilihan yang relevan, membandingkan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 380.0 Tm (informasi dasar, dan memahami langkah berikutnya tanpa berpindah-pindah alur.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 143 265 190 re B
+0.140 0.390 0.910 rg
+58 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 301.0 Tm (Temukan pilihan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 276.0 Tm (Pencarian nama atau merek dan filter) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 258.6 Tm (jenis membantu mempersempit katalog.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+347 143 265 190 re B
+0.050 0.670 0.620 rg
+347 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 367.0 301.0 Tm (Pahami kendaraan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 276.0 Tm (Detail menampilkan merek, tipe,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 258.6 Tm (deskripsi, foto, dan harga yang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 241.2 Tm (tersedia.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+636 143 265 190 re B
+0.950 0.620 0.140 rg
+636 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 656.0 301.0 Tm (Tentukan langkah) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 276.0 Tm (Dari detail, pengguna dapat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 258.6 Tm (menyiapkan permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 241.2 Tm (kendaraan.) Tj ET
+0.900 0.940 1.000 rg
+58 69 843 51 re f
+0.140 0.390 0.910 rg
+BT /F2 11 Tf 1 0 0 1 78.0 93.0 Tm (Fokus produk) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 185.0 92.0 Tm (Alur yang jelas dari eksplorasi katalog sampai permintaan tersimpan.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+10 0 obj
+<< /Length 9093 >>
+stream
+0.055 0.090 0.160 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+0 0 13 540 re f
+0.090 0.160 0.280 rg
+1041.00 442.00 m 1041.00 538.65 962.65 617.00 866.00 617.00 c 769.35 617.00 691.00 538.65 691.00 442.00 c 691.00 345.35 769.35 267.00 866.00 267.00 c 962.65 267.00 1041.00 345.35 1041.00 442.00 c f
+0.100 0.200 0.340 rg
+990.00 442.00 m 990.00 510.48 934.48 566.00 866.00 566.00 c 797.52 566.00 742.00 510.48 742.00 442.00 c 742.00 373.52 797.52 318.00 866.00 318.00 c 934.48 318.00 990.00 373.52 990.00 442.00 c f
+0.130 0.210 0.350 rg
+62 455 157 27 re f
+0.620 0.760 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 465.0 Tm (PRESENTASI APLIKASI) Tj ET
+0.550 0.750 1.000 rg
+BT /F2 16 Tf 1 0 0 1 62.0 402.0 Tm (HANTU CAR) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 344.0 Tm (Katalog kendaraan,) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 300.0 Tm (lebih mudah dijelajahi.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 252.0 Tm (Aplikasi untuk mencari kendaraan, melihat detail,) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 228.0 Tm (dan mengirim permintaan pengantaran dari satu alur.) Tj ET
+0.130 0.210 0.350 rg
+64 143 157 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 76.0 153.0 Tm (Expo + React Native) Tj ET
+0.130 0.210 0.350 rg
+227 143 80 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 239.0 153.0 Tm (Supabase) Tj ET
+0.980 0.990 1.000 rg
+570 74 326 403 re f
+0.140 0.390 0.910 rg
+BT /F2 12 Tf 1 0 0 1 594.0 444.0 Tm (HANTU CAR) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 21 Tf 1 0 0 1 594.0 411.0 Tm (Temukan kendaraan) Tj ET
+0.950 0.960 0.980 rg
+594 353 278 38 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 609.0 369.0 Tm (Cari merek atau nama kendaraan) Tj ET
+0.900 0.940 1.000 rg
+594 312 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 606.0 322.0 Tm (Semua) Tj ET
+0.950 0.960 0.980 rg
+669 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 681.0 322.0 Tm (Mobil) Tj ET
+0.950 0.960 0.980 rg
+743 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 755.0 322.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 214 278 79 re B
+0.890 0.930 0.980 rg
+606 226 55 55 re f
+0.680 0.770 0.910 rg
+645.00 254.00 m 645.00 260.63 639.63 266.00 633.00 266.00 c 626.37 266.00 621.00 260.63 621.00 254.00 c 621.00 247.37 626.37 242.00 633.00 242.00 c 639.63 242.00 645.00 247.37 645.00 254.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 268.0 Tm (City Hatchback) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 251.0 Tm (Honda) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 232.0 Tm (Mulai dari Rp 300 jt) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 119 278 79 re B
+0.890 0.930 0.980 rg
+606 131 55 55 re f
+0.680 0.770 0.910 rg
+645.00 159.00 m 645.00 165.63 639.63 171.00 633.00 171.00 c 626.37 171.00 621.00 165.63 621.00 159.00 c 621.00 152.37 626.37 147.00 633.00 147.00 c 639.63 147.00 645.00 152.37 645.00 159.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 173.0 Tm (NMAX) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 156.0 Tm (Yamaha) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 137.0 Tm (Mulai dari Rp 32 jt) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 594.0 87.0 Tm (Ilustrasi tampilan katalog) Tj ET
+0.630 0.700 0.810 rg
+BT /F1 10 Tf 1 0 0 1 64.0 43.0 Tm (Katalog  |  Detail  |  Pengantaran  |  Pengingat) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (01  |  KONTEKS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Kebutuhan pengguna) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (02 / 08) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 403.0 Tm (Saat mempertimbangkan kendaraan, pengguna perlu menemukan pilihan yang relevan, membandingkan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 380.0 Tm (informasi dasar, dan memahami langkah berikutnya tanpa berpindah-pindah alur.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 143 265 190 re B
+0.140 0.390 0.910 rg
+58 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 301.0 Tm (Temukan pilihan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 276.0 Tm (Pencarian nama atau merek dan filter) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 258.6 Tm (jenis membantu mempersempit katalog.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+347 143 265 190 re B
+0.050 0.670 0.620 rg
+347 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 367.0 301.0 Tm (Pahami kendaraan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 276.0 Tm (Detail menampilkan merek, tipe,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 258.6 Tm (deskripsi, foto, dan harga yang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 241.2 Tm (tersedia.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+636 143 265 190 re B
+0.950 0.620 0.140 rg
+636 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 656.0 301.0 Tm (Tentukan langkah) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 276.0 Tm (Dari detail, pengguna dapat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 258.6 Tm (menyiapkan permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 241.2 Tm (kendaraan.) Tj ET
+0.900 0.940 1.000 rg
+58 69 843 51 re f
+0.140 0.390 0.910 rg
+BT /F2 11 Tf 1 0 0 1 78.0 93.0 Tm (Fokus produk) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 185.0 92.0 Tm (Alur yang jelas dari eksplorasi katalog sampai permintaan tersimpan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (02  |  ALUR PENGGUNA) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Satu alur dari katalog ke permintaan) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (03 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+57 180 150 177 re B
+0.140 0.390 0.910 rg
+100.00 329.00 m 100.00 337.28 93.28 344.00 85.00 344.00 c 76.72 344.00 70.00 337.28 70.00 329.00 c 70.00 320.72 76.72 314.00 85.00 314.00 c 93.28 314.00 100.00 320.72 100.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 78.0 327.0 Tm (01) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 74.0 276.0 Tm (Masuk) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 74.0 249.0 Tm (Autentikasi akun) Tj ET
+0.620 0.690 0.790 RG
+2 w 208 270 m 228 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+231 180 150 177 re B
+0.140 0.390 0.910 rg
+274.00 329.00 m 274.00 337.28 267.28 344.00 259.00 344.00 c 250.72 344.00 244.00 337.28 244.00 329.00 c 244.00 320.72 250.72 314.00 259.00 314.00 c 267.28 314.00 274.00 320.72 274.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 252.0 327.0 Tm (02) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 248.0 276.0 Tm (Jelajahi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 248.0 249.0 Tm (Cari dan filter) Tj ET
+0.620 0.690 0.790 RG
+2 w 382 270 m 402 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+405 180 150 177 re B
+0.140 0.390 0.910 rg
+448.00 329.00 m 448.00 337.28 441.28 344.00 433.00 344.00 c 424.72 344.00 418.00 337.28 418.00 329.00 c 418.00 320.72 424.72 314.00 433.00 314.00 c 441.28 314.00 448.00 320.72 448.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 426.0 327.0 Tm (03) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 422.0 276.0 Tm (Pilih) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 422.0 249.0 Tm (Baca detail) Tj ET
+0.620 0.690 0.790 RG
+2 w 556 270 m 576 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+579 180 150 177 re B
+0.050 0.670 0.620 rg
+622.00 329.00 m 622.00 337.28 615.28 344.00 607.00 344.00 c 598.72 344.00 592.00 337.28 592.00 329.00 c 592.00 320.72 598.72 314.00 607.00 314.00 c 615.28 314.00 622.00 320.72 622.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 600.0 327.0 Tm (04) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 596.0 276.0 Tm (Atur alamat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 596.0 249.0 Tm (GPS atau isi manual) Tj ET
+0.620 0.690 0.790 RG
+2 w 730 270 m 750 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+753 180 150 177 re B
+0.050 0.670 0.620 rg
+796.00 329.00 m 796.00 337.28 789.28 344.00 781.00 344.00 c 772.72 344.00 766.00 337.28 766.00 329.00 c 766.00 320.72 772.72 314.00 781.00 314.00 c 789.28 314.00 796.00 320.72 796.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 774.0 327.0 Tm (05) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 770.0 276.0 Tm (Kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 770.0 249.0 Tm (Permintaan tersimpan) Tj ET
+0.055 0.090 0.160 rg
+57 80 846 70 re f
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 80.0 120.0 Tm (Kontrol tetap di tangan pengguna) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 11 Tf 1 0 0 1 80.0 99.0 Tm (Lokasi hanya diminta saat dipilih. Alamat dapat diperiksa dan diedit sebelum pengguna memberi persetujuan untuk mengirim permintaan.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+12 0 obj
+<< /Length 11774 >>
+stream
+0.055 0.090 0.160 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+0 0 13 540 re f
+0.090 0.160 0.280 rg
+1041.00 442.00 m 1041.00 538.65 962.65 617.00 866.00 617.00 c 769.35 617.00 691.00 538.65 691.00 442.00 c 691.00 345.35 769.35 267.00 866.00 267.00 c 962.65 267.00 1041.00 345.35 1041.00 442.00 c f
+0.100 0.200 0.340 rg
+990.00 442.00 m 990.00 510.48 934.48 566.00 866.00 566.00 c 797.52 566.00 742.00 510.48 742.00 442.00 c 742.00 373.52 797.52 318.00 866.00 318.00 c 934.48 318.00 990.00 373.52 990.00 442.00 c f
+0.130 0.210 0.350 rg
+62 455 157 27 re f
+0.620 0.760 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 465.0 Tm (PRESENTASI APLIKASI) Tj ET
+0.550 0.750 1.000 rg
+BT /F2 16 Tf 1 0 0 1 62.0 402.0 Tm (HANTU CAR) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 344.0 Tm (Katalog kendaraan,) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 300.0 Tm (lebih mudah dijelajahi.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 252.0 Tm (Aplikasi untuk mencari kendaraan, melihat detail,) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 228.0 Tm (dan mengirim permintaan pengantaran dari satu alur.) Tj ET
+0.130 0.210 0.350 rg
+64 143 157 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 76.0 153.0 Tm (Expo + React Native) Tj ET
+0.130 0.210 0.350 rg
+227 143 80 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 239.0 153.0 Tm (Supabase) Tj ET
+0.980 0.990 1.000 rg
+570 74 326 403 re f
+0.140 0.390 0.910 rg
+BT /F2 12 Tf 1 0 0 1 594.0 444.0 Tm (HANTU CAR) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 21 Tf 1 0 0 1 594.0 411.0 Tm (Temukan kendaraan) Tj ET
+0.950 0.960 0.980 rg
+594 353 278 38 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 609.0 369.0 Tm (Cari merek atau nama kendaraan) Tj ET
+0.900 0.940 1.000 rg
+594 312 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 606.0 322.0 Tm (Semua) Tj ET
+0.950 0.960 0.980 rg
+669 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 681.0 322.0 Tm (Mobil) Tj ET
+0.950 0.960 0.980 rg
+743 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 755.0 322.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 214 278 79 re B
+0.890 0.930 0.980 rg
+606 226 55 55 re f
+0.680 0.770 0.910 rg
+645.00 254.00 m 645.00 260.63 639.63 266.00 633.00 266.00 c 626.37 266.00 621.00 260.63 621.00 254.00 c 621.00 247.37 626.37 242.00 633.00 242.00 c 639.63 242.00 645.00 247.37 645.00 254.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 268.0 Tm (City Hatchback) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 251.0 Tm (Honda) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 232.0 Tm (Mulai dari Rp 300 jt) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 119 278 79 re B
+0.890 0.930 0.980 rg
+606 131 55 55 re f
+0.680 0.770 0.910 rg
+645.00 159.00 m 645.00 165.63 639.63 171.00 633.00 171.00 c 626.37 171.00 621.00 165.63 621.00 159.00 c 621.00 152.37 626.37 147.00 633.00 147.00 c 639.63 147.00 645.00 152.37 645.00 159.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 173.0 Tm (NMAX) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 156.0 Tm (Yamaha) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 137.0 Tm (Mulai dari Rp 32 jt) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 594.0 87.0 Tm (Ilustrasi tampilan katalog) Tj ET
+0.630 0.700 0.810 rg
+BT /F1 10 Tf 1 0 0 1 64.0 43.0 Tm (Katalog  |  Detail  |  Pengantaran  |  Pengingat) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (01  |  KONTEKS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Kebutuhan pengguna) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (02 / 08) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 403.0 Tm (Saat mempertimbangkan kendaraan, pengguna perlu menemukan pilihan yang relevan, membandingkan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 380.0 Tm (informasi dasar, dan memahami langkah berikutnya tanpa berpindah-pindah alur.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 143 265 190 re B
+0.140 0.390 0.910 rg
+58 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 301.0 Tm (Temukan pilihan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 276.0 Tm (Pencarian nama atau merek dan filter) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 258.6 Tm (jenis membantu mempersempit katalog.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+347 143 265 190 re B
+0.050 0.670 0.620 rg
+347 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 367.0 301.0 Tm (Pahami kendaraan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 276.0 Tm (Detail menampilkan merek, tipe,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 258.6 Tm (deskripsi, foto, dan harga yang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 241.2 Tm (tersedia.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+636 143 265 190 re B
+0.950 0.620 0.140 rg
+636 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 656.0 301.0 Tm (Tentukan langkah) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 276.0 Tm (Dari detail, pengguna dapat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 258.6 Tm (menyiapkan permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 241.2 Tm (kendaraan.) Tj ET
+0.900 0.940 1.000 rg
+58 69 843 51 re f
+0.140 0.390 0.910 rg
+BT /F2 11 Tf 1 0 0 1 78.0 93.0 Tm (Fokus produk) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 185.0 92.0 Tm (Alur yang jelas dari eksplorasi katalog sampai permintaan tersimpan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (02  |  ALUR PENGGUNA) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Satu alur dari katalog ke permintaan) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (03 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+57 180 150 177 re B
+0.140 0.390 0.910 rg
+100.00 329.00 m 100.00 337.28 93.28 344.00 85.00 344.00 c 76.72 344.00 70.00 337.28 70.00 329.00 c 70.00 320.72 76.72 314.00 85.00 314.00 c 93.28 314.00 100.00 320.72 100.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 78.0 327.0 Tm (01) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 74.0 276.0 Tm (Masuk) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 74.0 249.0 Tm (Autentikasi akun) Tj ET
+0.620 0.690 0.790 RG
+2 w 208 270 m 228 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+231 180 150 177 re B
+0.140 0.390 0.910 rg
+274.00 329.00 m 274.00 337.28 267.28 344.00 259.00 344.00 c 250.72 344.00 244.00 337.28 244.00 329.00 c 244.00 320.72 250.72 314.00 259.00 314.00 c 267.28 314.00 274.00 320.72 274.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 252.0 327.0 Tm (02) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 248.0 276.0 Tm (Jelajahi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 248.0 249.0 Tm (Cari dan filter) Tj ET
+0.620 0.690 0.790 RG
+2 w 382 270 m 402 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+405 180 150 177 re B
+0.140 0.390 0.910 rg
+448.00 329.00 m 448.00 337.28 441.28 344.00 433.00 344.00 c 424.72 344.00 418.00 337.28 418.00 329.00 c 418.00 320.72 424.72 314.00 433.00 314.00 c 441.28 314.00 448.00 320.72 448.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 426.0 327.0 Tm (03) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 422.0 276.0 Tm (Pilih) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 422.0 249.0 Tm (Baca detail) Tj ET
+0.620 0.690 0.790 RG
+2 w 556 270 m 576 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+579 180 150 177 re B
+0.050 0.670 0.620 rg
+622.00 329.00 m 622.00 337.28 615.28 344.00 607.00 344.00 c 598.72 344.00 592.00 337.28 592.00 329.00 c 592.00 320.72 598.72 314.00 607.00 314.00 c 615.28 314.00 622.00 320.72 622.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 600.0 327.0 Tm (04) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 596.0 276.0 Tm (Atur alamat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 596.0 249.0 Tm (GPS atau isi manual) Tj ET
+0.620 0.690 0.790 RG
+2 w 730 270 m 750 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+753 180 150 177 re B
+0.050 0.670 0.620 rg
+796.00 329.00 m 796.00 337.28 789.28 344.00 781.00 344.00 c 772.72 344.00 766.00 337.28 766.00 329.00 c 766.00 320.72 772.72 314.00 781.00 314.00 c 789.28 314.00 796.00 320.72 796.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 774.0 327.0 Tm (05) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 770.0 276.0 Tm (Kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 770.0 249.0 Tm (Permintaan tersimpan) Tj ET
+0.055 0.090 0.160 rg
+57 80 846 70 re f
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 80.0 120.0 Tm (Kontrol tetap di tangan pengguna) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 11 Tf 1 0 0 1 80.0 99.0 Tm (Lokasi hanya diminta saat dipilih. Alamat dapat diperiksa dan diedit sebelum pengguna memberi persetujuan untuk mengirim permintaan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (03  |  APA YANG BISA DILAKUKAN) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Fitur utama) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (04 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 317 408 101 re B
+0.140 0.390 0.910 rg
+58 317 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 386.0 Tm (Katalog & pencarian) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 362.0 Tm (Cari nama/merek, filter motor atau mobil, dan telusuri hasil) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 346.1 Tm (bertahap.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 317 408 101 re B
+0.050 0.670 0.620 rg
+494 317 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 386.0 Tm (Akun pengguna) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 362.0 Tm (Daftar, masuk, dan keluar dengan sesi yang dikelola Supabase) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 346.1 Tm (Auth.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 193 408 101 re B
+0.950 0.620 0.140 rg
+58 193 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 262.0 Tm (Detail & pengingat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 238.0 Tm (Lihat informasi kendaraan; jadwalkan pengingat lokal di) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 222.1 Tm (Android/iOS.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 193 408 101 re B
+0.570 0.340 0.820 rg
+494 193 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 262.0 Tm (Permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 238.0 Tm (Gunakan lokasi saat ini atau isi alamat manual, lalu kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 222.1 Tm (permintaan.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 69 408 101 re B
+0.120 0.590 0.790 rg
+58 69 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 138.0 Tm (Catatan pribadi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 114.0 Tm (Simpan catatan dan muat kembali catatan milik akun yang sedang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 98.1 Tm (masuk.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 69 408 101 re B
+0.910 0.390 0.420 rg
+494 69 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 138.0 Tm (Dashboard) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 114.0 Tm (Lihat ringkasan akun dan akses halaman pengguna yang tersedia.) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+14 0 obj
+<< /Length 14522 >>
+stream
+0.055 0.090 0.160 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+0 0 13 540 re f
+0.090 0.160 0.280 rg
+1041.00 442.00 m 1041.00 538.65 962.65 617.00 866.00 617.00 c 769.35 617.00 691.00 538.65 691.00 442.00 c 691.00 345.35 769.35 267.00 866.00 267.00 c 962.65 267.00 1041.00 345.35 1041.00 442.00 c f
+0.100 0.200 0.340 rg
+990.00 442.00 m 990.00 510.48 934.48 566.00 866.00 566.00 c 797.52 566.00 742.00 510.48 742.00 442.00 c 742.00 373.52 797.52 318.00 866.00 318.00 c 934.48 318.00 990.00 373.52 990.00 442.00 c f
+0.130 0.210 0.350 rg
+62 455 157 27 re f
+0.620 0.760 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 465.0 Tm (PRESENTASI APLIKASI) Tj ET
+0.550 0.750 1.000 rg
+BT /F2 16 Tf 1 0 0 1 62.0 402.0 Tm (HANTU CAR) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 344.0 Tm (Katalog kendaraan,) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 300.0 Tm (lebih mudah dijelajahi.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 252.0 Tm (Aplikasi untuk mencari kendaraan, melihat detail,) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 228.0 Tm (dan mengirim permintaan pengantaran dari satu alur.) Tj ET
+0.130 0.210 0.350 rg
+64 143 157 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 76.0 153.0 Tm (Expo + React Native) Tj ET
+0.130 0.210 0.350 rg
+227 143 80 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 239.0 153.0 Tm (Supabase) Tj ET
+0.980 0.990 1.000 rg
+570 74 326 403 re f
+0.140 0.390 0.910 rg
+BT /F2 12 Tf 1 0 0 1 594.0 444.0 Tm (HANTU CAR) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 21 Tf 1 0 0 1 594.0 411.0 Tm (Temukan kendaraan) Tj ET
+0.950 0.960 0.980 rg
+594 353 278 38 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 609.0 369.0 Tm (Cari merek atau nama kendaraan) Tj ET
+0.900 0.940 1.000 rg
+594 312 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 606.0 322.0 Tm (Semua) Tj ET
+0.950 0.960 0.980 rg
+669 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 681.0 322.0 Tm (Mobil) Tj ET
+0.950 0.960 0.980 rg
+743 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 755.0 322.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 214 278 79 re B
+0.890 0.930 0.980 rg
+606 226 55 55 re f
+0.680 0.770 0.910 rg
+645.00 254.00 m 645.00 260.63 639.63 266.00 633.00 266.00 c 626.37 266.00 621.00 260.63 621.00 254.00 c 621.00 247.37 626.37 242.00 633.00 242.00 c 639.63 242.00 645.00 247.37 645.00 254.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 268.0 Tm (City Hatchback) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 251.0 Tm (Honda) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 232.0 Tm (Mulai dari Rp 300 jt) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 119 278 79 re B
+0.890 0.930 0.980 rg
+606 131 55 55 re f
+0.680 0.770 0.910 rg
+645.00 159.00 m 645.00 165.63 639.63 171.00 633.00 171.00 c 626.37 171.00 621.00 165.63 621.00 159.00 c 621.00 152.37 626.37 147.00 633.00 147.00 c 639.63 147.00 645.00 152.37 645.00 159.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 173.0 Tm (NMAX) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 156.0 Tm (Yamaha) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 137.0 Tm (Mulai dari Rp 32 jt) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 594.0 87.0 Tm (Ilustrasi tampilan katalog) Tj ET
+0.630 0.700 0.810 rg
+BT /F1 10 Tf 1 0 0 1 64.0 43.0 Tm (Katalog  |  Detail  |  Pengantaran  |  Pengingat) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (01  |  KONTEKS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Kebutuhan pengguna) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (02 / 08) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 403.0 Tm (Saat mempertimbangkan kendaraan, pengguna perlu menemukan pilihan yang relevan, membandingkan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 380.0 Tm (informasi dasar, dan memahami langkah berikutnya tanpa berpindah-pindah alur.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 143 265 190 re B
+0.140 0.390 0.910 rg
+58 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 301.0 Tm (Temukan pilihan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 276.0 Tm (Pencarian nama atau merek dan filter) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 258.6 Tm (jenis membantu mempersempit katalog.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+347 143 265 190 re B
+0.050 0.670 0.620 rg
+347 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 367.0 301.0 Tm (Pahami kendaraan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 276.0 Tm (Detail menampilkan merek, tipe,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 258.6 Tm (deskripsi, foto, dan harga yang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 241.2 Tm (tersedia.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+636 143 265 190 re B
+0.950 0.620 0.140 rg
+636 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 656.0 301.0 Tm (Tentukan langkah) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 276.0 Tm (Dari detail, pengguna dapat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 258.6 Tm (menyiapkan permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 241.2 Tm (kendaraan.) Tj ET
+0.900 0.940 1.000 rg
+58 69 843 51 re f
+0.140 0.390 0.910 rg
+BT /F2 11 Tf 1 0 0 1 78.0 93.0 Tm (Fokus produk) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 185.0 92.0 Tm (Alur yang jelas dari eksplorasi katalog sampai permintaan tersimpan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (02  |  ALUR PENGGUNA) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Satu alur dari katalog ke permintaan) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (03 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+57 180 150 177 re B
+0.140 0.390 0.910 rg
+100.00 329.00 m 100.00 337.28 93.28 344.00 85.00 344.00 c 76.72 344.00 70.00 337.28 70.00 329.00 c 70.00 320.72 76.72 314.00 85.00 314.00 c 93.28 314.00 100.00 320.72 100.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 78.0 327.0 Tm (01) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 74.0 276.0 Tm (Masuk) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 74.0 249.0 Tm (Autentikasi akun) Tj ET
+0.620 0.690 0.790 RG
+2 w 208 270 m 228 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+231 180 150 177 re B
+0.140 0.390 0.910 rg
+274.00 329.00 m 274.00 337.28 267.28 344.00 259.00 344.00 c 250.72 344.00 244.00 337.28 244.00 329.00 c 244.00 320.72 250.72 314.00 259.00 314.00 c 267.28 314.00 274.00 320.72 274.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 252.0 327.0 Tm (02) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 248.0 276.0 Tm (Jelajahi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 248.0 249.0 Tm (Cari dan filter) Tj ET
+0.620 0.690 0.790 RG
+2 w 382 270 m 402 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+405 180 150 177 re B
+0.140 0.390 0.910 rg
+448.00 329.00 m 448.00 337.28 441.28 344.00 433.00 344.00 c 424.72 344.00 418.00 337.28 418.00 329.00 c 418.00 320.72 424.72 314.00 433.00 314.00 c 441.28 314.00 448.00 320.72 448.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 426.0 327.0 Tm (03) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 422.0 276.0 Tm (Pilih) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 422.0 249.0 Tm (Baca detail) Tj ET
+0.620 0.690 0.790 RG
+2 w 556 270 m 576 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+579 180 150 177 re B
+0.050 0.670 0.620 rg
+622.00 329.00 m 622.00 337.28 615.28 344.00 607.00 344.00 c 598.72 344.00 592.00 337.28 592.00 329.00 c 592.00 320.72 598.72 314.00 607.00 314.00 c 615.28 314.00 622.00 320.72 622.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 600.0 327.0 Tm (04) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 596.0 276.0 Tm (Atur alamat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 596.0 249.0 Tm (GPS atau isi manual) Tj ET
+0.620 0.690 0.790 RG
+2 w 730 270 m 750 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+753 180 150 177 re B
+0.050 0.670 0.620 rg
+796.00 329.00 m 796.00 337.28 789.28 344.00 781.00 344.00 c 772.72 344.00 766.00 337.28 766.00 329.00 c 766.00 320.72 772.72 314.00 781.00 314.00 c 789.28 314.00 796.00 320.72 796.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 774.0 327.0 Tm (05) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 770.0 276.0 Tm (Kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 770.0 249.0 Tm (Permintaan tersimpan) Tj ET
+0.055 0.090 0.160 rg
+57 80 846 70 re f
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 80.0 120.0 Tm (Kontrol tetap di tangan pengguna) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 11 Tf 1 0 0 1 80.0 99.0 Tm (Lokasi hanya diminta saat dipilih. Alamat dapat diperiksa dan diedit sebelum pengguna memberi persetujuan untuk mengirim permintaan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (03  |  APA YANG BISA DILAKUKAN) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Fitur utama) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (04 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 317 408 101 re B
+0.140 0.390 0.910 rg
+58 317 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 386.0 Tm (Katalog & pencarian) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 362.0 Tm (Cari nama/merek, filter motor atau mobil, dan telusuri hasil) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 346.1 Tm (bertahap.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 317 408 101 re B
+0.050 0.670 0.620 rg
+494 317 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 386.0 Tm (Akun pengguna) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 362.0 Tm (Daftar, masuk, dan keluar dengan sesi yang dikelola Supabase) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 346.1 Tm (Auth.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 193 408 101 re B
+0.950 0.620 0.140 rg
+58 193 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 262.0 Tm (Detail & pengingat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 238.0 Tm (Lihat informasi kendaraan; jadwalkan pengingat lokal di) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 222.1 Tm (Android/iOS.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 193 408 101 re B
+0.570 0.340 0.820 rg
+494 193 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 262.0 Tm (Permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 238.0 Tm (Gunakan lokasi saat ini atau isi alamat manual, lalu kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 222.1 Tm (permintaan.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 69 408 101 re B
+0.120 0.590 0.790 rg
+58 69 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 138.0 Tm (Catatan pribadi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 114.0 Tm (Simpan catatan dan muat kembali catatan milik akun yang sedang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 98.1 Tm (masuk.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 69 408 101 re B
+0.910 0.390 0.420 rg
+494 69 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 138.0 Tm (Dashboard) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 114.0 Tm (Lihat ringkasan akun dan akses halaman pengguna yang tersedia.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (04  |  ARSITEKTUR RINGKAS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Rancangan teknis) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (05 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 177 236 212 re B
+0.900 0.940 1.000 rg
+78 342 80 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 90.0 352.0 Tm (APLIKASI) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 17 Tf 1 0 0 1 78.0 309.0 Tm (Expo Router) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 287.0 Tm (React Native + TypeScript) Tj ET
+0.840 0.870 0.910 RG
+1 w 78 266 m 270 266 l S
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 235.0 Tm (Layar dan navigasi untuk katalog,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 219.0 Tm (akun, detail, checkout, dan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 203.0 Tm (catatan.) Tj ET
+0.910 0.960 1.000 rg
+0.780 0.850 0.960 RG
+365 177 232 212 re B
+0.830 0.900 1.000 rg
+385 342 73 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 397.0 352.0 Tm (BACKEND) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 19 Tf 1 0 0 1 385.0 307.0 Tm (Supabase) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 385.0 282.0 Tm (Auth  +  PostgreSQL) Tj ET
+0.780 0.850 0.960 RG
+1 w 385 266 m 575 266 l S
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 385.0 235.0 Tm (Akun, data kendaraan, catatan,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 385.0 219.0 Tm (dan permintaan pengantaran.) Tj ET
+0.140 0.390 0.910 RG
+2 w 295 291 m 359 291 l S
+0.050 0.670 0.620 RG
+2 w 597 291 m 662 291 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+663 177 239 212 re B
+0.870 0.970 0.950 rg
+683 342 129 27 re f
+0.040 0.480 0.440 rg
+BT /F2 10 Tf 1 0 0 1 695.0 352.0 Tm (FITUR PERANGKAT) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 312.0 Tm (Location) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 286.0 Tm (Notifications) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 260.0 Tm (Haptics) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 683.0 223.0 Tm (Izin dan akses perangkat digunakan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 683.0 207.0 Tm (sesuai aksi pengguna.) Tj ET
+0.055 0.090 0.160 rg
+58 77 844 70 re f
+0.630 0.760 1.000 rg
+BT /F2 11 Tf 1 0 0 1 80.0 121.0 Tm (Target) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 14 Tf 1 0 0 1 80.0 95.0 Tm (Android  |  iOS  |  Web) Tj ET
+0.630 0.760 1.000 rg
+BT /F2 11 Tf 1 0 0 1 390.0 121.0 Tm (Sesi) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 390.0 96.0 Tm (SecureStore native  |  localStorage web) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+16 0 obj
+<< /Length 18319 >>
+stream
+0.055 0.090 0.160 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+0 0 13 540 re f
+0.090 0.160 0.280 rg
+1041.00 442.00 m 1041.00 538.65 962.65 617.00 866.00 617.00 c 769.35 617.00 691.00 538.65 691.00 442.00 c 691.00 345.35 769.35 267.00 866.00 267.00 c 962.65 267.00 1041.00 345.35 1041.00 442.00 c f
+0.100 0.200 0.340 rg
+990.00 442.00 m 990.00 510.48 934.48 566.00 866.00 566.00 c 797.52 566.00 742.00 510.48 742.00 442.00 c 742.00 373.52 797.52 318.00 866.00 318.00 c 934.48 318.00 990.00 373.52 990.00 442.00 c f
+0.130 0.210 0.350 rg
+62 455 157 27 re f
+0.620 0.760 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 465.0 Tm (PRESENTASI APLIKASI) Tj ET
+0.550 0.750 1.000 rg
+BT /F2 16 Tf 1 0 0 1 62.0 402.0 Tm (HANTU CAR) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 344.0 Tm (Katalog kendaraan,) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 300.0 Tm (lebih mudah dijelajahi.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 252.0 Tm (Aplikasi untuk mencari kendaraan, melihat detail,) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 228.0 Tm (dan mengirim permintaan pengantaran dari satu alur.) Tj ET
+0.130 0.210 0.350 rg
+64 143 157 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 76.0 153.0 Tm (Expo + React Native) Tj ET
+0.130 0.210 0.350 rg
+227 143 80 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 239.0 153.0 Tm (Supabase) Tj ET
+0.980 0.990 1.000 rg
+570 74 326 403 re f
+0.140 0.390 0.910 rg
+BT /F2 12 Tf 1 0 0 1 594.0 444.0 Tm (HANTU CAR) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 21 Tf 1 0 0 1 594.0 411.0 Tm (Temukan kendaraan) Tj ET
+0.950 0.960 0.980 rg
+594 353 278 38 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 609.0 369.0 Tm (Cari merek atau nama kendaraan) Tj ET
+0.900 0.940 1.000 rg
+594 312 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 606.0 322.0 Tm (Semua) Tj ET
+0.950 0.960 0.980 rg
+669 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 681.0 322.0 Tm (Mobil) Tj ET
+0.950 0.960 0.980 rg
+743 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 755.0 322.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 214 278 79 re B
+0.890 0.930 0.980 rg
+606 226 55 55 re f
+0.680 0.770 0.910 rg
+645.00 254.00 m 645.00 260.63 639.63 266.00 633.00 266.00 c 626.37 266.00 621.00 260.63 621.00 254.00 c 621.00 247.37 626.37 242.00 633.00 242.00 c 639.63 242.00 645.00 247.37 645.00 254.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 268.0 Tm (City Hatchback) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 251.0 Tm (Honda) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 232.0 Tm (Mulai dari Rp 300 jt) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 119 278 79 re B
+0.890 0.930 0.980 rg
+606 131 55 55 re f
+0.680 0.770 0.910 rg
+645.00 159.00 m 645.00 165.63 639.63 171.00 633.00 171.00 c 626.37 171.00 621.00 165.63 621.00 159.00 c 621.00 152.37 626.37 147.00 633.00 147.00 c 639.63 147.00 645.00 152.37 645.00 159.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 173.0 Tm (NMAX) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 156.0 Tm (Yamaha) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 137.0 Tm (Mulai dari Rp 32 jt) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 594.0 87.0 Tm (Ilustrasi tampilan katalog) Tj ET
+0.630 0.700 0.810 rg
+BT /F1 10 Tf 1 0 0 1 64.0 43.0 Tm (Katalog  |  Detail  |  Pengantaran  |  Pengingat) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (01  |  KONTEKS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Kebutuhan pengguna) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (02 / 08) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 403.0 Tm (Saat mempertimbangkan kendaraan, pengguna perlu menemukan pilihan yang relevan, membandingkan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 380.0 Tm (informasi dasar, dan memahami langkah berikutnya tanpa berpindah-pindah alur.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 143 265 190 re B
+0.140 0.390 0.910 rg
+58 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 301.0 Tm (Temukan pilihan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 276.0 Tm (Pencarian nama atau merek dan filter) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 258.6 Tm (jenis membantu mempersempit katalog.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+347 143 265 190 re B
+0.050 0.670 0.620 rg
+347 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 367.0 301.0 Tm (Pahami kendaraan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 276.0 Tm (Detail menampilkan merek, tipe,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 258.6 Tm (deskripsi, foto, dan harga yang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 241.2 Tm (tersedia.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+636 143 265 190 re B
+0.950 0.620 0.140 rg
+636 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 656.0 301.0 Tm (Tentukan langkah) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 276.0 Tm (Dari detail, pengguna dapat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 258.6 Tm (menyiapkan permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 241.2 Tm (kendaraan.) Tj ET
+0.900 0.940 1.000 rg
+58 69 843 51 re f
+0.140 0.390 0.910 rg
+BT /F2 11 Tf 1 0 0 1 78.0 93.0 Tm (Fokus produk) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 185.0 92.0 Tm (Alur yang jelas dari eksplorasi katalog sampai permintaan tersimpan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (02  |  ALUR PENGGUNA) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Satu alur dari katalog ke permintaan) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (03 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+57 180 150 177 re B
+0.140 0.390 0.910 rg
+100.00 329.00 m 100.00 337.28 93.28 344.00 85.00 344.00 c 76.72 344.00 70.00 337.28 70.00 329.00 c 70.00 320.72 76.72 314.00 85.00 314.00 c 93.28 314.00 100.00 320.72 100.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 78.0 327.0 Tm (01) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 74.0 276.0 Tm (Masuk) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 74.0 249.0 Tm (Autentikasi akun) Tj ET
+0.620 0.690 0.790 RG
+2 w 208 270 m 228 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+231 180 150 177 re B
+0.140 0.390 0.910 rg
+274.00 329.00 m 274.00 337.28 267.28 344.00 259.00 344.00 c 250.72 344.00 244.00 337.28 244.00 329.00 c 244.00 320.72 250.72 314.00 259.00 314.00 c 267.28 314.00 274.00 320.72 274.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 252.0 327.0 Tm (02) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 248.0 276.0 Tm (Jelajahi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 248.0 249.0 Tm (Cari dan filter) Tj ET
+0.620 0.690 0.790 RG
+2 w 382 270 m 402 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+405 180 150 177 re B
+0.140 0.390 0.910 rg
+448.00 329.00 m 448.00 337.28 441.28 344.00 433.00 344.00 c 424.72 344.00 418.00 337.28 418.00 329.00 c 418.00 320.72 424.72 314.00 433.00 314.00 c 441.28 314.00 448.00 320.72 448.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 426.0 327.0 Tm (03) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 422.0 276.0 Tm (Pilih) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 422.0 249.0 Tm (Baca detail) Tj ET
+0.620 0.690 0.790 RG
+2 w 556 270 m 576 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+579 180 150 177 re B
+0.050 0.670 0.620 rg
+622.00 329.00 m 622.00 337.28 615.28 344.00 607.00 344.00 c 598.72 344.00 592.00 337.28 592.00 329.00 c 592.00 320.72 598.72 314.00 607.00 314.00 c 615.28 314.00 622.00 320.72 622.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 600.0 327.0 Tm (04) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 596.0 276.0 Tm (Atur alamat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 596.0 249.0 Tm (GPS atau isi manual) Tj ET
+0.620 0.690 0.790 RG
+2 w 730 270 m 750 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+753 180 150 177 re B
+0.050 0.670 0.620 rg
+796.00 329.00 m 796.00 337.28 789.28 344.00 781.00 344.00 c 772.72 344.00 766.00 337.28 766.00 329.00 c 766.00 320.72 772.72 314.00 781.00 314.00 c 789.28 314.00 796.00 320.72 796.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 774.0 327.0 Tm (05) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 770.0 276.0 Tm (Kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 770.0 249.0 Tm (Permintaan tersimpan) Tj ET
+0.055 0.090 0.160 rg
+57 80 846 70 re f
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 80.0 120.0 Tm (Kontrol tetap di tangan pengguna) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 11 Tf 1 0 0 1 80.0 99.0 Tm (Lokasi hanya diminta saat dipilih. Alamat dapat diperiksa dan diedit sebelum pengguna memberi persetujuan untuk mengirim permintaan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (03  |  APA YANG BISA DILAKUKAN) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Fitur utama) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (04 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 317 408 101 re B
+0.140 0.390 0.910 rg
+58 317 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 386.0 Tm (Katalog & pencarian) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 362.0 Tm (Cari nama/merek, filter motor atau mobil, dan telusuri hasil) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 346.1 Tm (bertahap.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 317 408 101 re B
+0.050 0.670 0.620 rg
+494 317 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 386.0 Tm (Akun pengguna) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 362.0 Tm (Daftar, masuk, dan keluar dengan sesi yang dikelola Supabase) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 346.1 Tm (Auth.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 193 408 101 re B
+0.950 0.620 0.140 rg
+58 193 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 262.0 Tm (Detail & pengingat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 238.0 Tm (Lihat informasi kendaraan; jadwalkan pengingat lokal di) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 222.1 Tm (Android/iOS.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 193 408 101 re B
+0.570 0.340 0.820 rg
+494 193 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 262.0 Tm (Permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 238.0 Tm (Gunakan lokasi saat ini atau isi alamat manual, lalu kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 222.1 Tm (permintaan.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 69 408 101 re B
+0.120 0.590 0.790 rg
+58 69 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 138.0 Tm (Catatan pribadi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 114.0 Tm (Simpan catatan dan muat kembali catatan milik akun yang sedang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 98.1 Tm (masuk.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 69 408 101 re B
+0.910 0.390 0.420 rg
+494 69 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 138.0 Tm (Dashboard) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 114.0 Tm (Lihat ringkasan akun dan akses halaman pengguna yang tersedia.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (04  |  ARSITEKTUR RINGKAS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Rancangan teknis) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (05 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 177 236 212 re B
+0.900 0.940 1.000 rg
+78 342 80 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 90.0 352.0 Tm (APLIKASI) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 17 Tf 1 0 0 1 78.0 309.0 Tm (Expo Router) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 287.0 Tm (React Native + TypeScript) Tj ET
+0.840 0.870 0.910 RG
+1 w 78 266 m 270 266 l S
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 235.0 Tm (Layar dan navigasi untuk katalog,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 219.0 Tm (akun, detail, checkout, dan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 203.0 Tm (catatan.) Tj ET
+0.910 0.960 1.000 rg
+0.780 0.850 0.960 RG
+365 177 232 212 re B
+0.830 0.900 1.000 rg
+385 342 73 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 397.0 352.0 Tm (BACKEND) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 19 Tf 1 0 0 1 385.0 307.0 Tm (Supabase) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 385.0 282.0 Tm (Auth  +  PostgreSQL) Tj ET
+0.780 0.850 0.960 RG
+1 w 385 266 m 575 266 l S
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 385.0 235.0 Tm (Akun, data kendaraan, catatan,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 385.0 219.0 Tm (dan permintaan pengantaran.) Tj ET
+0.140 0.390 0.910 RG
+2 w 295 291 m 359 291 l S
+0.050 0.670 0.620 RG
+2 w 597 291 m 662 291 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+663 177 239 212 re B
+0.870 0.970 0.950 rg
+683 342 129 27 re f
+0.040 0.480 0.440 rg
+BT /F2 10 Tf 1 0 0 1 695.0 352.0 Tm (FITUR PERANGKAT) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 312.0 Tm (Location) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 286.0 Tm (Notifications) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 260.0 Tm (Haptics) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 683.0 223.0 Tm (Izin dan akses perangkat digunakan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 683.0 207.0 Tm (sesuai aksi pengguna.) Tj ET
+0.055 0.090 0.160 rg
+58 77 844 70 re f
+0.630 0.760 1.000 rg
+BT /F2 11 Tf 1 0 0 1 80.0 121.0 Tm (Target) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 14 Tf 1 0 0 1 80.0 95.0 Tm (Android  |  iOS  |  Web) Tj ET
+0.630 0.760 1.000 rg
+BT /F2 11 Tf 1 0 0 1 390.0 121.0 Tm (Sesi) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 390.0 96.0 Tm (SecureStore native  |  localStorage web) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (05  |  PENGALAMAN KATALOG) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Jelajahi, bandingkan, lalu pilih) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (06 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 72 398 342 re B
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 82.0 383.0 Tm (KATALOG) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 20 Tf 1 0 0 1 82.0 348.0 Tm (Kendaraan untuk dipilih) Tj ET
+0.960 0.970 0.990 rg
+82 295 349 36 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 96.0 310.0 Tm (Cari nama atau merek kendaraan) Tj ET
+0.900 0.940 1.000 rg
+82 254 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 94.0 264.0 Tm (Semua) Tj ET
+0.960 0.970 0.990 rg
+160 254 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 172.0 264.0 Tm (Mobil) Tj ET
+0.960 0.970 0.990 rg
+231 254 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 243.0 264.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.910 0.920 0.950 RG
+82 181 349 58 re B
+0.890 0.930 0.980 rg
+92 190 40 40 re f
+0.090 0.140 0.230 rg
+BT /F2 11 Tf 1 0 0 1 144.0 219.0 Tm (Contoh kendaraan A) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 144.0 205.0 Tm (Merek kendaraan) Tj ET
+0.140 0.390 0.910 rg
+BT /F1 8 Tf 1 0 0 1 144.0 191.0 Tm (Harga ditampilkan di aplikasi) Tj ET
+1.000 1.000 1.000 rg
+0.910 0.920 0.950 RG
+82 111 349 58 re B
+0.890 0.930 0.980 rg
+92 120 40 40 re f
+0.090 0.140 0.230 rg
+BT /F2 11 Tf 1 0 0 1 144.0 149.0 Tm (Contoh kendaraan B) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 144.0 135.0 Tm (Merek kendaraan) Tj ET
+0.140 0.390 0.910 rg
+BT /F1 8 Tf 1 0 0 1 144.0 121.0 Tm (Harga ditampilkan di aplikasi) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 18 Tf 1 0 0 1 510.0 380.0 Tm (Yang membuat katalog praktis) Tj ET
+0.140 0.390 0.910 rg
+525.00 337.00 m 525.00 339.76 522.76 342.00 520.00 342.00 c 517.24 342.00 515.00 339.76 515.00 337.00 c 515.00 334.24 517.24 332.00 520.00 332.00 c 522.76 332.00 525.00 334.24 525.00 337.00 c f
+0.090 0.140 0.230 rg
+BT /F2 13 Tf 1 0 0 1 538.0 332.0 Tm (Pencarian tertunda) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 538.0 313.0 Tm (Mengurangi permintaan berulang saat pengguna mengetik.) Tj ET
+0.140 0.390 0.910 rg
+525.00 272.00 m 525.00 274.76 522.76 277.00 520.00 277.00 c 517.24 277.00 515.00 274.76 515.00 272.00 c 515.00 269.24 517.24 267.00 520.00 267.00 c 522.76 267.00 525.00 269.24 525.00 272.00 c f
+0.090 0.140 0.230 rg
+BT /F2 13 Tf 1 0 0 1 538.0 267.0 Tm (Filter kategori) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 538.0 248.0 Tm (Memilih semua kendaraan, mobil, atau motor.) Tj ET
+0.140 0.390 0.910 rg
+525.00 207.00 m 525.00 209.76 522.76 212.00 520.00 212.00 c 517.24 212.00 515.00 209.76 515.00 207.00 c 515.00 204.24 517.24 202.00 520.00 202.00 c 522.76 202.00 525.00 204.24 525.00 207.00 c f
+0.090 0.140 0.230 rg
+BT /F2 13 Tf 1 0 0 1 538.0 202.0 Tm (Muat bertahap) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 538.0 183.0 Tm (Hasil dimuat dalam halaman berisi hingga 40 item.) Tj ET
+0.140 0.390 0.910 rg
+525.00 142.00 m 525.00 144.76 522.76 147.00 520.00 147.00 c 517.24 147.00 515.00 144.76 515.00 142.00 c 515.00 139.24 517.24 137.00 520.00 137.00 c 522.76 137.00 525.00 139.24 525.00 142.00 c f
+0.090 0.140 0.230 rg
+BT /F2 13 Tf 1 0 0 1 538.0 137.0 Tm (Detail kendaraan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 538.0 118.0 Tm (Menampilkan informasi dan akses ke langkah pengantaran.) Tj ET
+0.900 0.940 1.000 rg
+510 72 379 33 re f
+0.140 0.390 0.910 rg
+BT /F1 9 Tf 1 0 0 1 525.0 86.0 Tm (Tampilan pada slide adalah ilustrasi, bukan screenshot langsung.) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+18 0 obj
+<< /Length 21700 >>
+stream
+0.055 0.090 0.160 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+0 0 13 540 re f
+0.090 0.160 0.280 rg
+1041.00 442.00 m 1041.00 538.65 962.65 617.00 866.00 617.00 c 769.35 617.00 691.00 538.65 691.00 442.00 c 691.00 345.35 769.35 267.00 866.00 267.00 c 962.65 267.00 1041.00 345.35 1041.00 442.00 c f
+0.100 0.200 0.340 rg
+990.00 442.00 m 990.00 510.48 934.48 566.00 866.00 566.00 c 797.52 566.00 742.00 510.48 742.00 442.00 c 742.00 373.52 797.52 318.00 866.00 318.00 c 934.48 318.00 990.00 373.52 990.00 442.00 c f
+0.130 0.210 0.350 rg
+62 455 157 27 re f
+0.620 0.760 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 465.0 Tm (PRESENTASI APLIKASI) Tj ET
+0.550 0.750 1.000 rg
+BT /F2 16 Tf 1 0 0 1 62.0 402.0 Tm (HANTU CAR) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 344.0 Tm (Katalog kendaraan,) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 36 Tf 1 0 0 1 62.0 300.0 Tm (lebih mudah dijelajahi.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 252.0 Tm (Aplikasi untuk mencari kendaraan, melihat detail,) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 16 Tf 1 0 0 1 64.0 228.0 Tm (dan mengirim permintaan pengantaran dari satu alur.) Tj ET
+0.130 0.210 0.350 rg
+64 143 157 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 76.0 153.0 Tm (Expo + React Native) Tj ET
+0.130 0.210 0.350 rg
+227 143 80 27 re f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 239.0 153.0 Tm (Supabase) Tj ET
+0.980 0.990 1.000 rg
+570 74 326 403 re f
+0.140 0.390 0.910 rg
+BT /F2 12 Tf 1 0 0 1 594.0 444.0 Tm (HANTU CAR) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 21 Tf 1 0 0 1 594.0 411.0 Tm (Temukan kendaraan) Tj ET
+0.950 0.960 0.980 rg
+594 353 278 38 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 609.0 369.0 Tm (Cari merek atau nama kendaraan) Tj ET
+0.900 0.940 1.000 rg
+594 312 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 606.0 322.0 Tm (Semua) Tj ET
+0.950 0.960 0.980 rg
+669 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 681.0 322.0 Tm (Mobil) Tj ET
+0.950 0.960 0.980 rg
+743 312 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 755.0 322.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 214 278 79 re B
+0.890 0.930 0.980 rg
+606 226 55 55 re f
+0.680 0.770 0.910 rg
+645.00 254.00 m 645.00 260.63 639.63 266.00 633.00 266.00 c 626.37 266.00 621.00 260.63 621.00 254.00 c 621.00 247.37 626.37 242.00 633.00 242.00 c 639.63 242.00 645.00 247.37 645.00 254.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 268.0 Tm (City Hatchback) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 251.0 Tm (Honda) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 232.0 Tm (Mulai dari Rp 300 jt) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+594 119 278 79 re B
+0.890 0.930 0.980 rg
+606 131 55 55 re f
+0.680 0.770 0.910 rg
+645.00 159.00 m 645.00 165.63 639.63 171.00 633.00 171.00 c 626.37 171.00 621.00 165.63 621.00 159.00 c 621.00 152.37 626.37 147.00 633.00 147.00 c 639.63 147.00 645.00 152.37 645.00 159.00 c f
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 674.0 173.0 Tm (NMAX) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 674.0 156.0 Tm (Yamaha) Tj ET
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 674.0 137.0 Tm (Mulai dari Rp 32 jt) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 594.0 87.0 Tm (Ilustrasi tampilan katalog) Tj ET
+0.630 0.700 0.810 rg
+BT /F1 10 Tf 1 0 0 1 64.0 43.0 Tm (Katalog  |  Detail  |  Pengantaran  |  Pengingat) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (01  |  KONTEKS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Kebutuhan pengguna) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (02 / 08) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 403.0 Tm (Saat mempertimbangkan kendaraan, pengguna perlu menemukan pilihan yang relevan, membandingkan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 15 Tf 1 0 0 1 58.0 380.0 Tm (informasi dasar, dan memahami langkah berikutnya tanpa berpindah-pindah alur.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 143 265 190 re B
+0.140 0.390 0.910 rg
+58 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 301.0 Tm (Temukan pilihan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 276.0 Tm (Pencarian nama atau merek dan filter) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 258.6 Tm (jenis membantu mempersempit katalog.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+347 143 265 190 re B
+0.050 0.670 0.620 rg
+347 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 367.0 301.0 Tm (Pahami kendaraan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 276.0 Tm (Detail menampilkan merek, tipe,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 258.6 Tm (deskripsi, foto, dan harga yang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 367.0 241.2 Tm (tersedia.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+636 143 265 190 re B
+0.950 0.620 0.140 rg
+636 143 5 190 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 656.0 301.0 Tm (Tentukan langkah) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 276.0 Tm (Dari detail, pengguna dapat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 258.6 Tm (menyiapkan permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 656.0 241.2 Tm (kendaraan.) Tj ET
+0.900 0.940 1.000 rg
+58 69 843 51 re f
+0.140 0.390 0.910 rg
+BT /F2 11 Tf 1 0 0 1 78.0 93.0 Tm (Fokus produk) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 12 Tf 1 0 0 1 185.0 92.0 Tm (Alur yang jelas dari eksplorasi katalog sampai permintaan tersimpan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (02  |  ALUR PENGGUNA) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Satu alur dari katalog ke permintaan) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (03 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+57 180 150 177 re B
+0.140 0.390 0.910 rg
+100.00 329.00 m 100.00 337.28 93.28 344.00 85.00 344.00 c 76.72 344.00 70.00 337.28 70.00 329.00 c 70.00 320.72 76.72 314.00 85.00 314.00 c 93.28 314.00 100.00 320.72 100.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 78.0 327.0 Tm (01) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 74.0 276.0 Tm (Masuk) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 74.0 249.0 Tm (Autentikasi akun) Tj ET
+0.620 0.690 0.790 RG
+2 w 208 270 m 228 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+231 180 150 177 re B
+0.140 0.390 0.910 rg
+274.00 329.00 m 274.00 337.28 267.28 344.00 259.00 344.00 c 250.72 344.00 244.00 337.28 244.00 329.00 c 244.00 320.72 250.72 314.00 259.00 314.00 c 267.28 314.00 274.00 320.72 274.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 252.0 327.0 Tm (02) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 248.0 276.0 Tm (Jelajahi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 248.0 249.0 Tm (Cari dan filter) Tj ET
+0.620 0.690 0.790 RG
+2 w 382 270 m 402 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+405 180 150 177 re B
+0.140 0.390 0.910 rg
+448.00 329.00 m 448.00 337.28 441.28 344.00 433.00 344.00 c 424.72 344.00 418.00 337.28 418.00 329.00 c 418.00 320.72 424.72 314.00 433.00 314.00 c 441.28 314.00 448.00 320.72 448.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 426.0 327.0 Tm (03) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 422.0 276.0 Tm (Pilih) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 422.0 249.0 Tm (Baca detail) Tj ET
+0.620 0.690 0.790 RG
+2 w 556 270 m 576 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+579 180 150 177 re B
+0.050 0.670 0.620 rg
+622.00 329.00 m 622.00 337.28 615.28 344.00 607.00 344.00 c 598.72 344.00 592.00 337.28 592.00 329.00 c 592.00 320.72 598.72 314.00 607.00 314.00 c 615.28 314.00 622.00 320.72 622.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 600.0 327.0 Tm (04) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 596.0 276.0 Tm (Atur alamat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 596.0 249.0 Tm (GPS atau isi manual) Tj ET
+0.620 0.690 0.790 RG
+2 w 730 270 m 750 270 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+753 180 150 177 re B
+0.050 0.670 0.620 rg
+796.00 329.00 m 796.00 337.28 789.28 344.00 781.00 344.00 c 772.72 344.00 766.00 337.28 766.00 329.00 c 766.00 320.72 772.72 314.00 781.00 314.00 c 789.28 314.00 796.00 320.72 796.00 329.00 c f
+1.000 1.000 1.000 rg
+BT /F2 9 Tf 1 0 0 1 774.0 327.0 Tm (05) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 770.0 276.0 Tm (Kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 770.0 249.0 Tm (Permintaan tersimpan) Tj ET
+0.055 0.090 0.160 rg
+57 80 846 70 re f
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 80.0 120.0 Tm (Kontrol tetap di tangan pengguna) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 11 Tf 1 0 0 1 80.0 99.0 Tm (Lokasi hanya diminta saat dipilih. Alamat dapat diperiksa dan diedit sebelum pengguna memberi persetujuan untuk mengirim permintaan.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (03  |  APA YANG BISA DILAKUKAN) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Fitur utama) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (04 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 317 408 101 re B
+0.140 0.390 0.910 rg
+58 317 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 386.0 Tm (Katalog & pencarian) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 362.0 Tm (Cari nama/merek, filter motor atau mobil, dan telusuri hasil) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 346.1 Tm (bertahap.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 317 408 101 re B
+0.050 0.670 0.620 rg
+494 317 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 386.0 Tm (Akun pengguna) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 362.0 Tm (Daftar, masuk, dan keluar dengan sesi yang dikelola Supabase) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 346.1 Tm (Auth.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 193 408 101 re B
+0.950 0.620 0.140 rg
+58 193 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 262.0 Tm (Detail & pengingat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 238.0 Tm (Lihat informasi kendaraan; jadwalkan pengingat lokal di) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 222.1 Tm (Android/iOS.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 193 408 101 re B
+0.570 0.340 0.820 rg
+494 193 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 262.0 Tm (Permintaan pengantaran) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 238.0 Tm (Gunakan lokasi saat ini atau isi alamat manual, lalu kirim) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 222.1 Tm (permintaan.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 69 408 101 re B
+0.120 0.590 0.790 rg
+58 69 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 78.0 138.0 Tm (Catatan pribadi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 114.0 Tm (Simpan catatan dan muat kembali catatan milik akun yang sedang) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 98.1 Tm (masuk.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+494 69 408 101 re B
+0.910 0.390 0.420 rg
+494 69 5 101 re f
+0.090 0.140 0.230 rg
+BT /F2 15 Tf 1 0 0 1 514.0 138.0 Tm (Dashboard) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 514.0 114.0 Tm (Lihat ringkasan akun dan akses halaman pengguna yang tersedia.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (04  |  ARSITEKTUR RINGKAS) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Rancangan teknis) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (05 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 177 236 212 re B
+0.900 0.940 1.000 rg
+78 342 80 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 90.0 352.0 Tm (APLIKASI) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 17 Tf 1 0 0 1 78.0 309.0 Tm (Expo Router) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 78.0 287.0 Tm (React Native + TypeScript) Tj ET
+0.840 0.870 0.910 RG
+1 w 78 266 m 270 266 l S
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 235.0 Tm (Layar dan navigasi untuk katalog,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 219.0 Tm (akun, detail, checkout, dan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 78.0 203.0 Tm (catatan.) Tj ET
+0.910 0.960 1.000 rg
+0.780 0.850 0.960 RG
+365 177 232 212 re B
+0.830 0.900 1.000 rg
+385 342 73 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 397.0 352.0 Tm (BACKEND) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 19 Tf 1 0 0 1 385.0 307.0 Tm (Supabase) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 385.0 282.0 Tm (Auth  +  PostgreSQL) Tj ET
+0.780 0.850 0.960 RG
+1 w 385 266 m 575 266 l S
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 385.0 235.0 Tm (Akun, data kendaraan, catatan,) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 385.0 219.0 Tm (dan permintaan pengantaran.) Tj ET
+0.140 0.390 0.910 RG
+2 w 295 291 m 359 291 l S
+0.050 0.670 0.620 RG
+2 w 597 291 m 662 291 l S
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+663 177 239 212 re B
+0.870 0.970 0.950 rg
+683 342 129 27 re f
+0.040 0.480 0.440 rg
+BT /F2 10 Tf 1 0 0 1 695.0 352.0 Tm (FITUR PERANGKAT) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 312.0 Tm (Location) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 286.0 Tm (Notifications) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 683.0 260.0 Tm (Haptics) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 683.0 223.0 Tm (Izin dan akses perangkat digunakan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 683.0 207.0 Tm (sesuai aksi pengguna.) Tj ET
+0.055 0.090 0.160 rg
+58 77 844 70 re f
+0.630 0.760 1.000 rg
+BT /F2 11 Tf 1 0 0 1 80.0 121.0 Tm (Target) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 14 Tf 1 0 0 1 80.0 95.0 Tm (Android  |  iOS  |  Web) Tj ET
+0.630 0.760 1.000 rg
+BT /F2 11 Tf 1 0 0 1 390.0 121.0 Tm (Sesi) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 390.0 96.0 Tm (SecureStore native  |  localStorage web) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (05  |  PENGALAMAN KATALOG) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Jelajahi, bandingkan, lalu pilih) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (06 / 08) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+58 72 398 342 re B
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 82.0 383.0 Tm (KATALOG) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 20 Tf 1 0 0 1 82.0 348.0 Tm (Kendaraan untuk dipilih) Tj ET
+0.960 0.970 0.990 rg
+82 295 349 36 re f
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 96.0 310.0 Tm (Cari nama atau merek kendaraan) Tj ET
+0.900 0.940 1.000 rg
+82 254 59 27 re f
+0.140 0.390 0.910 rg
+BT /F2 10 Tf 1 0 0 1 94.0 264.0 Tm (Semua) Tj ET
+0.960 0.970 0.990 rg
+160 254 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 172.0 264.0 Tm (Mobil) Tj ET
+0.960 0.970 0.990 rg
+231 254 59 27 re f
+0.370 0.430 0.520 rg
+BT /F2 10 Tf 1 0 0 1 243.0 264.0 Tm (Motor) Tj ET
+1.000 1.000 1.000 rg
+0.910 0.920 0.950 RG
+82 181 349 58 re B
+0.890 0.930 0.980 rg
+92 190 40 40 re f
+0.090 0.140 0.230 rg
+BT /F2 11 Tf 1 0 0 1 144.0 219.0 Tm (Contoh kendaraan A) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 144.0 205.0 Tm (Merek kendaraan) Tj ET
+0.140 0.390 0.910 rg
+BT /F1 8 Tf 1 0 0 1 144.0 191.0 Tm (Harga ditampilkan di aplikasi) Tj ET
+1.000 1.000 1.000 rg
+0.910 0.920 0.950 RG
+82 111 349 58 re B
+0.890 0.930 0.980 rg
+92 120 40 40 re f
+0.090 0.140 0.230 rg
+BT /F2 11 Tf 1 0 0 1 144.0 149.0 Tm (Contoh kendaraan B) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 9 Tf 1 0 0 1 144.0 135.0 Tm (Merek kendaraan) Tj ET
+0.140 0.390 0.910 rg
+BT /F1 8 Tf 1 0 0 1 144.0 121.0 Tm (Harga ditampilkan di aplikasi) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 18 Tf 1 0 0 1 510.0 380.0 Tm (Yang membuat katalog praktis) Tj ET
+0.140 0.390 0.910 rg
+525.00 337.00 m 525.00 339.76 522.76 342.00 520.00 342.00 c 517.24 342.00 515.00 339.76 515.00 337.00 c 515.00 334.24 517.24 332.00 520.00 332.00 c 522.76 332.00 525.00 334.24 525.00 337.00 c f
+0.090 0.140 0.230 rg
+BT /F2 13 Tf 1 0 0 1 538.0 332.0 Tm (Pencarian tertunda) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 538.0 313.0 Tm (Mengurangi permintaan berulang saat pengguna mengetik.) Tj ET
+0.140 0.390 0.910 rg
+525.00 272.00 m 525.00 274.76 522.76 277.00 520.00 277.00 c 517.24 277.00 515.00 274.76 515.00 272.00 c 515.00 269.24 517.24 267.00 520.00 267.00 c 522.76 267.00 525.00 269.24 525.00 272.00 c f
+0.090 0.140 0.230 rg
+BT /F2 13 Tf 1 0 0 1 538.0 267.0 Tm (Filter kategori) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 538.0 248.0 Tm (Memilih semua kendaraan, mobil, atau motor.) Tj ET
+0.140 0.390 0.910 rg
+525.00 207.00 m 525.00 209.76 522.76 212.00 520.00 212.00 c 517.24 212.00 515.00 209.76 515.00 207.00 c 515.00 204.24 517.24 202.00 520.00 202.00 c 522.76 202.00 525.00 204.24 525.00 207.00 c f
+0.090 0.140 0.230 rg
+BT /F2 13 Tf 1 0 0 1 538.0 202.0 Tm (Muat bertahap) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 538.0 183.0 Tm (Hasil dimuat dalam halaman berisi hingga 40 item.) Tj ET
+0.140 0.390 0.910 rg
+525.00 142.00 m 525.00 144.76 522.76 147.00 520.00 147.00 c 517.24 147.00 515.00 144.76 515.00 142.00 c 515.00 139.24 517.24 137.00 520.00 137.00 c 522.76 137.00 525.00 139.24 525.00 142.00 c f
+0.090 0.140 0.230 rg
+BT /F2 13 Tf 1 0 0 1 538.0 137.0 Tm (Detail kendaraan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 10 Tf 1 0 0 1 538.0 118.0 Tm (Menampilkan informasi dan akses ke langkah pengantaran.) Tj ET
+0.900 0.940 1.000 rg
+510 72 379 33 re f
+0.140 0.390 0.910 rg
+BT /F1 9 Tf 1 0 0 1 525.0 86.0 Tm (Tampilan pada slide adalah ilustrasi, bukan screenshot langsung.) Tj ET
+0.960 0.970 0.990 rg
+0 0 960 540 re f
+0.140 0.390 0.910 rg
+BT /F2 9 Tf 1 0 0 1 54.0 502.0 Tm (06  |  LOKASI & PRIVASI) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 27 Tf 1 0 0 1 54.0 460.0 Tm (Checkout dengan kontrol dan transparansi) Tj ET
+0.840 0.870 0.910 RG
+1 w 54 442 m 906 442 l S
+0.840 0.870 0.910 RG
+1 w 54 35 m 906 35 l S
+0.370 0.430 0.520 rg
+BT /F1 8 Tf 1 0 0 1 54.0 16.0 Tm (HANTU CAR  |  PRESENTASI APLIKASI) Tj ET
+0.370 0.430 0.520 rg
+BT /F2 8 Tf 1 0 0 1 879.0 16.0 Tm (07 / 08) Tj ET
+0.140 0.390 0.910 rg
+91.00 401.00 m 91.00 408.18 85.18 414.00 78.00 414.00 c 70.82 414.00 65.00 408.18 65.00 401.00 c 65.00 393.82 70.82 388.00 78.00 388.00 c 85.18 388.00 91.00 393.82 91.00 401.00 c f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 398.0 Tm (1) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 108.0 399.0 Tm (Pilih lokasi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 108.0 379.0 Tm (Izin lokasi diminta saat tombol ditekan.) Tj ET
+0.780 0.830 0.900 RG
+2 w 78 386 m 78 342 l S
+0.140 0.390 0.910 rg
+91.00 320.00 m 91.00 327.18 85.18 333.00 78.00 333.00 c 70.82 333.00 65.00 327.18 65.00 320.00 c 65.00 312.82 70.82 307.00 78.00 307.00 c 85.18 307.00 91.00 312.82 91.00 320.00 c f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 317.0 Tm (2) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 108.0 318.0 Tm (Periksa alamat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 108.0 298.0 Tm (Alamat dapat diedit atau diisi manual.) Tj ET
+0.780 0.830 0.900 RG
+2 w 78 305 m 78 261 l S
+0.140 0.390 0.910 rg
+91.00 239.00 m 91.00 246.18 85.18 252.00 78.00 252.00 c 70.82 252.00 65.00 246.18 65.00 239.00 c 65.00 231.82 70.82 226.00 78.00 226.00 c 85.18 226.00 91.00 231.82 91.00 239.00 c f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 236.0 Tm (3) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 108.0 237.0 Tm (Beri persetujuan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 108.0 217.0 Tm (Pengguna menyetujui data yang dikirim.) Tj ET
+0.780 0.830 0.900 RG
+2 w 78 224 m 78 180 l S
+0.050 0.670 0.620 rg
+91.00 158.00 m 91.00 165.18 85.18 171.00 78.00 171.00 c 70.82 171.00 65.00 165.18 65.00 158.00 c 65.00 150.82 70.82 145.00 78.00 145.00 c 85.18 145.00 91.00 150.82 91.00 158.00 c f
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 74.0 155.0 Tm (4) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 108.0 156.0 Tm (Kirim permintaan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 108.0 136.0 Tm (Status tersimpan sebagai pending.) Tj ET
+1.000 1.000 1.000 rg
+0.880 0.900 0.940 RG
+511 109 391 300 re B
+0.870 0.970 0.950 rg
+534 358 143 27 re f
+0.040 0.480 0.440 rg
+BT /F2 10 Tf 1 0 0 1 546.0 368.0 Tm (PERLINDUNGAN DATA) Tj ET
+0.090 0.140 0.230 rg
+BT /F2 17 Tf 1 0 0 1 534.0 321.0 Tm (Yang disimpan) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 534.0 295.0 Tm (ID akun, kendaraan, alamat pengantaran, koordinat) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 12 Tf 1 0 0 1 534.0 277.0 Tm (opsional, status dan waktu permintaan.) Tj ET
+0.840 0.870 0.910 RG
+1 w 534 240 m 878 240 l S
+0.090 0.140 0.230 rg
+BT /F2 14 Tf 1 0 0 1 534.0 206.0 Tm (Yang perlu diketahui) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 534.0 180.0 Tm (Permintaan belum merupakan pembayaran atau konfirmasi) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 534.0 164.0 Tm (transaksi. Tindak lanjut dealer dan pelacakan pesanan belum) Tj ET
+0.370 0.430 0.520 rg
+BT /F1 11 Tf 1 0 0 1 534.0 148.0 Tm (termasuk dalam alur ini.) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+20 0 obj
+<< /Length 2751 >>
+stream
+0.055 0.090 0.160 rg
+0 0 960 540 re f
+0.550 0.750 1.000 rg
+BT /F2 9 Tf 1 0 0 1 58.0 492.0 Tm (07  |  PENUTUP) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 29 Tf 1 0 0 1 58.0 444.0 Tm (Siap untuk didemonstrasikan) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 14 Tf 1 0 0 1 58.0 414.0 Tm (Tunjukkan alur end-to-end, dari masuk hingga permintaan pengantaran tersimpan.) Tj ET
+0.100 0.150 0.240 rg
+58 104 408 256 re f
+0.550 0.750 1.000 rg
+BT /F2 11 Tf 1 0 0 1 82.0 327.0 Tm (URUTAN DEMO) Tj ET
+0.050 0.670 0.620 rg
+91.00 299.00 m 91.00 300.66 89.66 302.00 88.00 302.00 c 86.34 302.00 85.00 300.66 85.00 299.00 c 85.00 297.34 86.34 296.00 88.00 296.00 c 89.66 296.00 91.00 297.34 91.00 299.00 c f
+1.000 1.000 1.000 rg
+BT /F1 11 Tf 1 0 0 1 101.0 293.0 Tm (Masuk dengan akun pengguna.) Tj ET
+0.050 0.670 0.620 rg
+91.00 265.00 m 91.00 266.66 89.66 268.00 88.00 268.00 c 86.34 268.00 85.00 266.66 85.00 265.00 c 85.00 263.34 86.34 262.00 88.00 262.00 c 89.66 262.00 91.00 263.34 91.00 265.00 c f
+1.000 1.000 1.000 rg
+BT /F1 11 Tf 1 0 0 1 101.0 259.0 Tm (Cari kendaraan dan gunakan filter.) Tj ET
+0.050 0.670 0.620 rg
+91.00 231.00 m 91.00 232.66 89.66 234.00 88.00 234.00 c 86.34 234.00 85.00 232.66 85.00 231.00 c 85.00 229.34 86.34 228.00 88.00 228.00 c 89.66 228.00 91.00 229.34 91.00 231.00 c f
+1.000 1.000 1.000 rg
+BT /F1 11 Tf 1 0 0 1 101.0 225.0 Tm (Buka detail dan lihat opsi pengingat.) Tj ET
+0.050 0.670 0.620 rg
+91.00 197.00 m 91.00 198.66 89.66 200.00 88.00 200.00 c 86.34 200.00 85.00 198.66 85.00 197.00 c 85.00 195.34 86.34 194.00 88.00 194.00 c 89.66 194.00 91.00 195.34 91.00 197.00 c f
+1.000 1.000 1.000 rg
+BT /F1 11 Tf 1 0 0 1 101.0 191.0 Tm (Pilih kendaraan, isi alamat, lalu kirim permintaan.) Tj ET
+0.050 0.670 0.620 rg
+91.00 163.00 m 91.00 164.66 89.66 166.00 88.00 166.00 c 86.34 166.00 85.00 164.66 85.00 163.00 c 85.00 161.34 86.34 160.00 88.00 160.00 c 89.66 160.00 91.00 161.34 91.00 163.00 c f
+1.000 1.000 1.000 rg
+BT /F1 11 Tf 1 0 0 1 101.0 157.0 Tm (Tunjukkan halaman Catatan atau Dashboard.) Tj ET
+0.100 0.150 0.240 rg
+494 104 408 256 re f
+0.550 0.750 1.000 rg
+BT /F2 11 Tf 1 0 0 1 518.0 327.0 Tm (ARAH PENGEMBANGAN) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 16 Tf 1 0 0 1 518.0 287.0 Tm (Usulan tahap berikutnya) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 11 Tf 1 0 0 1 518.0 253.0 Tm (Alur tindak lanjut dan status oleh dealer.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 11 Tf 1 0 0 1 518.0 207.0 Tm (Pelacakan permintaan pengantaran.) Tj ET
+0.780 0.830 0.910 rg
+BT /F1 11 Tf 1 0 0 1 518.0 161.0 Tm (Pengujian kegunaan dengan calon pengguna.) Tj ET
+0.270 0.340 0.460 RG
+1 w 58 64 m 902 64 l S
+0.630 0.700 0.810 rg
+BT /F1 10 Tf 1 0 0 1 58.0 37.0 Tm (HANTU CAR  |  Katalog kendaraan lintas platform) Tj ET
+0.630 0.700 0.810 rg
+BT /F2 9 Tf 1 0 0 1 864.0 38.0 Tm (08 / 08) Tj ET
+endstream
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000169 00000 n 
+0000000266 00000 n 
+0000000368 00000 n 
+0000000504 00000 n 
+0000003868 00000 n 
+0000004004 00000 n 
+0000009662 00000 n 
+0000009799 00000 n 
+0000018945 00000 n 
+0000019083 00000 n 
+0000030911 00000 n 
+0000031049 00000 n 
+0000045625 00000 n 
+0000045763 00000 n 
+0000064136 00000 n 
+0000064274 00000 n 
+0000086028 00000 n 
+0000086166 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R /Info << /Title (Presentasi Aplikasi Hantu Car) /Author (Hantu Car) /Subject (Presentasi aplikasi katalog kendaraan) >> >>
+startxref
+88970
+%%EOF

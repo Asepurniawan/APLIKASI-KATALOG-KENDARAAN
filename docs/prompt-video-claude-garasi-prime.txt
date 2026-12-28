@@ -1,0 +1,101 @@
+PROMPT PEMBUATAN VIDEO - GARASI PRIME
+
+Buat video presentasi/promosi berdurasi 60-90 detik untuk aplikasi mobile
+bernama "Garasi Prime", marketplace kendaraan untuk mencari mobil dan motor,
+menjelajahi showroom, serta mengirim permintaan pengantaran.
+
+BAHAN YANG SAYA SERTAKAN
+- Screenshot aktual aplikasi (jika tersedia).
+- Logo Garasi Prime (jika tersedia).
+- Slide presentasi Garasi Prime sebagai referensi fitur dan istilah.
+
+Jika screenshot atau logo tidak disertakan, jangan mengarang tampilan aplikasi
+seolah-olah itu screenshot asli. Gunakan mockup netral dengan label
+"ilustrasi konseptual", dan tampilkan nama produk dengan ejaan tepat:
+"Garasi Prime".
+
+ARAH VISUAL
+- Rasio utama 16:9, resolusi 1920x1080.
+- Gaya elegan, modern, rapi, berkelas, dan mudah dibaca.
+- Palet warna charcoal/hitam lembut, ivory, dan aksen emas; gunakan hijau
+  seperlunya untuk status berhasil.
+- Tipografi sans-serif yang bersih, kontras tinggi, dengan teks layar singkat.
+- Gunakan transisi halus, gerakan kamera lembut, kartu UI minimal, dan
+  ilustrasi kendaraan generik tanpa merek dagang yang tidak disediakan.
+- Hindari klaim harga, jumlah kendaraan, jumlah pengguna, rating, mitra,
+  sertifikasi, keamanan absolut, atau hasil bisnis yang tidak diberikan.
+- Jangan menggambarkan pembayaran berhasil, transaksi final, pengiriman
+  terlacak, atau showroom terverifikasi secara otomatis. Permintaan
+  pengantaran di aplikasi masih menunggu konfirmasi.
+- Jangan tampilkan data pribadi nyata, alamat, email, password, token,
+  nomor telepon, atau isi database.
+
+SUSUNAN ADEGAN
+
+0-7 detik | Pembuka
+Visual: close-up garis siluet mobil dan motor, lalu logo/nama Garasi Prime
+muncul dengan aksen emas.
+Teks layar: "Temukan kendaraan, jelajahi showroom."
+Narasi: "Mencari kendaraan kini terasa lebih terarah bersama Garasi Prime."
+
+7-18 detik | Katalog
+Visual: tampilkan screenshot katalog aktual bila tersedia. Sorot kolom
+pencarian, filter mobil/motor, kartu kendaraan, dan harga yang memang terlihat
+pada screenshot. Bila tidak ada screenshot, gunakan mockup konseptual.
+Teks layar: "Cari. Filter. Jelajahi."
+Narasi: "Telusuri katalog kendaraan, cari berdasarkan nama atau merek, lalu
+pilih kategori yang sesuai."
+
+18-30 detik | Detail dan showroom
+Visual: beralih dari kartu kendaraan ke halaman detail, lalu halaman showroom
+dengan identitas toko. Gunakan hanya elemen yang tampak pada aset aktual.
+Teks layar: "Kenali kendaraan dan penjualnya."
+Narasi: "Lihat informasi kendaraan dan temukan showroom penjual dengan
+identitas tokonya sendiri."
+
+30-43 detik | Pengalaman pengguna
+Visual: animasikan tombol favorit/perbandingan jika fitur itu tampak pada
+screenshot aktual. Tunjukkan navigasi yang sederhana dan tema elegan.
+Teks layar: "Simpan pilihan. Bandingkan opsi."
+Narasi: "Simpan kendaraan favorit dan bandingkan pilihan untuk membantu
+menentukan langkah berikutnya."
+
+43-55 detik | Permintaan pengantaran
+Visual: pengguna memilih kendaraan, mengisi alamat secara manual atau memilih
+lokasi setelah izin diberikan, lalu menekan kirim.
+Teks layar: "Permintaan terkirim - menunggu konfirmasi."
+Narasi: "Jika ingin melanjutkan, pengguna dapat mengirim permintaan
+pengantaran. Permintaan ini belum berarti pembayaran atau transaksi telah
+selesai."
+
+55-70 detik | Showroom dan administrasi
+Visual: potongan halaman pengelolaan showroom dan panel admin, hanya jika
+disediakan screenshot aktual. Perlihatkan secara ringkas pengelolaan profil,
+listing, dan moderasi. Jangan tampilkan data pribadi.
+Teks layar: "Showroom dikelola penjual. Operasional dipantau admin."
+Narasi: "Penjual dapat mengelola showroom dan listing sesuai status aksesnya,
+sementara admin membantu mengelola operasional marketplace."
+
+70-85 detik | Penutup
+Visual: kembali ke identitas Garasi Prime, siluet kendaraan, dan tampilan
+aplikasi yang bersih.
+Teks layar: "GARASI PRIME - Marketplace kendaraan dalam satu aplikasi."
+Narasi: "Garasi Prime. Temukan pilihan, kenali showroom, dan mulai dengan
+informasi yang lebih jelas."
+
+85-90 detik | Akhir
+Tampilkan logo Garasi Prime, tanpa URL, kontak, QR, atau ajakan mengunduh
+kecuali informasi tersebut diberikan kemudian.
+
+AUDIO
+- Musik latar modern dan elegan, tempo sedang, tidak mendominasi narasi.
+- Narator berbahasa Indonesia dengan pelafalan jelas dan nada percaya diri,
+  hangat, tidak terlalu bombastis.
+- Pastikan subtitle Bahasa Indonesia sinkron dan mudah dibaca.
+
+HASIL YANG DIMINTA
+1. Video final 16:9 berdurasi 60-90 detik.
+2. Subtitle Bahasa Indonesia.
+3. Versi tanpa narasi bila mudah dibuat.
+4. Jangan menambahkan fakta atau fitur yang tidak tertulis pada prompt atau
+   tidak tampak pada screenshot aktual.

@@ -1,25 +1,25 @@
-import { useEffect, useState } from "react";
-import { useRouter } from "expo-router";
+import { useEffect, useState, useMemo } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  Platform,
-} from "react-native";
+  Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View, Platform } from "react-native";
+import { BrandActivityIndicator } from "@/components/brand-loading-screen";
 import * as LocalAuthentication from "expo-local-authentication";
 
 import { useAuth } from "@/contexts/AuthContext";
+import type { BrandPaletteValues } from "@/constants/theme";
+import { useAppTheme } from "@/contexts/ThemeContext";
 import { getAuthErrorMessage } from "@/lib/authErrors";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginScreen() {
+  const { palette } = useAppTheme();
+  const styles = useMemo(() => createStyles(palette), [palette]);
   const router = useRouter();
+  const { next, vehicleId } = useLocalSearchParams<{
+    next?: string;
+    vehicleId?: string;
+  }>();
   const { signIn, biometricEnabled, isBiometricLocked, authenticateWithBiometrics } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,6 +28,15 @@ export default function LoginScreen() {
   const [errorMessage, setErrorMessage] = useState("");
   const [enableBiometric, setEnableBiometric] = useState(false);
   const [biometricAvailable, setBiometricAvailable] = useState(false);
+
+  const continueAfterLogin = () => {
+    if (next === "checkout" && typeof vehicleId === "string") {
+      router.replace({ pathname: "/checkout", params: { vehicleId } });
+      return;
+    }
+
+    router.replace("/");
+  };
 
   useEffect(() => {
     if (Platform.OS === "web") return;
@@ -56,7 +65,7 @@ export default function LoginScreen() {
     try {
       await signIn(normalizedEmail, password, enableBiometric);
       Alert.alert("Berhasil", "Anda berhasil masuk.");
-      router.replace("/");
+      continueAfterLogin();
     } catch (error) {
       setErrorMessage(getAuthErrorMessage(error));
     } finally {
@@ -72,7 +81,13 @@ export default function LoginScreen() {
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.brand}>
-        <View style={styles.brandMark}><Text style={styles.brandMarkText}>GP</Text></View>
+        <View style={styles.brandMark}>
+          <Image
+            accessibilityLabel="Garasi Prime"
+            source={require("@/assets/images/garasi-prime-mark.png")}
+            style={styles.brandMarkImage}
+          />
+        </View>
         <Text style={styles.brandName}>Garasi Prime</Text>
       </View>
       <View style={styles.card}>
@@ -88,7 +103,7 @@ export default function LoginScreen() {
               setErrorMessage("");
               const success = await authenticateWithBiometrics();
               if (success) {
-                router.replace("/");
+                continueAfterLogin();
               } else {
                 setErrorMessage("Verifikasi Face ID atau sidik jari dibatalkan.");
               }
@@ -107,7 +122,7 @@ export default function LoginScreen() {
           autoComplete="email"
           keyboardType="email-address"
           placeholder="nama@email.com"
-          placeholderTextColor="#94a3b8"
+          placeholderTextColor={palette.muted}
           style={styles.input}
         />
 
@@ -118,7 +133,7 @@ export default function LoginScreen() {
           secureTextEntry={!showPassword}
           autoComplete="password"
           placeholder="Minimal 6 karakter"
-          placeholderTextColor="#94a3b8"
+          placeholderTextColor={palette.muted}
           style={styles.input}
         />
         <Pressable
@@ -159,7 +174,7 @@ export default function LoginScreen() {
           style={[styles.primaryButton, isLoading && styles.disabledButton]}
         >
           {isLoading ? (
-            <ActivityIndicator color="#ffffff" />
+            <BrandActivityIndicator color={palette.ink} />
           ) : (
             <Text style={styles.primaryButtonText}>Masuk</Text>
           )}
@@ -167,7 +182,17 @@ export default function LoginScreen() {
 
         <Pressable
           accessibilityRole="button"
-          onPress={() => router.replace("/register")}
+          onPress={() => {
+            if (next === "checkout" && typeof vehicleId === "string") {
+              router.replace({
+                pathname: "/register",
+                params: { next, vehicleId },
+              });
+              return;
+            }
+
+            router.replace("/register");
+          }}
           style={styles.linkButton}
         >
           <Text style={styles.linkText}>Belum punya akun? Daftar</Text>
@@ -177,30 +202,135 @@ export default function LoginScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  scroll: { flex: 1, backgroundColor: "#eef3f9" },
-  container: { alignItems: "center", flexGrow: 1, justifyContent: "center", padding: 16, paddingVertical: 48 },
-  brand: { alignItems: "center", flexDirection: "row", gap: 10, marginBottom: 18 },
-  brandMark: { alignItems: "center", backgroundColor: "#0f172a", borderRadius: 12, height: 42, justifyContent: "center", width: 42 },
-  brandMarkText: { color: "#67e8f9", fontSize: 14, fontWeight: "900" },
-  brandName: { color: "#0f172a", fontSize: 20, fontWeight: "900" },
-  card: { width: "100%", maxWidth: 420, backgroundColor: "#ffffff", borderRadius: 24, borderColor: "#dbe3ef", borderWidth: 1, padding: 24, shadowColor: "#0f172a", shadowOffset: { width: 0, height: 12 }, shadowOpacity: 0.1, shadowRadius: 24, elevation: 5 },
-  eyebrow: { color: "#0284c7", fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  title: { color: "#0f172a", fontSize: 30, fontWeight: "800", marginTop: 6 },
-  subtitle: { color: "#64748b", fontSize: 14, marginBottom: 20, marginTop: 4 },
-  label: { color: "#334155", fontSize: 13, fontWeight: "700", marginBottom: 6, marginTop: 10 },
-  input: { backgroundColor: "#f8fafc", borderColor: "#dbe3ef", borderRadius: 12, borderWidth: 1, color: "#0f172a", paddingHorizontal: 14, paddingVertical: 13 },
-  errorText: { color: "#b91c1c", fontSize: 13, marginTop: 12 },
-  primaryButton: { alignItems: "center", backgroundColor: "#0f172a", borderRadius: 12, marginTop: 18, paddingVertical: 14 },
+const createStyles = (palette: BrandPaletteValues) => StyleSheet.create({
+  scroll: { flex: 1, backgroundColor: palette.cream },
+  container: {
+    alignItems: "center",
+    flexGrow: 1,
+    justifyContent: "center",
+    padding: 16,
+    paddingVertical: 48,
+  },
+  brand: {
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 10,
+    marginBottom: 20,
+  },
+  brandMark: {
+    alignItems: "center",
+    backgroundColor: palette.ink,
+    borderRadius: 14,
+    height: 48,
+    justifyContent: "center",
+    width: 48,
+  },
+  brandMarkImage: { height: 42, width: 42 },
+  brandName: { color: palette.text, fontSize: 21, fontWeight: "900" },
+  card: {
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
+    borderRadius: 26,
+    borderWidth: 1,
+    elevation: 5,
+    maxWidth: 420,
+    padding: 26,
+    shadowColor: palette.ink,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.08,
+    shadowRadius: 24,
+    width: "100%",
+  },
+  eyebrow: {
+    color: palette.goldDeep,
+    fontSize: 11,
+    fontWeight: "900",
+    letterSpacing: 1.2,
+  },
+  title: {
+    color: palette.text,
+    fontSize: 32,
+    fontWeight: "900",
+    marginTop: 6,
+  },
+  subtitle: {
+    color: palette.muted,
+    fontSize: 14,
+    lineHeight: 21,
+    marginBottom: 20,
+    marginTop: 5,
+  },
+  label: {
+    color: palette.text,
+    fontSize: 13,
+    fontWeight: "700",
+    marginBottom: 6,
+    marginTop: 10,
+  },
+  input: {
+    backgroundColor: palette.cream,
+    borderColor: palette.line,
+    borderRadius: 13,
+    borderWidth: 1,
+    color: palette.text,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+  },
+  errorText: { color: palette.danger, fontSize: 13, marginTop: 12 },
+  primaryButton: {
+    alignItems: "center",
+    backgroundColor: palette.gold,
+    borderRadius: 13,
+    marginTop: 18,
+    paddingVertical: 15,
+  },
   disabledButton: { opacity: 0.65 },
-  primaryButtonText: { color: "#ffffff", fontSize: 15, fontWeight: "800" },
+  primaryButtonText: {
+    color: palette.ink,
+    fontSize: 15,
+    fontWeight: "900",
+  },
   linkButton: { alignItems: "center", marginTop: 16, paddingVertical: 8 },
-  linkText: { color: "#0f766e", fontSize: 14, fontWeight: "700" },
-  biometricButton: { alignItems: "center", backgroundColor: "#0f766e", borderRadius: 10, marginBottom: 18, paddingVertical: 13 },
-  biometricButtonText: { color: "#ffffff", fontSize: 15, fontWeight: "800" },
+  linkText: {
+    color: palette.goldDeep,
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  biometricButton: {
+    alignItems: "center",
+    backgroundColor: palette.ink,
+    borderRadius: 12,
+    marginBottom: 18,
+    paddingVertical: 13,
+  },
+  biometricButtonText: {
+    color: palette.gold,
+    fontSize: 15,
+    fontWeight: "800",
+  },
   checkboxRow: { alignItems: "center", flexDirection: "row", marginTop: 14 },
-  checkbox: { alignItems: "center", borderColor: "#94a3b8", borderRadius: 5, borderWidth: 1, height: 20, justifyContent: "center", width: 20 },
-  checkboxChecked: { backgroundColor: "#2563eb", borderColor: "#2563eb" },
-  checkboxMark: { color: "#ffffff", fontSize: 13, fontWeight: "900" },
-  checkboxText: { color: "#475569", flex: 1, fontSize: 13, marginLeft: 10 },
+  checkbox: {
+    alignItems: "center",
+    borderColor: "#94a3b8",
+    borderRadius: 6,
+    borderWidth: 1,
+    height: 20,
+    justifyContent: "center",
+    width: 20,
+  },
+  checkboxChecked: {
+    backgroundColor: palette.gold,
+    borderColor: palette.gold,
+  },
+  checkboxMark: {
+    color: palette.ink,
+    fontSize: 13,
+    fontWeight: "900",
+  },
+  checkboxText: {
+    color: palette.muted,
+    flex: 1,
+    fontSize: 13,
+    marginLeft: 10,
+  },
 });

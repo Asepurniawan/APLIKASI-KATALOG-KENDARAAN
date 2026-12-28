@@ -1,17 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  ActivityIndicator,
-  Alert,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Switch,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+  Alert, FlatList, Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { BrandActivityIndicator } from "@/components/brand-loading-screen";
 import { useRouter } from "expo-router";
 
+import type { BrandPaletteValues } from "@/constants/theme";
+import { useAppTheme } from "@/contexts/ThemeContext";
 import { supabase } from "@/lib/supabase";
 
 interface User {
@@ -20,54 +14,129 @@ interface User {
   readonly email: string;
   readonly role: "admin" | "user";
   readonly is_active: boolean;
+  readonly showroom_name: string | null;
+  readonly showroom_status:
+    | "pending"
+    | "approved"
+    | "rejected"
+    | "suspended"
+    | "none"
+    | "unknown";
 }
 
-const fetchUsers = async (): Promise<User[]> => {
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("id,name,email,role,is_active")
-    .order("created_at", { ascending: false })
-    .limit(100);
-  if (error) throw error;
-  return (data || []) as User[];
-};
-
 export default function UsersScreen() {
+  const { palette } = useAppTheme();
+  const styles = useMemo(() => createStyles(palette), [palette]);
   const router = useRouter();
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState<"all" | "admin" | "user">("all");
+  const [syncMessage, setSyncMessage] = useState("");
+  const [syncWarning, setSyncWarning] = useState("");
+  const requestIdRef = useRef(0);
+
+  const loadUsers = useCallback(async (showLoader = true) => {
+    const requestId = ++requestIdRef.current;
+    if (showLoader) setIsLoading(true);
+    setErrorMessage("");
+
+    try {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("id,name,email,role,is_active,created_at")
+        .order("created_at", { ascending: false })
+        .limit(100);
+      if (error) throw error;
+
+      const profileRows = data ?? [];
+      const profileIds = profileRows.map((profile) => profile.id);
+      const showroomResult = profileIds.length
+        ? await supabase
+            .from("showrooms")
+            .select("owner_id,name,status")
+            .in("owner_id", profileIds)
+        : { data: [], error: null };
+      if (requestId !== requestIdRef.current) return;
+
+      const showroomsByOwner = new Map<
+        string,
+        { name: string; status: User["showroom_status"] }
+      >();
+      if (!showroomResult.error) {
+        for (const showroom of showroomResult.data ?? []) {
+          showroomsByOwner.set(showroom.owner_id, {
+            name: showroom.name,
+            status: showroom.status,
+          });
+        }
+      }
+
+      setUsers(
+        profileRows.map((profile) => {
+          const showroom = showroomsByOwner.get(profile.id);
+          return {
+            ...profile,
+            showroom_name: showroom?.name ?? null,
+            showroom_status: showroomResult.error
+              ? "unknown"
+              : showroom?.status ?? "none",
+          };
+        }) as User[],
+      );
+      setSyncWarning(
+        showroomResult.error
+          ? `Status showroom belum dapat dimuat: ${showroomResult.error.message}`
+          : "",
+      );
+    } catch (error) {
+      if (requestId !== requestIdRef.current) return;
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat mengambil data pengguna.",
+      );
+    } finally {
+      if (requestId === requestIdRef.current) setIsLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    let isMounted = true;
-
-    fetchUsers()
-      .then((data) => {
-        if (isMounted) {
-          setUsers(data);
-        }
-      })
-      .catch((error: unknown) => {
-        if (isMounted) {
-          setErrorMessage(
-            error instanceof Error
-              ? error.message
-              : "Terjadi kesalahan saat mengambil data pengguna.",
-          );
-        }
-      })
-      .finally(() => {
-        if (isMounted) {
-          setIsLoading(false);
-        }
+    const initialLoad = setTimeout(() => void loadUsers(), 0);
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleRefresh = () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => void loadUsers(false), 250);
+    };
+    const channel = supabase
+      .channel("admin-users-live")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "profiles" },
+        scheduleRefresh,
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "showrooms" },
+        scheduleRefresh,
+      )
+      .subscribe((status) => {
+        setSyncMessage(
+          status === "SUBSCRIBED"
+            ? "Sinkronisasi langsung aktif"
+            : status === "CHANNEL_ERROR" || status === "TIMED_OUT"
+              ? "Sinkronisasi terputus. Tekan Perbarui untuk memuat ulang."
+              : "Menghubungkan sinkronisasi...",
+        );
       });
 
     return () => {
-      isMounted = false;
+      clearTimeout(initialLoad);
+      if (refreshTimer) clearTimeout(refreshTimer);
+      void supabase.removeChannel(channel);
     };
-  }, []);
+  }, [loadUsers]);
 
   const setRole = async (user: User, role: "admin" | "user") => {
     if (user.role === role) return;
@@ -113,11 +182,23 @@ export default function UsersScreen() {
   };
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
+  const accountTypeLabel = (user: User) => {
+    if (user.role === "admin") return "Administrator";
+    if (user.showroom_status === "approved") {
+      return `Penjual showroom${user.showroom_name ? ` · ${user.showroom_name}` : ""}`;
+    }
+    if (user.showroom_status === "pending") return "Pengajuan showroom menunggu";
+    if (user.showroom_status === "rejected") return "Pengajuan showroom ditolak";
+    if (user.showroom_status === "suspended") return "Showroom dinonaktifkan";
+    if (user.showroom_status === "unknown") return "Status showroom belum tersinkron";
+    return "Pengguna biasa";
+  };
   const filteredUsers = users.filter((user) => {
     const matchesSearch =
       !normalizedQuery ||
       user.name.toLowerCase().includes(normalizedQuery) ||
-      user.email.toLowerCase().includes(normalizedQuery);
+      user.email.toLowerCase().includes(normalizedQuery) ||
+      user.showroom_name?.toLowerCase().includes(normalizedQuery);
     const matchesRole = roleFilter === "all" || user.role === roleFilter;
     return matchesSearch && matchesRole;
   });
@@ -134,11 +215,23 @@ export default function UsersScreen() {
       <Text style={styles.eyebrow}>DATA PENGGUNA</Text>
       <Text style={styles.title}>Daftar Pengguna</Text>
       <Text style={styles.subtitle}>Pengguna dan role dari Supabase</Text>
+      <View style={styles.syncRow}>
+        <Text style={styles.syncText}>{syncMessage || "Memeriksa sinkronisasi..."}</Text>
+        <Pressable
+          accessibilityRole="button"
+          disabled={isLoading}
+          onPress={() => void loadUsers()}
+          style={styles.refreshButton}
+        >
+          <Text style={styles.refreshText}>{isLoading ? "Memuat..." : "Perbarui"}</Text>
+        </Pressable>
+      </View>
       <TextInput
         accessibilityLabel="Cari pengguna"
         autoCapitalize="none"
         onChangeText={setSearchQuery}
         placeholder="Cari nama atau email"
+        placeholderTextColor={palette.muted}
         style={styles.searchInput}
         value={searchQuery}
       />
@@ -158,7 +251,7 @@ export default function UsersScreen() {
       </View>
 
       {isLoading ? (
-        <ActivityIndicator color="#0f766e" size="large" style={styles.loading} />
+        <BrandActivityIndicator color={palette.goldDeep} size="large" style={styles.loading} />
       ) : errorMessage ? (
         <Text style={styles.errorText}>{errorMessage}</Text>
       ) : (
@@ -166,8 +259,17 @@ export default function UsersScreen() {
           data={filteredUsers}
           keyExtractor={(user) => user.id}
           contentContainerStyle={styles.list}
+          onRefresh={() => void loadUsers()}
+          refreshing={isLoading}
           ListEmptyComponent={
             <Text style={styles.emptyText}>Tidak ada pengguna yang cocok.</Text>
+          }
+          ListHeaderComponent={
+            syncWarning ? (
+              <Text accessibilityRole="alert" style={styles.syncWarning}>
+                {syncWarning}
+              </Text>
+            ) : undefined
           }
           renderItem={({ item }) => (
             <View style={styles.card}>
@@ -175,6 +277,7 @@ export default function UsersScreen() {
                 <View style={styles.identity}>
                   <Text style={styles.name}>{item.name}</Text>
                   <Text style={styles.email}>{item.email}</Text>
+                <Text style={styles.accountType}>{accountTypeLabel(item)}</Text>
                 </View>
                 <Text style={[styles.statusBadge, item.is_active ? styles.statusActive : styles.statusInactive]}>
                   {item.is_active ? "Aktif" : "Nonaktif"}
@@ -201,8 +304,8 @@ export default function UsersScreen() {
                 <Text style={styles.statusText}>Akun aktif</Text>
                 <Switch
                   onValueChange={(isActive) => setActive(item, isActive)}
-                  trackColor={{ false: "#cbd5e1", true: "#93c5fd" }}
-                  thumbColor={item.is_active ? "#2563eb" : "#f8fafc"}
+                  trackColor={{ false: palette.line, true: palette.goldSoft }}
+                  thumbColor={item.is_active ? palette.gold : palette.surface}
                   value={item.is_active}
                 />
               </View>
@@ -214,45 +317,61 @@ export default function UsersScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (palette: BrandPaletteValues) => StyleSheet.create({
   container: {
+    backgroundColor: palette.cream,
     flex: 1,
     padding: 20,
-    paddingTop: 56,
+    paddingTop: 16,
   },
   backButton: {
     alignSelf: "flex-start",
     marginBottom: 24,
   },
   backButtonText: {
-    color: "#0f766e",
+    color: palette.goldDeep,
     fontSize: 15,
     fontWeight: "700",
   },
   eyebrow: {
-    color: "#0f766e",
+    color: palette.goldDeep,
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.5,
   },
   title: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 30,
     fontWeight: "800",
     marginTop: 6,
   },
+  accountType: { color: palette.goldDeep, fontSize: 12, fontWeight: "800", marginTop: 5 },
   subtitle: {
-    color: "#64748b",
+    color: palette.muted,
     fontSize: 15,
     marginTop: 6,
     marginBottom: 16,
   },
-  searchInput: { backgroundColor: "#ffffff", borderColor: "#cbd5e1", borderRadius: 10, borderWidth: 1, marginTop: 8, paddingHorizontal: 12, paddingVertical: 10 },
+  syncRow: {
+    alignItems: "center",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 8,
+  },
+  syncText: { color: palette.muted, flex: 1, fontSize: 11, paddingRight: 8 },
+  refreshButton: {
+    backgroundColor: palette.ink,
+    borderRadius: 9,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  refreshText: { color: palette.onInk, fontSize: 12, fontWeight: "800" },
+  searchInput: { backgroundColor: palette.surface, borderColor: palette.line, borderRadius: 10, borderWidth: 1, color: palette.text, marginTop: 8, paddingHorizontal: 12, paddingVertical: 10 },
   filters: { flexDirection: "row", gap: 8, marginTop: 12 },
-  filterButton: { borderColor: "#cbd5e1", borderRadius: 999, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 7 },
-  filterActive: { backgroundColor: "#2563eb", borderColor: "#2563eb" },
-  filterText: { color: "#475569", fontSize: 13, fontWeight: "700" },
-  filterTextActive: { color: "#ffffff" },
+  filterButton: { borderColor: palette.line, borderRadius: 999, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 7 },
+  filterActive: { backgroundColor: palette.gold, borderColor: palette.gold },
+  filterText: { color: palette.muted, fontSize: 13, fontWeight: "700" },
+  filterTextActive: { color: palette.ink },
   loading: {
     marginTop: 40,
   },
@@ -261,8 +380,8 @@ const styles = StyleSheet.create({
     paddingVertical: 24,
   },
   card: {
-    backgroundColor: "#ffffff",
-    borderColor: "#e2e8f0",
+    backgroundColor: palette.surface,
+    borderColor: palette.line,
     borderRadius: 14,
     borderWidth: 1,
     padding: 16,
@@ -270,30 +389,31 @@ const styles = StyleSheet.create({
   cardHeader: { alignItems: "flex-start", flexDirection: "row", justifyContent: "space-between" },
   identity: { flex: 1, paddingRight: 8 },
   statusBadge: { borderRadius: 999, fontSize: 11, fontWeight: "800", overflow: "hidden", paddingHorizontal: 8, paddingVertical: 4 },
-  statusActive: { backgroundColor: "#dcfce7", color: "#166534" },
-  statusInactive: { backgroundColor: "#fee2e2", color: "#991b1b" },
+  statusActive: { backgroundColor: palette.successSoft, color: palette.success },
+  statusInactive: { backgroundColor: palette.dangerSoft, color: palette.danger },
   name: {
-    color: "#0f172a",
+    color: palette.text,
     fontSize: 17,
     fontWeight: "700",
   },
   email: {
-    color: "#0f766e",
+    color: palette.goldDeep,
     fontSize: 14,
     marginTop: 6,
   },
-  roleLabel: { color: "#64748b", fontSize: 12, fontWeight: "700", marginTop: 14 },
+  roleLabel: { color: palette.muted, fontSize: 12, fontWeight: "700", marginTop: 14 },
   roleChoices: { flexDirection: "row", gap: 8, marginTop: 6 },
-  roleButton: { alignItems: "center", borderColor: "#cbd5e1", borderRadius: 8, borderWidth: 1, flex: 1, paddingVertical: 9 },
-  roleActive: { backgroundColor: "#2563eb", borderColor: "#2563eb" },
-  roleButtonText: { color: "#334155", fontSize: 13, fontWeight: "800" },
-  roleTextActive: { color: "#ffffff" },
+  roleButton: { alignItems: "center", borderColor: palette.line, borderRadius: 8, borderWidth: 1, flex: 1, paddingVertical: 9 },
+  roleActive: { backgroundColor: palette.gold, borderColor: palette.gold },
+  roleButtonText: { color: palette.text, fontSize: 13, fontWeight: "800" },
+  roleTextActive: { color: palette.ink },
   statusRow: { alignItems: "center", flexDirection: "row", justifyContent: "space-between", marginTop: 12 },
-  statusText: { color: "#334155", fontSize: 13, fontWeight: "700" },
-  emptyText: { color: "#64748b", paddingVertical: 24, textAlign: "center" },
+  statusText: { color: palette.text, fontSize: 13, fontWeight: "700" },
+  emptyText: { color: palette.muted, paddingVertical: 24, textAlign: "center" },
   errorText: {
-    color: "#b91c1c",
+    color: palette.danger,
     fontSize: 14,
     marginTop: 24,
   },
+  syncWarning: { color: palette.warning, fontSize: 12, lineHeight: 18, paddingVertical: 8 },
 });

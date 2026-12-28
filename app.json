@@ -2,30 +2,27 @@
   "expo": {
     "name": "Garasi Prime",
     "slug": "garasi-prime",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/garasi-prime-icon.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.b3hlsteam.hantucar",
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/images/garasi-prime-icon.png",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "permissions": [
-        "android.permission.CAMERA"
-      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#15161A",
+        "foregroundImage": "./assets/images/garasi-prime-mark.png",
+        "monochromeImage": "./assets/images/garasi-prime-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
+        "android.permission.CAMERA",
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT",
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -35,7 +32,7 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/garasi-prime-icon.png"
     },
     "plugins": [
       "expo-router",
@@ -48,9 +45,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#15161A",
+          "image": "./assets/images/garasi-prime-logo.png",
+          "imageWidth": 280
         }
       ],
       "expo-secure-store",
@@ -63,7 +60,14 @@
         [
           "expo-camera",
           {
-            "cameraPermission": "Izinkan Hantu Car menggunakan kamera untuk mengambil foto kendaraan."
+            "cameraPermission": "Izinkan Garasi Prime menggunakan kamera untuk mengambil foto kendaraan."
+          }
+        ],
+        [
+          "expo-image-picker",
+          {
+            "photosPermission": "Izinkan Garasi Prime mengakses foto untuk logo showroom dan gambar kendaraan.",
+            "microphonePermission": false
           }
         ],
       [
