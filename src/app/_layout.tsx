@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, View, useColorScheme } from 'react-native';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
 import * as Notifications from 'expo-notifications';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
@@ -85,6 +84,8 @@ function RootLayoutContent() {
           <Stack.Screen name="notifications" />
           <Stack.Screen name="admin" />
           <Stack.Screen name="checkout" />
+          <Stack.Screen name="notes" />
+          <Stack.Screen name="camera" />
           <Stack.Screen name="login" />
           <Stack.Screen name="register" />
         </Stack>

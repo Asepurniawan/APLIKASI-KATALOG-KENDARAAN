@@ -1,6 +1,12 @@
 import { Platform } from "react-native";
-import * as Notifications from "expo-notifications";
-import { AndroidImportance } from "expo-notifications";
+import {
+  AndroidImportance,
+  SchedulableTriggerInputTypes,
+  getPermissionsAsync,
+  requestPermissionsAsync,
+  scheduleNotificationAsync,
+  setNotificationChannelAsync,
+} from "expo-notifications";
 
 const ANDROID_CHANNEL_ID = "vehicle-reminders";
 
@@ -9,7 +15,7 @@ export async function scheduleVehicleReminder(
   seconds: number,
 ): Promise<string> {
   if (Platform.OS === "android") {
-    await Notifications.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
+    await setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
       name: "Pengingat kendaraan",
       importance: AndroidImportance.HIGH,
       sound: "default",
@@ -18,16 +24,16 @@ export async function scheduleVehicleReminder(
     });
   }
 
-  let permission = await Notifications.getPermissionsAsync();
+  let permission = await getPermissionsAsync();
   if (!permission.granted) {
-    permission = await Notifications.requestPermissionsAsync();
+    permission = await requestPermissionsAsync();
   }
 
   if (!permission.granted) {
     throw new Error("Izin notifikasi diperlukan untuk membuat pengingat.");
   }
 
-  return Notifications.scheduleNotificationAsync({
+  return scheduleNotificationAsync({
     content: {
       title: "Pengingat kendaraan",
       body: `Cek kembali ${vehicle.name} atau hubungi dealer.`,
@@ -35,7 +41,7 @@ export async function scheduleVehicleReminder(
       data: { vehicleId: vehicle.id },
     },
     trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      type: SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds,
       ...(Platform.OS === "android" ? { channelId: ANDROID_CHANNEL_ID } : {}),
     },

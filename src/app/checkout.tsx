@@ -112,7 +112,7 @@ export default function CheckoutScreen() {
     };
   }, [vehicleId]);
 
-  const useCurrentLocation = async () => {
+  const handleCurrentLocation = async () => {
     if (isLocating) return;
 
     setIsLocating(true);
@@ -299,7 +299,7 @@ export default function CheckoutScreen() {
       <Pressable
         accessibilityRole="button"
         disabled={isLocating}
-        onPress={() => void useCurrentLocation()}
+        onPress={() => void handleCurrentLocation()}
         style={[styles.locationButton, isLocating && styles.disabledButton]}
       >
         {isLocating ? (

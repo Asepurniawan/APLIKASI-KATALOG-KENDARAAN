@@ -347,9 +347,9 @@ export default function DealerKatalog() {
             <View style={styles.reminderOptions}>
               {[
                 {
-                  label: "1 detik",
-                  message: "dalam 1 detik",
-                  seconds: 1,
+                  label: "5 detik",
+                  message: "dalam 5 detik",
+                  seconds: 5,
                 },
                 {
                   label: "Besok",
@@ -463,6 +463,20 @@ export default function DealerKatalog() {
             <Text style={styles.dashboardButtonText}>Dashboard</Text>
           </Pressable>
         </View>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/notes")}
+          style={styles.notesButton}
+        >
+          <Text style={styles.notesButtonText}>Catatan</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/camera")}
+          style={styles.cameraButton}
+        >
+          <Text style={styles.cameraButtonText}>Kamera</Text>
+        </Pressable>
         <Pressable
           accessibilityRole="button"
           disabled={isSigningOut}
@@ -701,6 +715,31 @@ const styles = StyleSheet.create({
   },
   dashboardButtonText: {
     color: "#1d4ed8",
+    fontSize: 13,
+    fontWeight: "800",
+  },
+  notesButton: {
+    backgroundColor: "#f0fdf4",
+    borderRadius: 8,
+    marginRight: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  notesButtonText: {
+    color: "#166534",
+    fontSize: 13,
+    fontWeight: "800",
+  },
+  cameraButton: {
+    backgroundColor: "#ede9fe",
+    borderRadius: 8,
+    marginLeft: "auto",
+    marginRight: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  cameraButtonText: {
+    color: "#6d28d9",
     fontSize: 13,
     fontWeight: "800",
   },

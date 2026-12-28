@@ -1,9 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "expo-router";
+import { authStorage } from "@/lib/secureStorage";
+import {
+  scheduleVehicleCatalogNotification,
+  VEHICLE_CATALOG_NOTIFICATION_TYPES,
+} from "@/lib/vehicleCatalogNotifications";
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { AndroidImportance } from "expo-notifications";
 import { registerPushToken } from "@/lib/registerPushToken";
+import { useRouter } from "expo-router";
+import { useEffect, useMemo, useState } from "react";
 import {
   Alert,
   Platform,
@@ -15,11 +20,6 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { authStorage } from "@/lib/secureStorage";
-import {
-  scheduleVehicleCatalogNotification,
-  VEHICLE_CATALOG_NOTIFICATION_TYPES,
-} from "@/lib/vehicleCatalogNotifications";
 
 const PUSH_TOKEN_STORAGE_KEY = "expo_push_token";
 const NOTIFICATION_PREFERENCES_KEY = "notification_preferences";
@@ -48,7 +48,7 @@ const PREFERENCE_ITEMS = [
 
 const MENU_ITEMS = [
   {
-    title: "Kendaraan baru sesuai pencarian",
+    title: "Kendaraan baru sesuai pencarian (demo live code)",
     description: "Uji notifikasi listing baru yang cocok.",
   },
   {
